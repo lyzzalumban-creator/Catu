@@ -24,7 +24,7 @@ Butuh Node dan paket `playwright` (Chromium). Yang diuji:
 - Saldo dan tagihan (`effect`, `recalc`): pengeluaran, pemasukan, transfer, bayar kartu, gestun.
 - Gestun skema A/B, limit kartu dan plafon bersama, tagihan berulang, `nextOcc`/`recDate`, ringkasan bulanan, `series`.
 - `normalize` (data lama/impor yang rusak) dan data contoh.
-- Saham & kripto: `lbPrices`, nilai/untung-rugi, `normalize`, `qtyNum`, form, ambil harga dari Lumbung (dengan `fetch` tiruan), privasi.
+- Saham & kripto: `lbPrices`, nilai/untung-rugi, `normalize`, `qtyNum`, form, ambil harga dari Lumbung (dengan `fetch` tiruan), privasi, dompet terhubung (saldo, total, grafik, larangan transaksi).
 - Uji asap: semua halaman dan sheet terbuka tanpa galat JavaScript.
 
 Setelah mengubah logika hitungan, jalankan uji ini sebelum menggabungkan. Kalau menambah fungsi hitungan baru, tambahkan ujinya di `tests/cases.js`.
@@ -62,6 +62,7 @@ Kelola → Saham (dan blok *Saham & kripto* di Beranda) mencatat jenis (`idx`/`u
 - Sambungan memakai kunci localStorage yang sama dengan Lumbung (`pf-api`: URL + kata sandi), jadi bila Lumbung sudah masuk di browser yang sama, tidak perlu diisi lagi; bila belum (mis. Catu dipasang sebagai aplikasi di iPhone, yang penyimpanannya terpisah dari Safari), isi di Kelola → Saham. Kata sandi hanya dikirim ke `https://script.google.com/` dan tidak ikut cadangan Drive.
 - Harga terakhir disimpan di `catu.px` (tetap tampil saat offline). Diambil saat aplikasi dibuka/kembali (paling sering 15 menit sekali), lewat tombol Perbarui, dan setelah menambah kode yang belum berharga.
 - Kode yang tidak ada di Lumbung tampil "Menunggu harga" dan tidak masuk nilai pasar maupun modal. Nilai pasar **tidak** masuk Total saldo dompet.
+- **Dompet terhubung:** tiap saham bisa dihubungkan ke satu dompet (`stocks[].w`). Saldo dompet itu = nilai pasar saham yang terhubung (`stkWalVal`, harga dari Lumbung), jadi ikut Total saldo, kelompok, dan titik terakhir grafik kekayaan (titik lama tetap hasil transaksi, karena riwayat harga saham tidak disimpan). Dompet terhubung tidak bisa dipakai catat, transfer, atau kartu, dan tidak bisa dihapus selagi terhubung. Yang boleh dihubungkan hanya dompet **kosong** (tanpa transaksi, saldo awal, atau kartu), supaya tidak ada uang yang hilang dari hitungan. Saham yang masih menunggu harga tidak dihitung di saldo.
 - Jumlah: koma = desimal; untuk saham IDX (lembar) titik dibaca sebagai pemisah ribuan. Mode privasi menyamarkan jumlah dan nominal.
 
 ## Cadangan, ekspor, pengingat
