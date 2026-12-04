@@ -24,7 +24,6 @@ Butuh Node dan paket `playwright` (Chromium). Yang diuji:
 - Saldo dan tagihan (`effect`, `recalc`): pengeluaran, pemasukan, transfer, bayar kartu, gestun.
 - Gestun skema A/B, limit kartu dan plafon bersama, tagihan berulang, `nextOcc`/`recDate`, ringkasan bulanan, `series`.
 - `normalize` (data lama/impor yang rusak) dan data contoh.
-- Saham & kripto: `lbPrices`, nilai/untung-rugi, `normalize`, `qtyNum`, form, ambil harga dari Lumbung (dengan `fetch` tiruan), privasi, dompet terhubung (saldo, total, grafik, larangan transaksi).
 - Uji asap: semua halaman dan sheet terbuka tanpa galat JavaScript.
 
 Setelah mengubah logika hitungan, jalankan uji ini sebelum menggabungkan. Kalau menambah fungsi hitungan baru, tambahkan ujinya di `tests/cases.js`.
@@ -56,14 +55,6 @@ Donat memakai cincin tipis bertepi bulat. Kategori di bawah 3% (atau di luar 6 t
 
 ## Kalkulator nominal
 Papan angka berupa grid 4×4 yang sejajar: angka dan tombol = di kiri, operator ÷ × − + di satu kolom di kanan dengan tinggi baris yang sama. Tombol hapus (⌫) ada di sebelah kanan tampilan nominal; ketuk menghapus satu karakter, tahan untuk mengosongkan. Tinggi tombol menyesuaikan tinggi layar (52/46/42 px) supaya tombol Simpan tidak menutup baris bawah.
-
-## Saham & kripto (harga dari Lumbung)
-Kelola → Saham (dan blok *Saham & kripto* di Beranda) mencatat jenis (`idx`/`us`/`crypto`, sama dengan Lumbung), kode, jumlah, dan total modal rupiah di `S.stocks`. Harga per unit dalam rupiah diambil dari **Lumbung** (dasbor portofolio di situs yang sama, robotnya memperbarui harga dari Yahoo/CoinGecko tiap jam): Catu memanggil aksi `list` Apps Script Lumbung dan memakai `px` dari snapshot bertanggal terbaru (`lbPrices`). Catu tidak bisa mengambil harga Yahoo sendiri karena Yahoo menolak permintaan dari halaman web.
-- Sambungan memakai kunci localStorage yang sama dengan Lumbung (`pf-api`: URL + kata sandi), jadi bila Lumbung sudah masuk di browser yang sama, tidak perlu diisi lagi; bila belum (mis. Catu dipasang sebagai aplikasi di iPhone, yang penyimpanannya terpisah dari Safari), isi di Kelola → Saham. Kata sandi hanya dikirim ke `https://script.google.com/` dan tidak ikut cadangan Drive.
-- Harga terakhir disimpan di `catu.px` (tetap tampil saat offline). Diambil saat aplikasi dibuka/kembali (paling sering 15 menit sekali), lewat tombol Perbarui, dan setelah menambah kode yang belum berharga.
-- Kode yang tidak ada di Lumbung tampil "Menunggu harga" dan tidak masuk nilai pasar maupun modal. Nilai pasar **tidak** masuk Total saldo dompet.
-- **Dompet terhubung:** tiap saham bisa dihubungkan ke satu dompet (`stocks[].w`). Saldo dompet itu = nilai pasar saham yang terhubung (`stkWalVal`, harga dari Lumbung), jadi ikut Total saldo, kelompok, dan titik terakhir grafik kekayaan (titik lama tetap hasil transaksi, karena riwayat harga saham tidak disimpan). Dompet terhubung tidak bisa dipakai catat, transfer, atau kartu, dan tidak bisa dihapus selagi terhubung. Yang boleh dihubungkan hanya dompet **kosong** (tanpa transaksi, saldo awal, atau kartu), supaya tidak ada uang yang hilang dari hitungan. Saham yang masih menunggu harga tidak dihitung di saldo.
-- Jumlah: koma = desimal; untuk saham IDX (lembar) titik dibaca sebagai pemisah ribuan. Mode privasi menyamarkan jumlah dan nominal.
 
 ## Cadangan, ekspor, pengingat
 - Atur → Data: **Cadangkan sekarang** (unduh file `.json`, mencatat `settings.lastBackup`) dan **Ekspor CSV** (pemisah `;`, BOM UTF-8, terbuka benar di Excel Indonesia). Beranda menampilkan pengingat kalau data belum dicadangkan 7 hari (tombol Nanti menunda 3 hari).

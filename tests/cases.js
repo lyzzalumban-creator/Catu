@@ -350,7 +350,7 @@ t('pengaturan: ringkasan menu mengikuti keadaan', () => {
   fresh(); S.settings.gestun = false; S.settings.calendar = true; S.settings.sigOn = false; ui.view = 'set'; ui.setSec = null; render();
   const txt = [...document.querySelectorAll('#view .sm-r small')].map((e) => e.textContent).join('|');
   ok(txt.includes('1 dari 3 aktif'), 'fitur: 1 dari 3 aktif');
-  ok(txt.includes('7 dari 7 blok tampil'), 'susunan beranda');
+  ok(txt.includes('6 dari 6 blok tampil'), 'susunan beranda');
   ui.view = 'home';
 });
 
@@ -551,118 +551,12 @@ t('contoh: deterministik (dua kali bangun sama)', () => {
   eq(a.tx.reduce((s, x) => s + x.amt, 0), b.tx.reduce((s, x) => s + x.amt, 0));
 });
 
-/* ============ saham & kripto (harga dari Lumbung) ============ */
-t('saham: lbPrices memilih snapshot terbaru (urutan di Sheet bisa acak) dan menormalkan kunci', () => {
-  const j = { history: [
-    { date: '2026-11-15', px: { 'idx:BBCA': 9000 } },
-    { date: '2026-11-16', at: '2026-11-16T06:30:00Z', px: { 'idx:bbca': 9500, 'crypto:BTC': 1.5e9, 'us:X': -1, 'rusak': 5, 'us:AAPL': 'abc' } },
-    { date: '2026-11-14', px: { 'idx:BBCA': 8000 } },
-    { date: 'bukan-tanggal', px: { 'idx:BBCA': 1 } }, null, { date: '2026-11-17' } ] };
-  const p = lbPrices(j);
-  eq(p.px, { 'idx:BBCA': 9500, 'crypto:BTC': 1.5e9 }, 'harga <= 0, bukan angka, dan kunci tanpa jenis dibuang');
-  eq(p.at, Date.parse('2026-11-16T06:30:00Z'));
-  eq(lbPrices({ history: [] }), null); eq(lbPrices(null), null); eq(lbPrices({ history: 'x' }), null);
-});
-t('saham: nilai pasar, untung/rugi, dan aset tanpa harga tidak ikut ringkasan', () => {
-  fresh({ stocks: [{ id: 's1', t: 'idx', code: 'bbca', qty: 500, cost: 4000000 }, { id: 's2', t: 'crypto', code: 'BTC', qty: 0.01, cost: 0 }, { id: 's3', t: 'us', code: 'ZZZ', qty: 2, cost: 999 }] });
-  eq(S.stocks[0].code, 'BBCA', 'kode jadi huruf besar');
-  PX = { px: { 'idx:BBCA': 9000, 'crypto:BTC': 1.5e9 }, at: 0, got: Date.now(), err: '' };
-  const r = stkRows();
-  eq(r.map((x) => x.val), [4500000, 15000000, null]);
-  eq(r[0].pnl, 500000); eq(r[0].pct, 0.125); eq(r[1].pct, null, 'tanpa modal: tanpa persen');
-  eq(stkSum(r), { val: 19500000, cost: 4000000, pnl: 15500000, pct: 3.875, wait: 1 });
-  PX = { px: {}, at: 0, got: 0, err: '' };
-});
-t('saham: normalize membuang baris rusak', () => {
-  fresh({ stocks: [{ id: 'a', t: 'idx', code: 'BBRI', qty: 100 }, { id: 'b', t: 'gold', code: 'X', qty: 1 }, { id: 'c', t: 'idx', code: ' ', qty: 1 }, { id: 'd', t: 'us', code: 'AAPL', qty: 0 }, { t: 'us', code: 'MSFT', qty: 1 }, null, { id: 'e', t: 'us', code: 'NVDA', qty: '3', cost: -5 }] });
-  eq(S.stocks, [{ id: 'a', t: 'idx', code: 'BBRI', qty: 100, cost: 0 }, { id: 'e', t: 'us', code: 'NVDA', qty: 3, cost: 0 }]);
-  eq(normalize({}).stocks, [], 'data lama tanpa saham');
-});
-t('saham: qtyNum (koma desimal, titik ribuan untuk lembar IDX)', () => {
-  eq(qtyNum('1.500', 'idx'), 1500); eq(qtyNum('0,25', 'crypto'), 0.25); eq(qtyNum('1.234,5', 'us'), 1234.5);
-  eq(qtyNum('0.005', 'crypto'), 0.005); eq(qtyNum('', 'idx'), 0); eq(qtyNum('-3', 'us'), 0); eq(qtyNum('abc', 'us'), 0);
-});
-t('saham: form tambah, tolak dobel, ubah, hapus', () => {
-  fresh();
-  const fill = (o) => { Object.entries(o).forEach(([k, v]) => { document.querySelector('#panel [name="' + k + '"]').value = v; }); };
-  openForm('stock'); fill({ t: 'idx', code: 'bbca ', qty: '1.000', cost: '9.000.000' }); saveForm();
-  eq(S.stocks.map((x) => [x.t, x.code, x.qty, x.cost]), [['idx', 'BBCA', 1000, 9000000]]);
-  openForm('stock'); fill({ t: 'idx', code: 'BBCA', qty: '5' }); saveForm();
-  eq(S.stocks.length, 1, 'kode sama di jenis sama ditolak'); ok(ui.sheet === 'form', 'lembar tetap terbuka');
-  closeSheet(); openForm('stock'); fill({ t: 'idx', code: 'BBRI', qty: '0' }); saveForm();
-  eq(S.stocks.length, 1, 'jumlah 0 ditolak'); closeSheet();
-  openForm('stock', S.stocks[0].id); fill({ qty: '1.500' }); saveForm();
-  eq(S.stocks[0].qty, 1500, 'ubah jumlah');
-  openForm('stock', S.stocks[0].id); const b = document.querySelector('#panel [data-action="fdelform"]'); deleteForm(b); deleteForm(b);
-  eq(S.stocks.length, 0, 'hapus (ketuk dua kali)');
-});
-t('saham: harga diambil dari Lumbung dengan sandi tersimpan, hanya ke script.google.com', async () => {
-  fresh({ stocks: [{ id: 's1', t: 'idx', code: 'BBCA', qty: 100, cost: 0 }] });
-  const real = window.fetch, sent = [];
-  window.fetch = async (u, o) => { sent.push([u, JSON.parse(o.body)]); return { ok: true, text: async () => JSON.stringify({ history: [{ date: '2026-11-17', px: { 'idx:BBCA': 9100 } }] }) }; };
-  try {
-    safeStorage.set('pf-api', JSON.stringify({ url: 'https://contoh.com/exec', token: 'r' }));
-    PX = { px: {}, at: 0, got: 0, err: '' }; await pxFetch(true);
-    eq(sent.length, 0, 'URL selain script.google.com tidak dikirimi kata sandi');
-    safeStorage.set('pf-api', JSON.stringify({ url: 'https://script.google.com/macros/s/x/exec', token: 'r' }));
-    await pxFetch(true);
-    eq(sent.map((x) => x[1]), [{ token: 'r', action: 'list' }]);
-    eq(stkRows()[0].val, 910000); eq(PX.err, '');
-    await pxFetch(); eq(sent.length, 1, 'tidak diambil ulang dalam 15 menit');
-    window.fetch = async () => ({ ok: true, text: async () => JSON.stringify({ error: 'Kata sandi salah' }) });
-    await pxFetch(true);
-    ok(/Kata sandi salah/.test(PX.err), 'galat Lumbung disimpan'); eq(stkRows()[0].val, 910000, 'harga lama tetap dipakai');
-  } finally { window.fetch = real; localStorage.removeItem('pf-api'); localStorage.removeItem('catu.px'); PX = { px: {}, at: 0, got: 0, err: '' }; }
-});
-t('saham: dompet terhubung, saldo = nilai pasar, ikut total dan titik terakhir grafik, tak bisa dipakai transaksi', () => {
-  const W = [{ id: 'w1', g: 'g1', name: 'Utama', open: 1000000 }, { id: 'w3', g: 'g1', name: 'Saham', open: 0 }];
-  fresh({ wallets: W, stocks: [{ id: 's1', t: 'idx', code: 'BBCA', qty: 100, cost: 800000, w: 'w3' }, { id: 's2', t: 'crypto', code: 'BTC', qty: 0.01, cost: 0, w: 'w3' }, { id: 's3', t: 'us', code: 'ZZZ', qty: 1, cost: 0, w: 'w3' }, { id: 's4', t: 'idx', code: 'GOTO', qty: 10, cost: 0 }] });
-  PX = { px: { 'idx:BBCA': 9000, 'crypto:BTC': 1.5e9, 'idx:GOTO': 100 }, at: 0, got: Date.now(), err: '' };
-  recalc();
-  eq(D.bal.w3, 900000 + 15000000, 'saldo dompet = nilai saham yang berharga; yang menunggu harga tidak dihitung');
-  eq(D.bal.w1, 1000000, 'dompet lain tidak terpengaruh');
-  eq(net(), 1000000 + 15900000, 'ikut total kekayaan; saham tanpa dompet (GOTO) tidak ikut');
-  eq(series().at(-1).a, 1000000 + 15900000, 'titik terakhir grafik sama dengan total');
-  S.tx.push(tx({ t: 'inc', acc: 'w3', amt: 5000000, cat: 'k2' })); recalc();
-  eq(D.bal.w3, 15900000, 'transaksi di dompet terhubung tidak mengubah saldo');
-  S.tx.pop(); recalc();
-  const w3 = S.wallets[1]; ok(!canExp(w3) && !canInc(w3) && !canXfer(w3), 'dompet terhubung tak bisa catat/transfer'); ok(canExp(S.wallets[0]) && canInc(S.wallets[0]) && canXfer(S.wallets[0]), 'dompet biasa tetap bisa');
-  S.stocks = S.stocks.filter((x) => x.w !== 'w3'); recalc(); eq(D.bal.w3, 0, 'lepas hubungan: kembali ke hasil transaksi'); ok(canExp(w3));
-  PX = { px: {}, at: 0, got: 0, err: '' };
-});
-t('saham: normalize membuang tautan ke dompet yang tidak ada', () => {
-  fresh({ stocks: [{ id: 'a', t: 'idx', code: 'BBRI', qty: 1, w: 'w1' }, { id: 'b', t: 'idx', code: 'BBCA', qty: 1, w: 'hilang' }] });
-  eq(S.stocks.map((x) => x.w), ['w1', undefined]);
-});
-t('saham: form hanya menerima dompet kosong untuk dihubungkan; dompet terhubung tak bisa dihapus', () => {
-  const W = [{ id: 'w1', g: 'g1', name: 'Utama', open: 1000000 }, { id: 'w3', g: 'g1', name: 'Saham', open: 0 }, { id: 'w4', g: 'g1', name: 'Dipakai', open: 0 }];
-  fresh({ wallets: W, tx: [tx({ t: 'inc', acc: 'w4', amt: 1000, cat: 'k2' })] });
-  const fill = (o) => { Object.entries(o).forEach(([k, v]) => { document.querySelector('#panel [name="' + k + '"]').value = v; }); };
-  openForm('stock'); fill({ t: 'idx', code: 'BBCA', qty: '10', w: 'w1' }); saveForm();
-  eq(S.stocks.length, 0, 'dompet bersaldo awal ditolak'); ok(ui.sheet === 'form');
-  fill({ w: 'w4' }); saveForm(); eq(S.stocks.length, 0, 'dompet bertransaksi ditolak');
-  fill({ w: 'w3' }); saveForm(); eq(S.stocks.map((x) => x.w), ['w3'], 'dompet kosong diterima');
-  openForm('wallet', 'w3'); const b = document.querySelector('#panel [data-action="fdelform"]'); deleteForm(b); deleteForm(b);
-  eq(S.wallets.some((x) => x.id === 'w3'), true, 'dompet terhubung saham tidak terhapus');
-  openForm('stock', S.stocks[0].id); fill({ w: '' }); saveForm(); eq(S.stocks[0].w, '', 'lepas hubungan lewat form');
-});
-t('saham: privasi menyembunyikan jumlah dan nominal di beranda', () => {
-  fresh({ stocks: [{ id: 's1', t: 'idx', code: 'BBCA', qty: 1234, cost: 1000000 }] });
-  PX = { px: { 'idx:BBCA': 9000 }, at: 0, got: Date.now(), err: '' };
-  S.settings.privacy = true; ui.view = 'home'; render();
-  const txt = document.querySelector('#view').innerText;
-  ok(/Saham & kripto/i.test(txt), 'blok tampil'); ok(!/1\.234/.test(txt) && !/11\.106\.000/.test(txt), 'jumlah dan nilai tersembunyi');
-  S.settings.privacy = false; render();
-  ok(/11\.106\.000/.test(document.querySelector('#view').innerText), 'nilai tampil saat privasi mati');
-  PX = { px: {}, at: 0, got: 0, err: '' };
-});
-
 /* ============ uji asap: halaman & sheet terbuka tanpa error JS ============ */
 const smoke = [];
 const s = (name, code) => smoke.push([name, code]);
 ['home', 'mut', 'an', 'set'].forEach((v) => s('halaman ' + v, `ui.setSec=null;ui.view='${v}';render()`));
 ['umum', 'cadangan', 'tampilan', 'layout', 'fitur', 'ekspor', 'hapus'].forEach((k) => s('Pengaturan → ' + k, `ui.view='set';ui.setSec='${k}';render()`));
-['wallet', 'cat', 'rec', 'group', 'pur', 'card', 'stock'].forEach((m) => s('Kelola → ' + m, `ui.view='manage';ui.mg='${m}';render()`));
+['wallet', 'cat', 'rec', 'group', 'pur', 'card'].forEach((m) => s('Kelola → ' + m, `ui.view='manage';ui.mg='${m}';render()`));
 s('Beranda dengan mode privasi', `S.settings.privacy=true;ui.view='home';render();S.settings.privacy=false;render()`);
 s('sheet Catat pengeluaran', `ui.view='home';render();openNew({t:'exp'})`);
 s('sheet Ubah transaksi', `openEdit(S.tx.find(x=>x.t==='exp').id)`);
@@ -673,8 +567,6 @@ s('sheet Detail dompet', `ui.accd={id:S.wallets[0].id};ui.sheet='accd';renderShe
 s('sheet Detail kartu', `ui.accd={id:S.cards[0].id};ui.sheet='accd';renderSheet()`);
 s('sheet Tambah dompet', `openForm('wallet')`);
 s('sheet Tambah kategori', `openForm('cat')`);
-s('sheet Tambah saham', `openForm('stock')`);
-s('Dompet terhubung saham: beranda, detail, Kelola', `S.wallets.push({id:'wsk',g:S.groups[0].id,name:'Saham',open:0});S.stocks=[{id:'q1',t:'idx',code:'BBCA',qty:10,cost:0,w:'wsk'}];PX={px:{'idx:BBCA':9000},at:0,got:Date.now(),err:''};recalc();ui.view='home';render();ui.accd={id:'wsk'};ui.sheet='accd';renderSheet();ui.sheet=null;ui.view='manage';ui.mg='wallet';render();ui.mg='stock';render();S.stocks=[];S.wallets.pop();PX={px:{},at:0,got:0,err:''};recalc();ui.view='home';render()`);
 s('sheet Ekspor cadangan', `ui.backup={mode:'export'};ui.sheet='backup';renderSheet()`);
 s('sheet Koleksi teman', `openKoleksi()`);
 s('Koleksi: bungkus terbuka & hasil', `openKoleksi();ui.mk={phase:'tearing',res:{c:MK[0],isNew:true}};renderSheet();ui.mk.phase='reveal';renderSheet()`);
