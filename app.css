@@ -1441,3 +1441,10 @@ textarea{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--tx);bac
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
   .mhero{background:rgba(22,28,25,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 0 0 1px rgba(255,255,255,.06)}
 }
+/* saham & kripto (nilai ikut harga Lumbung) */
+.stk-pl{display:block;font-size:12.5px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.stk-pl .mute{font-weight:500}
+.lr small.pos,.lr small.neg{font-weight:600;font-variant-numeric:tabular-nums}.lr small.pos{color:var(--acc)}.lr small.neg{color:var(--neg)}
+.stk-src{margin:8px 4px 0}
+.stk-lb{margin-top:6px}
+.shi b .stk-tk{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:-.02em}
