@@ -848,6 +848,48 @@ t('beranda: susunan lama yang belum diubah tampil Dompet dulu tanpa menulis data
   ui.setSec = null; safeStorage.del('penniq.bt'); safeStorage.del('penniq.lo'); ui.hmTab = '';
 });
 
+t('transaksi: Filter membuka pilihan, filter aktif tampil sebagai label yang bisa dihapus', () => {
+  fresh({ tx: [tx({ t: 'exp', amt: 20000, acc: 'w1', cat: 'k1', d: '2026-11-17' }), tx({ t: 'exp', amt: 15000, acc: 'w1', cat: 'k1', d: '2026-11-16' }), tx({ t: 'inc', amt: 500000, acc: 'w2', cat: 'k2', d: '2026-11-15' }), tx({ t: 'exp', amt: 7000, acc: 'w2', cat: 'k1', d: '2026-11-14' })] }); ui.view = 'mut'; ui.mutF = 'all'; ui.mutFO = false; ui.mutS = false; ui.mutQ = ''; render();
+  ok(!document.querySelector('#mutfl'), 'pilihan filter tertutup bawaan');
+  eq(document.querySelector('.mfb').getAttribute('aria-expanded'), 'false');
+  A.mutfo(); ok(document.querySelector('#mutfl .chip'), 'pilihan terbuka');
+  A.mutf(document.querySelector('#mutfl [data-arg=exp]'), 'exp');
+  ok(!document.querySelector('#mutfl'), 'pilihan menutup setelah memilih');
+  ok(/Keluar/.test(document.querySelector('.mfa').textContent), 'label filter aktif');
+  ok([...document.querySelectorAll('#mutBody .tr2 .lr b')].every((b) => /−/.test(b.textContent)), 'hanya pengeluaran');
+  A.mutf(document.querySelector('.mfx'), 'all'); ok(!document.querySelector('.mfa'), 'label hilang setelah dihapus');
+});
+
+t('transaksi: semua hari terbuka, judul hari bukan tombol, kartu bulan berisi deret bulan dan Selisih', () => {
+  fresh({ tx: [tx({ t: 'exp', amt: 20000, acc: 'w1', cat: 'k1', d: '2026-11-17' }), tx({ t: 'exp', amt: 15000, acc: 'w1', cat: 'k1', d: '2026-11-16' }), tx({ t: 'inc', amt: 500000, acc: 'w2', cat: 'k2', d: '2026-11-15' }), tx({ t: 'exp', amt: 7000, acc: 'w2', cat: 'k1', d: '2026-11-14' })] }); ui.view = 'mut'; ui.mutF = 'all'; ui.mutFO = false; ui.mutQ = ''; ui.mutS = false; render();
+  const days = [...document.querySelectorAll('#mutBody .md')];
+  eq(days.length, 4, 'empat hari'); ok( days.every((d) => d.classList.contains('open') && d.querySelector('.tr2')), 'semua hari menampilkan transaksinya');
+  ok(!document.querySelector('#mutBody .md button.dh3') && document.querySelector('#mutBody h3.dhs'), 'judul hari = h3');
+  ok(document.querySelector('.mhero #mtabs .mm.on') && document.querySelector('.mhero .msum3'), 'deret bulan + Selisih di satu kartu');
+  const b = document.querySelector('.msum3'); A.msumt(b);
+  ok(document.querySelector('#msd').classList.contains('open') && b.getAttribute('aria-expanded') === 'true', 'rincian masuk/keluar terbuka');
+  A.msumt(b); ui.msumO = false;
+  S.settings.privacy = true; render(); ok(!/\d/.test(document.querySelector('.msum3 .ms-v').textContent), 'mode privasi menyembunyikan Selisih');
+  S.settings.privacy = false;
+  A.muts(); const q = document.querySelector('#mutq'); q.value = 'zzzz-tidak-ada'; q.dispatchEvent(new Event('input', { bubbles: true }));
+  ok(document.querySelector('#mtabs .mm.on'), 'deret bulan tetap ada setelah mencari');
+  ok(/Tidak ada transaksi/.test(document.querySelector('#mutBody').textContent), 'hasil cari kosong');
+  A.muts(); render();
+});
+
+t('transaksi: ketuk batang hari → daftar melompat ke hari itu; hari dengan rencana membuka panel', () => {
+  fresh({ tx: [tx({ t: 'exp', amt: 20000, acc: 'w1', cat: 'k1', d: '2026-11-17' }), tx({ t: 'exp', amt: 15000, acc: 'w1', cat: 'k1', d: '2026-11-16' }), tx({ t: 'inc', amt: 500000, acc: 'w2', cat: 'k2', d: '2026-11-15' }), tx({ t: 'exp', amt: 7000, acc: 'w2', cat: 'k1', d: '2026-11-14' })] }); ui.view = 'mut'; ui.mutF = 'all'; ui.mutQ = ''; ui.mutS = false; ui.mutSel = ''; ui.calFull = false; render();
+  const bars = [...document.querySelectorAll('.cbars .cd.has')];
+  const jump = bars.find((b) => document.getElementById('md-' + b.dataset.arg) && !planFor(b.dataset.arg).length);
+  ok(jump, 'ada hari bertransaksi tanpa rencana');
+  A.mutcal(jump, jump.dataset.arg);
+  eq(ui.mutSel, '', 'tidak membuka panel');
+  ok(document.getElementById('md-' + jump.dataset.arg).classList.contains('flash'), 'judul hari disorot');
+  ok(jump.classList.contains('sel'), 'batang terpilih ditandai');
+  const plan = bars.find((b) => planFor(b.dataset.arg).length);
+  if (plan) { A.mutcal(plan, plan.dataset.arg); eq(ui.mutSel, plan.dataset.arg, 'hari dengan rencana: panel terbuka'); A.mutcalx(); }
+});
+
 const smoke = [];
 const s = (name, code) => smoke.push([name, code]);
 ['home', 'mut', 'an', 'set'].forEach((v) => s('halaman ' + v, `ui.setSec=null;ui.view='${v}';render()`));

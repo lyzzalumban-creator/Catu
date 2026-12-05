@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fase 2 · Transaksi · 3 arah wireframe</title>
+<style>
+:root{--ink:#1d1d1f;--mid:#6b6b73;--line:#c9c9cf;--fill:#ececf0;--fill2:#dcdce2;--acc:#4f7d12;--fold:#d33}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f7f7f9}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:20px;margin:36px 0 6px}
+p{margin:6px 0}
+.lead{color:var(--mid)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;min-width:90px;text-align:left;vertical-align:top}
+th{background:var(--fill)}
+.ok{color:#1f6f2b;font-weight:600}.no{color:#a32020;font-weight:600}
+.tw{overflow-x:auto;margin:12px 0}.tw table{margin:0}
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:22px;margin-top:18px}
+.dir{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.dir h3{margin:0 0 4px;font-size:18px}
+.dir .tag{display:inline-block;font-size:12px;font-weight:700;background:var(--ink);color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px}
+ul{margin:6px 0 10px;padding-left:20px}
+li{margin:2px 0}
+/* ponsel 390 lebar, digambar 300px (skala ≈0,77) */
+.ph{position:relative;width:300px;height:760px!important;margin:12px auto 8px;border:2px solid var(--ink);border-radius:22px;padding:8px;background:#fff;overflow:hidden}
+.fold{position:absolute;left:0;right:0;border-top:2px dashed var(--fold);z-index:3}
+.fold span{position:absolute;right:6px;top:-18px;font-size:11px;color:var(--fold);background:#fff;padding:0 3px}
+.dock{position:absolute;left:14px;right:14px;height:40px;border-radius:20px!important;border-radius:17px;background:var(--fill2);border:1px solid var(--line);z-index:2;display:flex;justify-content:space-around;align-items:center;font-size:9px;color:var(--mid)}
+.b{background:var(--fill);border-radius:8px;margin:0 0 3px;padding:4px 8px;font-size:11px;color:var(--ink);position:relative;min-height:40px;display:flex;flex-direction:column;justify-content:center}
+.b.row{flex-direction:row}
+.b.o{min-height:46px}.g3 .b{min-height:46px;align-items:center}
+.b.d{background:var(--fill2)}
+.b.o{background:#fff;border:1px dashed var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.big{font-size:20px;font-weight:700}
+.sm{font-size:10px;color:var(--mid)}
+.lbl{font-size:11px;font-weight:700;height:31px;align-items:flex-end;padding:0 2px 5px;margin:0;display:flex;justify-content:space-between}
+.lbl i{font-style:normal;font-weight:500;color:var(--mid)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}.chips span{background:var(--fill2);border-radius:9px;padding:1px 6px;font-size:9px}
+.chips span.on{background:var(--ink);color:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.spark{height:22px;background:linear-gradient(135deg,transparent 45%,var(--line) 46%,var(--line) 50%,transparent 51%);border-radius:4px}
+.chart{height:var(--h,90px);border-radius:6px;background:repeating-linear-gradient(0deg,var(--fill) 0 18px,#fff 18px 19px)}
+.bar{height:5px;border-radius:3px;background:var(--fill2);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.note{position:absolute;right:10px;background:#ffe9a8;color:#5a4300;font-size:9px;font-weight:700;border-radius:5px;padding:0 4px;z-index:4}
+.seg{height:37px;align-items:stretch;display:flex;background:var(--fill2);border-radius:10px;padding:3px;gap:3px}.seg span{flex:1;display:flex;align-items:center;justify-content:center;font-size:10px;border-radius:8px}.seg span.on{background:#fff;font-weight:700}
+.cards{height:58px;border-radius:8px;background:repeating-linear-gradient(180deg,var(--fill2) 0 14px,var(--fill) 14px 15px)}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:26px}
+.q ol{padding-left:20px}
+small.k{color:var(--mid)}
+.tx{min-height:43px}.dh{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--mid);padding:6px 4px 3px}
+.bars{display:flex;gap:6px;align-items:flex-end;height:34px;padding:0 4px}.bars i{flex:1;background:var(--fill2);border-radius:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>Fase 2 · putaran 2 · Transaksi</h1>
+<p class="lead">Tiga arah wireframe untuk dipilih (atau dicampur). Abu-abu, tanpa warna, supaya yang dinilai susunan dan urutannya, belum gayanya. Warna lime, tema gelap, dan gaya baris transaksi tetap dipakai di semua arah. Data: data contoh, Desember.</p>
+
+<h2>Masalah yang mau diselesaikan</h2>
+<div class="tw"><table>
+<tr><th>Ukuran</th><th>Sekarang</th><th>Target Fase 0</th></tr>
+<tr><td>Baris transaksi terlihat tanpa geser (390)</td><td>4</td><td>≥8</td></tr>
+<tr><td>Baris transaksi terlihat tanpa geser (320)</td><td>0 (kartu ringkasan dan tombol + memenuhi layar)</td><td>≥4</td></tr>
+<tr><td>Posisi baris pertama (390)</td><td>y≈500 (judul, deret bulan, filter, kartu Selisih + grafik 7 hari, judul hari)</td><td>≤y=300</td></tr>
+<tr><td>Zoom 200%</td><td>deret bulan meluap ke samping; tanggal kalender 15px</td><td>tidak meluap, target ≥44px</td></tr>
+<tr><td>Target ketuk &lt;44px</td><td>chip filter 34px (6), tanggal kalender 33–43px (7)</td><td>0</td></tr>
+<tr><td>Hari selain hari ini</td><td>terlipat; perlu 1 ketukan per hari untuk melihat isinya</td><td>(tergantung jawabanmu, pertanyaan 3)</td></tr>
+</table></div>
+
+<h2>Perbandingan cepat</h2>
+<p class="lead">Angka di bawah adalah <b>perkiraan</b> dari tinggi baris (baris 56px, judul hari 32px). Angka sebenarnya diukur dengan skrip yang sama setelah arah yang dipilih dibangun.</p>
+<div class="tw"><table>
+<tr><th></th><th>A · Ringkas di atas</th><th>B · Grafik harian jadi navigasi</th><th>C · Daftar dulu</th></tr>
+<tr><td>Baris pertama (390)</td><td class="ok">y≈250</td><td class="ok">y≈280</td><td class="ok">y≈205</td></tr>
+<tr><td>Baris terlihat tanpa geser (390 / 320)</td><td class="ok">8 / 4</td><td>7 / 3</td><td class="ok">9 / 5</td></tr>
+<tr><td>Ganti bulan</td><td>‹ › di samping judul, atau ketuk nama bulan → pilih bulan</td><td>deret bulan seperti sekarang (dipendekkan)</td><td>ketuk "Des 2026 ▾" → pilih bulan</td></tr>
+<tr><td>Selisih masuk/keluar bulan ini</td><td class="ok">satu baris, selalu terlihat; ketuk untuk rincian + grafik 7 hari</td><td class="ok">di samping deret bulan</td><td>baris pertama daftar (ikut tergulir)</td></tr>
+<tr><td>Grafik 7 hari / kalender</td><td>1 ketukan (dibuka di tempat)</td><td class="ok">selalu terlihat; ketuk hari → daftar melompat ke hari itu</td><td class="no">pindah ke Analitik</td></tr>
+<tr><td>Filter (Semua, Keluar, Masuk, Kartu, Transfer)</td><td>chip satu baris, 44px</td><td>tombol "Filter" → pilihan</td><td>tombol "Semua ▾" → pilihan</td></tr>
+<tr><td>Perubahan buat kebiasaanmu</td><td>sedang</td><td>kecil</td><td>besar</td></tr>
+<tr><td>Risiko utama</td><td>rincian bulan butuh 1 ketukan</td><td>paling sedikit baris yang terlihat</td><td>grafik harian hilang dari halaman ini</td></tr>
+</table></div>
+
+<div class="dirs">
+
+<!-- ===================== A ===================== -->
+<section class="dir">
+<h3><span class="tag">A</span>Ringkas di atas</h3>
+<p>Semua bagian tetap ada di halaman ini, tapi bagian atas dipadatkan jadi tiga baris tipis. Grafik 7 hari dibuka saat dibutuhkan.</p>
+<div class="ph">
+  <div class="b o row"><span>☻ penniq · Sabtu, 5 Des</span><span>Lokal · 👁</span></div>
+  <div class="b row" style="min-height:40px"><span><b>Transaksi</b></span><span>‹ <b>Des 2026</b> › &nbsp; 🔍</span></div>
+  <div class="chips" style="margin:4px 0 6px"><span class="on">Semua</span><span>Keluar</span><span>Masuk</span><span>Kartu</span><span>Transfer</span></div>
+  <div class="b row"><span class="sm">Selisih <span class="note" style="position:static;margin-left:4px">▾ rincian + grafik 7 hari</span></span><span><b>−Rp 1.945.000</b> ▾</span></div>
+  <div class="dh"><span>Hari ini · 6</span><span>−81rb</span></div>
+  <div class="b row tx"><span>Transport · Ojek online<br><span class="sm">Cashback</span></span><b>−17.000</b></div><div class="b row tx"><span>Makan · Kopi &amp; jajan<br><span class="sm">Gold Plus</span></span><b>−63.500</b></div><div class="b row tx"><span>Bayar kartu<br><span class="sm">Bank Digital → Cashback</span></span><b>⇄ 286.000</b></div><div class="b row tx"><span>Bayar kartu<br><span class="sm">Bank Utama → Premier</span></span><b>⇄ 513.000</b></div><div class="b row tx"><span>Makan · Makan siang<br><span class="sm">Tunai</span></span><b>−32.000</b></div><div class="b row tx"><span>Belanja · Kebutuhan<br><span class="sm">E-Wallet A</span></span><b>−48.000</b></div>
+  <div class="dh"><span>Kemarin · 3</span><span>−505rb</span></div>
+  <div class="b row tx"><span>Makan · Kopi &amp; jajan<br><span class="sm">E-Wallet C</span></span><b>−34.500</b></div><div class="b row tx"><span>Makan · Makan siang<br><span class="sm">Tunai</span></span><b>−41.000</b></div>
+  <div class="fold" style="top:658px"><span>batas layar 390×844</span></div>
+  <div class="dock" style="top:604px">Beranda · <b>Transaksi</b> · Analitik · Kelola · Atur · ⊕</div>
+</div>
+<p class="sm">Judul hari menempel di atas saat digulir, jadi tanggal dan totalnya selalu terlihat.</p>
+<b>Untung</b>
+<ul><li>Selisih bulan tetap terlihat, hanya lebih tipis.</li><li>8 baris di layar pertama (390), 4 di 320.</li><li>Deret bulan yang meluap di zoom 200% diganti tombol ‹ ›.</li></ul>
+<b>Rugi</b>
+<ul><li>Grafik 7 hari dan Masuk/Keluar butuh 1 ketukan.</li><li>Lompat jauh antar-bulan lewat pemilih bulan, bukan geser deret.</li></ul>
+</section>
+
+<!-- ===================== B ===================== -->
+<section class="dir">
+<h3><span class="tag">B</span>Grafik harian jadi navigasi</h3>
+<p>Paling dekat dengan yang sekarang. Deret bulan dan grafik 7 hari tetap, tapi digabung dalam satu kartu pendek. Ketuk batang hari → daftar melompat ke hari itu.</p>
+<div class="ph">
+  <div class="b o row"><span>☻ penniq · Sabtu, 5 Des</span><span>Lokal · 👁</span></div>
+  <div class="b row" style="min-height:40px"><span><b>Transaksi</b></span><span>Filter · 🔍</span></div>
+  <div class="b" style="padding:6px 8px">
+    <div class="row"><span>Okt · Nov · <b><u>Des</u></b> · Jan</span><b>−1.945.000</b></div>
+    <div class="bars" style="margin-top:5px"><i style="height:30%"></i><i style="height:60%"></i><i style="height:40%"></i><i style="height:20%"></i><i style="height:35%"></i><i style="height:45%"></i><i style="height:90%;background:var(--ink)"></i></div>
+    <div class="row sm" style="padding:2px 4px 0"><span>29</span><span>30</span><span>1</span><span>2</span><span>3</span><span>4</span><span><b>5</b></span></div>
+  </div>
+  <div class="dh"><span>Hari ini · 6</span><span>−81rb</span></div>
+  <div class="b row tx"><span>Transport · Ojek online<br><span class="sm">Cashback</span></span><b>−17.000</b></div><div class="b row tx"><span>Makan · Kopi &amp; jajan<br><span class="sm">Gold Plus</span></span><b>−63.500</b></div><div class="b row tx"><span>Bayar kartu<br><span class="sm">Bank Digital → Cashback</span></span><b>⇄ 286.000</b></div><div class="b row tx"><span>Bayar kartu<br><span class="sm">Bank Utama → Premier</span></span><b>⇄ 513.000</b></div><div class="b row tx"><span>Makan · Makan siang<br><span class="sm">Tunai</span></span><b>−32.000</b></div><div class="b row tx"><span>Belanja · Kebutuhan<br><span class="sm">E-Wallet A</span></span><b>−48.000</b></div>
+  <div class="dh"><span>Kemarin · 3</span><span>−505rb</span></div>
+  <div class="b row tx"><span>Makan · Kopi &amp; jajan<br><span class="sm">E-Wallet C</span></span><b>−34.500</b></div>
+  <div class="fold" style="top:658px"><span>batas layar 390×844</span></div>
+  <div class="dock" style="top:604px">Beranda · <b>Transaksi</b> · Analitik · Kelola · Atur · ⊕</div>
+</div>
+<p class="sm">Filter aktif ditampilkan sebagai label kecil di samping tombol Filter ("Keluar ×").</p>
+<b>Untung</b>
+<ul><li>Grafik 7 hari dan deret bulan tetap di layar pertama.</li><li>Grafik jadi berguna untuk navigasi, bukan hanya hiasan.</li><li>Perubahan paling kecil.</li></ul>
+<b>Rugi</b>
+<ul><li>Baris yang terlihat paling sedikit (7 di 390, 3 di 320).</li><li>Filter butuh 1 ketukan lebih banyak dari sekarang.</li><li>Deret bulan tetap perlu diatur ulang supaya tidak meluap di zoom 200%.</li></ul>
+</section>
+
+<!-- ===================== C ===================== -->
+<section class="dir">
+<h3><span class="tag">C</span>Daftar dulu</h3>
+<p>Halaman ini hanya daftar. Bulan, filter, dan cari jadi satu bilah alat. Ringkasan bulan jadi baris pertama daftar; grafik 7 hari dan kalender pindah ke Analitik.</p>
+<div class="ph">
+  <div class="b o row"><span>☻ penniq · Sabtu, 5 Des</span><span>Lokal · 👁</span></div>
+  <div class="b row" style="min-height:40px"><span><b>Des 2026 ▾</b> &nbsp; Semua ▾</span><span>🔍</span></div>
+  <div class="b row" style="min-height:30px"><span class="sm">Masuk +880rb · Keluar −2,8jt</span><b>−1.945.000</b></div>
+  <div class="dh"><span>Hari ini · 6</span><span>−81rb</span></div>
+  <div class="b row tx"><span>Transport · Ojek online<br><span class="sm">Cashback</span></span><b>−17.000</b></div><div class="b row tx"><span>Makan · Kopi &amp; jajan<br><span class="sm">Gold Plus</span></span><b>−63.500</b></div><div class="b row tx"><span>Bayar kartu<br><span class="sm">Bank Digital → Cashback</span></span><b>⇄ 286.000</b></div><div class="b row tx"><span>Bayar kartu<br><span class="sm">Bank Utama → Premier</span></span><b>⇄ 513.000</b></div><div class="b row tx"><span>Makan · Makan siang<br><span class="sm">Tunai</span></span><b>−32.000</b></div><div class="b row tx"><span>Belanja · Kebutuhan<br><span class="sm">E-Wallet A</span></span><b>−48.000</b></div>
+  <div class="dh"><span>Kemarin · 3</span><span>−505rb</span></div>
+  <div class="b row tx"><span>Makan · Kopi &amp; jajan<br><span class="sm">E-Wallet C</span></span><b>−34.500</b></div><div class="b row tx"><span>Makan · Makan siang<br><span class="sm">Tunai</span></span><b>−41.000</b></div><div class="b row tx"><span>Belanja · Online<br><span class="sm">E-Wallet C</span></span><b>−429.500</b></div>
+  <div class="fold" style="top:658px"><span>batas layar 390×844</span></div>
+  <div class="dock" style="top:604px">Beranda · <b>Transaksi</b> · Analitik · Kelola · Atur · ⊕</div>
+</div>
+<p class="sm">Di Analitik ditambah bagian "Per hari" (grafik 7 hari + kalender), ketuk tanggal → kembali ke Transaksi di hari itu.</p>
+<b>Untung</b>
+<ul><li>Baris terbanyak: 9 di 390, 5 di 320.</li><li>Bilah alat pendek, tidak meluap di zoom 200%.</li><li>Paling cepat untuk mencari dan memeriksa transaksi.</li></ul>
+<b>Rugi</b>
+<ul><li>Grafik 7 hari dan kalender hilang dari halaman ini.</li><li>Ganti bulan dan filter masing-masing 1 ketukan lebih banyak.</li><li>Perubahan terbesar untuk kebiasaanmu.</li></ul>
+</section>
+
+</div>
+
+<div class="q">
+<b>Yang perlu jawabanmu</b>
+<ol>
+<li>Arah mana: A, B, C, atau campuran (sebutkan bagian dari arah mana)?</li>
+<li>Seberapa sering kamu memakai grafik 7 hari dan kalender penuh di halaman ini: hampir tiap buka, kadang, atau jarang?</li>
+<li>Hari selain hari ini: tetap terlipat seperti sekarang (ketuk untuk buka), atau semua terbuka berurutan supaya cukup digulir?</li>
+</ol>
+</div>
+</main>
+</body>
+</html>
