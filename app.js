@@ -928,7 +928,7 @@ function render(){
   $('#view').innerHTML=VIEWS[ui.view]();
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===ui.view));if(window.navBlob)navBlob();
   {const dk=$('#dock');if(dk){const hide=!(ui.view==='home'||ui.view==='mut');dk.classList.toggle('nofab',hide);if(hide)dk.classList.remove('fab-open')}}
-  if(ui.view==='mut'){const tb=$('#mtabs'),a=tb&&tb.querySelector('.mm.on');if(a)tb.scrollLeft=a.offsetLeft-tb.clientWidth/2+a.offsetWidth/2}if(ui.view==='mut'&&window.mtabBlob)mtabBlob();
+  if(ui.view==='mut')mtabCenter();
   $('#eyeBtn').innerHTML=S.settings.privacy?IC.eyeOff:IC.eye;
   if(ui.view==='home')drawChart();
   if(ui.view==='an')drawAn();
@@ -1758,7 +1758,7 @@ function mutBody(){
   const l=mon.filter(mutFilter).filter(t=>mutMatch(t,q));
   /* ringkas: satu angka selisih + garis masuk/keluar; rinciannya muncul saat diketuk */
   const mnet=inn-out,so=!!ui.msumO;
-  const sum=`<button class="msum2 ${so?'open':''}" data-action="msumt" aria-expanded="${so}"><span class="ms-k">Selisih</span><b class="ms-v ${mnet<0?'neg':'pos'}">${mnet<0?'−':'+'}${money(Math.abs(mnet))}</b><span class="ms-bar ${inn+out?'':'z'}"><i class="in" style="flex:${inn||(inn+out?0:1)}"></i><i class="out" style="flex:${out||(inn+out?0:1)}"></i></span><span class="ms-d"><span class="ms-di"><span><i class="in"></i>Masuk <b class="pos">${money(inn)}</b></span><span><i class="out"></i>Keluar <b class="neg">${money(out)}</b></span></span></span></button>`;
+  const sum=`<div class="mh-top">${mutMonths()}<button class="msum3 ${so?'open':''}" data-action="msumt" aria-expanded="${so}" aria-controls="msd"><span class="ms-k">Selisih</span><b class="ms-v ${mnet<0?'neg':'pos'}">${S.settings.privacy?'Rp ••••':(mnet<0?'−':'+')+money(Math.abs(mnet))}</b></button></div><div class="ms-x ${so?'open':''}" id="msd"><div class="ms-xi"><span class="ms-bar ${inn+out?'':'z'}"><i class="in" style="flex:${inn||(inn+out?0:1)}"></i><i class="out" style="flex:${out||(inn+out?0:1)}"></i></span><span class="ms-di"><span><i class="in"></i>Masuk <b class="pos">${S.settings.privacy?'Rp ••••':money(inn)}</b></span><span><i class="out"></i>Keluar <b class="neg">${S.settings.privacy?'Rp ••••':money(out)}</b></span></span></div></div>`;
   /* kalender: bawaan ringkas (7 hari terakhir, satu baris); ketuk bar untuk membuka seluruh bulan. Tiap tanggal menampilkan selisih (masuk − keluar). */
   const lall=sortedTx().filter(mutFilter).filter(t=>mutMatch(t,q)),filtering=!!q||ui.mutF!=='all';
   const byD={};lall.forEach(t=>{const o=byD[t.d]||(byD[t.d]={net:0,n:0});o.n++;if(t.t==='exp'||t.t==='gfee')o.net-=t.amt;else if(t.t==='inc')o.net+=t.amt});
@@ -1799,13 +1799,12 @@ function mutBody(){
       const rows=(pl.length?`<div class="pl-h">Rencana</div>${pl.map(prow).join('')}`:'')+(o?`${pl.length?'<div class="pl-h">Transaksi</div>':''}${lall.filter(t=>t.d===ui.mutSel).map(txRow2).join('')}`:'');
       const sub=[o?o.n+' transaksi':'',pl.length?pl.length+' rencana':''].filter(Boolean).join(' · ');
       panel=`<div class="cpanel"><div class="cph"><span class="dt"><b>${esc(relDate(ui.mutSel))}</b></span>${o?`<span class="dtn ${o.net<0?'neg':o.net>0?'pos':''}">${o.net<0?'−':o.net>0?'+':''}${money(Math.abs(o.net))}</span>`:''}<button class="ibtn sm" data-action="mutcalx" aria-label="Tutup riwayat tanggal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>${rows}</div>`}}
-  /* hari ini terbuka, hari sebelumnya tertutup; saat mencari/memfilter semua terbuka. Ringkasan hari tetap terlihat di header. */
+  /* Fase 2: semua hari terbuka berurutan; judul hari menempel di atas saat digulir */
   const td=today();
   let h='',last='',buf='',net=0,cnt=0,di=0,dout=0;
-  const flush=()=>{if(!last)return;const ov=ui.mutDay[last],open=ov!==undefined?ov:(filtering||last===td);
-    /* satu baris: tanggal singkat (bulan sudah jelas dari tab), jumlah transaksi dalam lingkaran kecil, selisih ringkas di kanan */
+  const flush=()=>{if(!last)return;
     const dl=last===td?'Hari ini':last===addDays(td,-1)?'Kemarin':WD[parseD(last).getDay()]+' '+parseD(last).getDate();
-    h+=`<div class="md ${open?'open':''}" data-d="${last}"><button class="dh3 dh4" data-action="mutday" data-arg="${last}" aria-expanded="${open}" aria-label="${esc(relDate(last))}, ${cnt} transaksi, selisih ${net<0?'minus ':''}${money(Math.abs(net))}"><span class="dt"><b>${dl}</b><span class="dcn">${cnt}</span></span><span class="dtn ${net<0?'neg':net>0?'pos':''}">${S.settings.privacy?'•••':net?cmp(net):'0'}</span></button><div class="md-b"><div class="md-in">${buf}</div></div></div>`;buf='';net=0;cnt=0;di=0;dout=0};
+    h+=`<div class="md open" data-d="${last}" id="md-${last}"><h3 class="dh3 dh4 dhs"><span class="dt"><b>${dl}</b><span class="dcn" aria-label="${cnt} transaksi">${cnt}</span></span><span class="dtn ${net<0?'neg':net>0?'pos':''}" aria-label="selisih ${S.settings.privacy?'disembunyikan':(net<0?'minus ':'')+money(Math.abs(net))}">${S.settings.privacy?'•••':net?cmp(net):'0'}</span></h3><div class="md-in">${buf}</div></div>`;buf='';net=0;cnt=0;di=0;dout=0};
   l.forEach(t=>{if(t.d!==last){flush();last=t.d}buf+=txRow2(t);cnt++;if(t.t==='exp'||t.t==='gfee'){net-=t.amt;dout+=t.amt}else if(t.t==='inc'){net+=t.amt;di+=t.amt}});flush();
   const empty=`<p class="empty">${q?'Tidak ada transaksi yang cocok.':'Belum ada transaksi di '+MONF[+m.slice(5)-1]+'.'}</p>`;
   return(calOn()?`<div class="mhero">${sum}${cal}</div><div class="cpw ${panel?'open':''}"><div class="cpi">${panel}</div></div>`:sum)+`<div class="surface">${h||empty}</div>`;
@@ -1824,17 +1823,22 @@ function calSync(){
   if(open)setTimeout(()=>wrap.scrollIntoView({behavior:RM()?'auto':'smooth',block:'nearest'}),60);
 }
 VIEWS.mut=function(){
+  const fo=!!ui.mutFO,fl=MUTF.filter(f=>f[0]!=='gest'||gestOn()||ui.mutF==='gest'),fa=ui.mutF!=='all',fn=(MUTF.find(f=>f[0]===ui.mutF)||MUTF[0])[1];
+  /* Fase 2 · arah B: judul satu baris dengan Filter dan Cari; filter aktif tampil sebagai label yang bisa dihapus */
+  return`<section class="blk"><div class="blk-h mt-h"><h2 class="u-f1">Transaksi</h2><span class="mt-tools">${fa?`<span class="mfa"><span>${esc(fn)}</span><button class="mfx" data-action="mutf" data-arg="all" aria-label="Hapus filter ${esc(fn)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`:''}<button class="tbtn mfb ${fo?'on':''}" data-action="mutfo" aria-expanded="${fo}" aria-controls="mutfl">Filter</button><button class="ibtn sm ${ui.mutS?'on':''}" data-action="muts" aria-label="Cari transaksi" aria-expanded="${!!ui.mutS}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></span></div>
+    ${fo?`<div class="chips mfl" id="mutfl" role="group" aria-label="Filter transaksi">${fl.map(f=>`<button class="chip ${ui.mutF===f[0]?'on':''}" data-action="mutf" data-arg="${f[0]}" aria-pressed="${ui.mutF===f[0]}">${f[1]}</button>`).join('')}</div>`:''}
+    ${ui.mutS?`<input id="mutq" class="mutq" data-input="mutq" aria-label="Cari transaksi" placeholder="Cari catatan, kategori, dompet, nominal" value="${esc(ui.mutQ||'')}" autocomplete="off">`:''}
+    <div id="mutBody">${mutBody()}</div></section>`;
+};
+/* deret bulan: dari bulan transaksi tertua sampai 3 bulan setelah bulan ini (atau 2 setelah bulan terpilih) */
+function mutMonths(){
   const cur=today().slice(0,7),m=mutMonth(),mi=k=>+k.slice(0,4)*12+ +k.slice(5)-1,mk=n=>Math.floor(n/12)+'-'+String(n%12+1).padStart(2,'0');
-  /* deret bulan tanpa putus: dari bulan transaksi tertua sampai 3 bulan setelah bulan ini (atau 2 setelah bulan terpilih) */
   const all=S.tx.map(t=>mi(t.d.slice(0,7)));
   const a=Math.min(mi(cur),mi(m)-2,...all),z=Math.max(mi(cur)+3,mi(m)+2),months=[];
   for(let n=a;n<=z;n++)months.push(mk(n));
-  return`<section class="blk"><div class="blk-h"><h2 class="u-f1">Transaksi</h2><button class="ibtn sm ${ui.mutS?'on':''}" data-action="muts" aria-label="Cari transaksi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div>
-    ${ui.mutS?`<input id="mutq" class="mutq" data-input="mutq" placeholder="Cari catatan, kategori, dompet, nominal" value="${esc(ui.mutQ||'')}" autocomplete="off">`:''}
-    <div class="mtabs" id="mtabs">${months.map(k=>`<button class="mm ${k===m?'on':''}" data-action="mutm" data-arg="${k}"><span>${MONS[+k.slice(5)-1]}</span>${k===m?`<small>${k.slice(0,4)}</small>`:k.slice(0,4)!==m.slice(0,4)?`<small>'${k.slice(2,4)}</small>`:''}</button>`).join('')}</div>
-    <div class="chips" style="margin:var(--sp-05) 0 var(--sp-3)">${MUTF.filter(f=>f[0]!=='gest'||gestOn()||ui.mutF==='gest').map(f=>`<button class="chip ${ui.mutF===f[0]?'on':''}" data-action="mutf" data-arg="${f[0]}">${f[1]}</button>`).join('')}</div>
-    <div id="mutBody">${mutBody()}</div></section>`;
-};
+  return`<div class="mtabs mt-s" id="mtabs" aria-label="Pilih bulan">${months.map(k=>`<button class="mm ${k===m?'on':''}" data-action="mutm" data-arg="${k}" aria-current="${k===m?'true':'false'}" aria-label="${MONF[+k.slice(5)-1]} ${k.slice(0,4)}"><span>${MONS[+k.slice(5)-1]}</span>${k.slice(0,4)!==today().slice(0,4)?`<small>'${k.slice(2,4)}</small>`:''}</button>`).join('')}</div>`;
+}
+function mtabCenter(){const tb=$('#mtabs'),a=tb&&tb.querySelector('.mm.on');if(a)tb.scrollLeft=a.offsetLeft-tb.clientWidth/2+a.offsetWidth/2;if(tb&&window.mtabBlob)mtabBlob()}
 
 /* ---- grafik kekayaan ---- */
 let CH=null;
@@ -3159,8 +3163,15 @@ const A={
   },
   ansel(el,arg){ui.anSel=ui.anSel===arg?'':arg;anSelSync()},
   mutmore(){ui.mutN+=40;render()},
-  mutf(el,arg){ui.mutF=arg;ui.mutN=40;ui.mutDay={};render()},
-  mutcal(el,arg){ui.mutSel=ui.mutSel===arg?'':arg;calSync()},
+  mutf(el,arg){ui.mutF=arg;ui.mutN=40;ui.mutFO=false;kc('mut','filter '+arg);render();const b=$('.mfb');if(b&&arg!=='all'&&el&&el.closest('#mutfl'))b.focus()},
+  mutfo(){ui.mutFO=!ui.mutFO;render();if(ui.mutFO){const c=$('#mutfl .chip.on')||$('#mutfl .chip');if(c)c.focus()}},
+  /* ketuk batang hari: daftar melompat ke hari itu. Hari dengan rencana (jatuh tempo, berulang) membuka panel seperti dulu. */
+  mutcal(el,arg){
+    const d=document.getElementById('md-'+arg),pl=((ui.mutQ||'').trim()||ui.mutF!=='all')?[]:planFor(arg);
+    if(d&&!pl.length){if(ui.mutSel){ui.mutSel='';calSync()}
+      document.querySelectorAll('.cd.sel').forEach(e=>e.classList.remove('sel'));if(el)el.classList.add('sel');
+      d.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'});d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash');kc('mut','lompat hari');return}
+    ui.mutSel=ui.mutSel===arg?'':arg;calSync()},
   calfull(){
     const old=$('.mcal'),b=$('#mutBody');ui.calFull=!ui.calFull;
     if(!old||!b||RM())return b?b.innerHTML=mutBody():0;
@@ -3172,9 +3183,8 @@ const A={
     clearTimeout(old._t);old._t=setTimeout(()=>{old.style.transition=old.style.height=old.style.overflow='';old.classList.remove('cm-swap')},560);
   },
   mutcalx(){ui.mutSel='';calSync()},
-  msumt(el){ui.msumO=!ui.msumO;el.classList.toggle('open',ui.msumO);el.setAttribute('aria-expanded',ui.msumO)},
+  msumt(el){ui.msumO=!ui.msumO;el.classList.toggle('open',ui.msumO);el.setAttribute('aria-expanded',ui.msumO);const x=$('#msd');if(x)x.classList.toggle('open',ui.msumO)},
   'cal-tog'(){S.settings.calendar=!calOn();ui.mutSel='';persist();render();if(ui.sheet)renderSheet()},
-  mutday(el,arg){const m=el.closest('.md');if(!m)return;const o=!m.classList.contains('open');m.classList.toggle('open',o);el.setAttribute('aria-expanded',o);const c=el.querySelector('.chev');if(c)c.classList.toggle('o',o);ui.mutDay[arg]=o},
   mutm(el,arg){
     const old=mutMonth();if(old===arg)return;
     const tb0=$('#mtabs'),sl=tb0?tb0.scrollLeft:0;
@@ -3397,7 +3407,7 @@ function onInput(e){
     if(!cur||cur===prev){const sg=el.value?budSuggest(el.value):0;a.value=sg?nf.format(sg):'';a.dataset.sug=sg||'';if(hn)hn.textContent=budHint(sg)}}
   else if(h==='pusel'){const n=$('#f_pun');if(n){n.hidden=el.value!=='__new';if(!n.hidden)n.focus()}}
   else if(h==='money'){const n=num(el.value);el.value=n?nf.format(n):''}
-  else if(h==='mutq'){ui.mutQ=el.value;ui.mutDay={};const b=$('#mutBody');if(b)b.innerHTML=mutBody()}
+  else if(h==='mutq'){ui.mutQ=el.value;const b=$('#mutBody');if(b){b.innerHTML=mutBody();mtabCenter()}}
   else if(h==='sigmin'){const n=num(el.value);el.value=n?nf.format(n):'';if(n>0){S.settings.sigMin=n;persist();document.querySelectorAll('.sigpre button').forEach(b=>b.classList.toggle('on',+b.dataset.arg===n))}}
   else if(h==='fnote')ui.flow.note=el.value;
   else if(h==='finsn'||h==='finsr'){const f=ui.flow;if(!f||!f.ins)return;

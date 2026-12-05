@@ -1618,3 +1618,74 @@ button.c-row:active{background:var(--wash-1)}
   .fab-goo{bottom:8px;height:320px}
   .dock.fab-open .fab-goo .d{transform:translateY(calc(var(--k) * -66px - 90px))}
 }
+
+/* ── Fase 2 · Transaksi (arah B): judul + Filter + Cari satu baris; kartu bulan berisi deret bulan, Selisih, dan grafik 7 hari; semua hari terbuka ── */
+.mt-h{flex-wrap:wrap;gap:var(--sp-2)}
+.mt-tools{display:flex;align-items:center;gap:var(--sp-2);margin-left:auto;min-width:0}
+.mfb{min-height:var(--hit)}
+.mfb.on{background:var(--s3);color:var(--tx)}
+.mfa{display:inline-flex;align-items:center;gap:var(--sp-05);min-height:var(--hit);padding-left:var(--sp-3);border-radius:var(--r-full);background:var(--accC);color:var(--onAccC);font-size:var(--fs-3);font-weight:650;min-width:0}
+.mfa>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mfx{display:grid;place-items:center;width:var(--hit);height:var(--hit);border-radius:var(--r-full);color:inherit;flex:none}
+.mfx:focus-visible,.mfb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mfl{margin:0 0 var(--sp-3)}
+.mfl .chip{min-height:var(--hit);padding:0 var(--sp-4)}
+.mfl .chip.on small{opacity:1}
+/* kartu bulan */
+.mhero .mh-top{display:flex;align-items:stretch;gap:var(--sp-2);padding:var(--sp-1) var(--sp-2) 0 0;border-bottom:1px solid var(--line2)}
+.mtabs.mt-s{flex:1;min-width:0;margin:0;padding:0 var(--sp-2);border-bottom:0;gap:0;scroll-snap-type:x proximity}
+.mt-s .mm{min-width:var(--hit);min-height:var(--hit);padding:var(--sp-2) var(--sp-2) var(--sp-2);font-size:var(--fs-4);justify-content:center}
+.mt-s .mm.on{font-size:var(--fs-5)}
+.mt-s .mm small{font-size:var(--fs-1)}
+.msum3{flex:none;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;min-height:var(--hit);padding:var(--sp-1) var(--sp-2);text-align:right;border-radius:var(--r-md)}
+.msum3 .ms-k{font-size:var(--fs-1);color:var(--mute);font-weight:600;display:flex;align-items:center;gap:var(--sp-1)}
+.msum3 .ms-k::after{content:'';width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform var(--dur-3) var(--spring)}
+.msum3.open .ms-k::after{transform:translateY(1px) rotate(-135deg)}
+.msum3 .ms-v{font-size:var(--fs-5);font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.msum3 .ms-v.neg{color:var(--neg)}.msum3 .ms-v.pos{color:var(--acc)}
+.msum3:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.ms-x{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-3) var(--emph)}
+.ms-x.open{grid-template-rows:1fr}
+.ms-xi{overflow:hidden;min-height:0}
+.ms-x.open .ms-xi{padding:var(--sp-3) var(--sp-4) var(--sp-1)}
+.ms-x .ms-bar{display:flex;gap:2px;height:6px;border-radius:var(--r-full);overflow:hidden;margin-bottom:var(--sp-2)}
+.ms-x .ms-bar i{display:block;min-width:0}
+.ms-x .ms-bar .in{background:var(--acc)}.ms-x .ms-bar .out{background:var(--neg)}
+.ms-x .ms-bar.z i{background:var(--wash-3)}
+.ms-x .ms-di{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);font-size:var(--fs-3);color:var(--tx2)}
+.ms-x .ms-di>span{display:inline-flex;align-items:center;gap:var(--sp-1)}
+.ms-x .ms-di i{width:8px;height:8px;border-radius:var(--r-full)}.ms-x .ms-di i.in{background:var(--acc)}.ms-x .ms-di i.out{background:var(--neg)}
+.mhero .mcal .cb-t{height:32px}
+.mhero .cd.cb{min-height:var(--hit)}
+/* daftar: semua hari terbuka, judul hari menempel di bawah header aplikasi */
+#mutBody .md .md-in{display:block}
+#mutBody .dhs{position:sticky;top:72px;z-index:2;margin:0;background:var(--s2);font-size:inherit;font-weight:inherit}
+#mutBody .tr2{padding:var(--sp-2) 0}
+#mutBody .md.flash .dhs{animation:mdFlash 1.2s var(--emph)}
+@keyframes mdFlash{0%,30%{background:var(--accC)}100%{background:var(--s2)}}
+@media (prefers-reduced-motion:reduce){.ms-x,.msum3 .ms-k::after{transition:none}#mutBody .md.flash .dhs{animation:none}}
+@media (max-width:299px){
+  .mhero .mh-top{flex-wrap:wrap;padding-right:0}
+  .mtabs.mt-s{flex-basis:100%}
+  .msum3{flex:1;align-items:flex-start;text-align:left;padding-left:var(--sp-4)}
+}
+/* padatkan supaya ≥8 baris di layar 390: panel tanggal tanpa jarak saat tertutup, batang lebih pendek, baris 54px */
+.cpw:not(.open) .cpi{padding-top:0}
+.mt-h{margin-bottom:var(--sp-2)}
+.mhero .mcal.cm-s{padding:0 var(--sp-2) var(--sp-1)}
+.mhero .mcal .cb-t{height:24px}
+.mhero .cd.cb{padding-top:var(--sp-1)}
+#mutBody .surface{padding-top:0}
+#mutBody .dhs{padding:var(--sp-2) var(--sp-05)}
+#mutBody .tr2{padding:calc(var(--sp-1) + 2px) 0}
+/* batang hari ≥44px: di layar sempit hari terlama disembunyikan (390: 7 hari, 340–389: 6, 300–339: 5, zoom 200%: 3) */
+.mhero .cbars{gap:0}
+@media (max-width:389px){.mhero .cbars{grid-template-columns:repeat(6,1fr) 26px}.mhero .cbars>.cd:nth-child(1){display:none}}
+@media (max-width:339px){.mhero .cbars{grid-template-columns:repeat(5,1fr) 26px}.mhero .cbars>.cd:nth-child(-n+2){display:none}}
+@media (max-width:299px){.mhero .cbars{grid-template-columns:repeat(3,1fr) 26px}.mhero .cbars>.cd:nth-child(-n+4){display:none}}
+.mhero .mcal .cb-t{height:28px}
+/* judul hari yang menempel: warna sama dengan permukaan di belakangnya, melebar ke tepi kartu */
+#mutBody .dhs{margin:0 calc(-1 * var(--sp-4));padding-left:calc(var(--sp-4) + var(--sp-05));padding-right:calc(var(--sp-4) + var(--sp-05))}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+  #mutBody .dhs{background:rgba(22,28,25,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+}
