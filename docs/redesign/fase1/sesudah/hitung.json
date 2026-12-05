@@ -1,0 +1,99 @@
+{
+ "ref": "HEAD",
+ "sebelum": {
+  "app.css": {
+   "semua": {
+    "aturan": 1284,
+    "unik": {
+     "huruf": 37,
+     "jarak": 30,
+     "sudut": 25,
+     "warna": 142,
+     "durasi": 47
+    },
+    "literal": {
+     "huruf": 254,
+     "jarak": 767,
+     "sudut": 194,
+     "warna": 289,
+     "durasi": 251
+    },
+    "pemakaianToken": 535
+   },
+   "di luar ilustrasi": {
+    "aturan": 974,
+    "unik": {
+     "huruf": 35,
+     "jarak": 25,
+     "sudut": 18,
+     "warna": 111,
+     "durasi": 22
+    },
+    "literal": {
+     "huruf": 209,
+     "jarak": 634,
+     "sudut": 137,
+     "warna": 193,
+     "durasi": 163
+    },
+    "pemakaianToken": 461
+   }
+  },
+  "app.js": {
+   "style=\"\"": 156,
+   "style=\"\" statis": 79,
+   "style=\"\" statis dengan px": 58,
+   "kelas utilitas u-*": 0,
+   "warna literal di kanvas": 22,
+   "tok() di kanvas": 0
+  }
+ },
+ "sesudah": {
+  "app.css": {
+   "semua": {
+    "aturan": 1356,
+    "unik": {
+     "huruf": 18,
+     "jarak": 23,
+     "sudut": 22,
+     "warna": 118,
+     "durasi": 38
+    },
+    "literal": {
+     "huruf": 49,
+     "jarak": 137,
+     "sudut": 63,
+     "warna": 185,
+     "durasi": 105
+    },
+    "pemakaianToken": 1911
+   },
+   "di luar ilustrasi": {
+    "aturan": 1045,
+    "unik": {
+     "huruf": 3,
+     "jarak": 2,
+     "sudut": 0,
+     "warna": 69,
+     "durasi": 5
+    },
+    "literal": {
+     "huruf": 4,
+     "jarak": 4,
+     "sudut": 0,
+     "warna": 89,
+     "durasi": 17
+    },
+    "pemakaianToken": 1842
+   }
+  },
+  "app.js": {
+   "style=\"\"": 120,
+   "style=\"\" statis": 43,
+   "style=\"\" statis dengan px": 3,
+   "kelas utilitas u-*": 47,
+   "warna literal di kanvas": 1,
+   "tok() di kanvas": 27
+  }
+ }
+}

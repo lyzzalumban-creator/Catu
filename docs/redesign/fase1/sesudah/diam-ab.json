@@ -1,0 +1,59 @@
+{
+ "ref": "HEAD",
+ "ulang": 3,
+ "satuan": "ms CPU per detik",
+ "hasil": {
+  "sebelum|no-preference": {
+   "median": {
+    "cpu": 430,
+    "skrip": 15,
+    "gaya": 20,
+    "layout": 18
+   },
+   "semua": [
+    430,
+    426,
+    444
+   ]
+  },
+  "sebelum|reduce": {
+   "median": {
+    "cpu": 197,
+    "skrip": 12,
+    "gaya": 14,
+    "layout": 15
+   },
+   "semua": [
+    202,
+    197,
+    192
+   ]
+  },
+  "sesudah|no-preference": {
+   "median": {
+    "cpu": 429,
+    "skrip": 14,
+    "gaya": 19,
+    "layout": 19
+   },
+   "semua": [
+    429,
+    424,
+    433
+   ]
+  },
+  "sesudah|reduce": {
+   "median": {
+    "cpu": 193,
+    "skrip": 12,
+    "gaya": 15,
+    "layout": 15
+   },
+   "semua": [
+    193,
+    193,
+    201
+   ]
+  }
+ }
+}

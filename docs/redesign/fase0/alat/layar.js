@@ -4,13 +4,13 @@
 const path=require('path');
 const ROOT=path.resolve(__dirname,'../../../..');
 /* Disajikan lewat http lokal, bukan file://, supaya cek versi (fetch app.css/app.js) jalan seperti di HP. Service worker diblokir agar tiap ukur memakai berkas terbaru. */
-let BASE=null;
-function serve(){if(BASE)return Promise.resolve(BASE);const http=require('http'),fs=require('fs');
+const BASES={};
+function serve(root){root=root||ROOT;if(BASES[root])return Promise.resolve(BASES[root]);const http=require('http'),fs=require('fs');
   const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.ico':'image/x-icon'};
-  const srv=http.createServer((q,r)=>{let f=decodeURIComponent(q.url.split('?')[0]);if(f.endsWith('/'))f+='index.html';const fp=path.join(ROOT,f);
-    if(!fp.startsWith(ROOT)||!fs.existsSync(fp)||fs.statSync(fp).isDirectory()){r.writeHead(404);return r.end()}
+  const srv=http.createServer((q,r)=>{let f=decodeURIComponent(q.url.split('?')[0]);if(f.endsWith('/'))f+='index.html';const fp=path.join(root,f);
+    if(!fp.startsWith(root)||!fs.existsSync(fp)||fs.statSync(fp).isDirectory()){r.writeHead(404);return r.end()}
     r.writeHead(200,{'Content-Type':T[path.extname(fp)]||'application/octet-stream','Cache-Control':'no-store'});fs.createReadStream(fp).pipe(r)});
-  return new Promise(ok=>srv.listen(0,'127.0.0.1',()=>{srv.unref();BASE=`http://127.0.0.1:${srv.address().port}/`;ok(BASE)}))}
+  return new Promise(ok=>srv.listen(0,'127.0.0.1',()=>{srv.unref();BASES[root]=`http://127.0.0.1:${srv.address().port}/`;ok(BASES[root])}))}
 const FIXDATE=`(()=>{const R=Date,f=new R(2026,11,5,10,0,0).getTime();class FD extends R{constructor(...a){if(a.length===0)super(f);else super(...a)}static now(){return f}}window.Date=FD})();`;
 const SIZES=[['320',320,568,1],['390',390,844,1],['430',430,932,1],['390-zoom200',195,422,2]];
 const SAVE='[data-action=fsave],[data-action=p-save],[data-action=x-save],[data-action=g-save],[data-action=fsaveform],[data-action=bk-copy],[data-action=bk-apply]';
@@ -40,15 +40,15 @@ const SCREENS=[
   {id:'form-kartu',label:'Form kelola (kartu)',sheet:`openForm('card')`},
   {id:'cadangan',label:'Cadangan (ekspor)',sheet:`ui.backup={mode:'export'};ui.sheet='backup';renderSheet()`},
 ];
-async function open(browser,{w,h,dpr,data='contoh',screen,init}){
-  const base=await serve();const ctx=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:dpr,serviceWorkers:'block'});const p=await ctx.newPage();const _c=p.close.bind(p);p.close=async()=>{await _c();await ctx.close()};
+async function open(browser,{w,h,dpr,data='contoh',screen,init,root,motion}){
+  const base=await serve(root);const ctx=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:dpr,serviceWorkers:'block',reducedMotion:motion||'no-preference'});const p=await ctx.newPage();const _c=p.close.bind(p);p.close=async()=>{await _c();await ctx.close()};
   const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push('console: '+m.text())});
   await p.addInitScript(FIXDATE);if(init)await p.addInitScript(init);
   await p.goto(base+'index.html');await p.waitForTimeout(400);
   await p.evaluate(DATA[data]);await p.waitForTimeout(250);
   let ok=true;
   if(screen){
-    if(screen.nav){if(screen.nav!=='home'){await p.click(`#dock [data-action=nav][data-arg=${screen.nav}]`);await p.waitForTimeout(700)}}
+    if(screen.nav){if(screen.nav!=='home'){const sel=`#dock [data-action=nav][data-arg=${screen.nav}]`;/* di zoom 200% tab bisa terdorong keluar layar: klik lewat DOM */try{await p.click(sel,{timeout:3000})}catch(e){await p.evaluate(s=>document.querySelector(s).click(),sel)}await p.waitForTimeout(700)}}
     else{
       const need={card:'S.cards.length>0',wallet:'S.wallets.length>0',wallets2:'S.wallets.length>1'}[screen.need]||'true';
       ok=await p.evaluate(`${need}`);
