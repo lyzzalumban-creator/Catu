@@ -679,6 +679,85 @@ t('contoh: deterministik (dua kali bangun sama)', () => {
 });
 
 /* ============ uji asap: halaman & sheet terbuka tanpa error JS ============ */
+/* ============ cicilan kartu kredit (hari ini 17 Nov 2026) ============ */
+t('cicilan: dibagi rata ke tagihan berturut-turut, limit terpakai penuh', () => {
+  fresh({ cards: [{ id: 'c1', name: 'A', last4: '1', limit: 20e6, cut: 15, due: 1 }], tx: [tx({ id: 'L', t: 'exp', acc: 'c1', amt: 6e6, cat: 'k1', d: '2026-10-10', ins: { n: 6 } })] }); recalc();
+  const b = cardBills(S.cards[0]);
+  eq(D.debt.c1, 6e6, 'limit terpakai seluruh pokok');
+  eq(b.bills.map((x) => [x.stmt, x.due, x.amt]), [['2026-10-15', '2026-11-01', 1e6], ['2026-11-15', '2026-12-01', 1e6]]);
+  eq([b.billed, b.unbilled, b.later], [2e6, 1e6, 3e6]);
+  eq(b.ins.L.billed, 2); eq(insLbl(S.tx[0]), 'Cicilan 2/6');
+  eq(cardDueAmt(S.cards[0]), 2e6, 'yang perlu dibayar sekarang hanya bagian yang sudah ditagih');
+  const i = insInfo(S.tx[0]); eq([i.per, i.left, i.end], [1e6, 4e6, '2027-03']);
+});
+t('cicilan: sisa pembagian masuk ke angsuran pertama', () => {
+  eq(insParts({ amt: 1000001, ins: { n: 3 } }), [333335, 333333, 333333]);
+  eq(insParts({ amt: 5000 }), [5000], 'tanpa cicilan: satu bagian');
+});
+t('cicilan: belanja sesudah tgl cetak mulai ditagih bulan berikutnya', () => {
+  fresh({ cards: [{ id: 'c1', name: 'A', last4: '1', limit: 20e6, cut: 15, due: 1 }], tx: [tx({ id: 'L', t: 'exp', acc: 'c1', amt: 3e6, cat: 'k1', d: '2026-11-17', ins: { n: 3 } })] }); recalc();
+  const b = cardBills(S.cards[0]);
+  eq([b.billed, b.unbilled, b.later, b.ins.L.billed], [0, 1e6, 2e6, 0]);
+  eq(insLbl(S.tx[0]), 'Cicilan 3×'); eq(insInfo(S.tx[0]).end, '2027-02');
+});
+t('cicilan: bayar lebih dari tagihan melunasi angsuran berikutnya lebih awal', () => {
+  const base = [tx({ id: 'L', t: 'exp', acc: 'c1', amt: 6e6, cat: 'k1', d: '2026-10-10', ins: { n: 6 } })];
+  fresh({ cards: [{ id: 'c1', name: 'A', last4: '1', limit: 20e6, cut: 15, due: 1 }], tx: base.concat(tx({ t: 'pay', acc: 'w1', to: 'c1', amt: 3.5e6, d: '2026-11-16' })) }); recalc();
+  const b = cardBills(S.cards[0]);
+  eq([b.billed, b.unbilled, b.later], [0, 0, 2.5e6], 'dua tagihan lunas, angsuran Des lunas, Jan tinggal separuh');
+  eq(D.debt.c1, 2.5e6);
+});
+t('cicilan: kartu tanpa tgl cetak menagih per bulan kalender', () => {
+  fresh({ tx: [tx({ id: 'L', t: 'exp', acc: 'c1', amt: 3e6, cat: 'k1', d: '2026-10-05', ins: { n: 3 } }), tx({ t: 'exp', acc: 'c1', amt: 200000, cat: 'k1' })] }); recalc();
+  const c = S.cards[0], b = cardBills(c);
+  eq([b.later, b.ins.L.billed], [1e6, 2]);
+  eq(cardDueAmt(c), 2.2e6, 'utang dikurangi angsuran Desember');
+  openPay('c1'); eq(ui.amt.expr, '2200000', 'bayar kartu terisi jumlah yang perlu dibayar sekarang');
+  ok(document.querySelector('#panel [data-action="p-bill"]'), 'ada pilihan Tagihan'); A['p-full'](); eq(ui.amt.expr, '3200000', 'Lunas = seluruh utang');
+  closeSheet();
+});
+t('cicilan: form hanya muncul untuk pengeluaran kartu; menyimpan tenor + bunga sebagai catatan terpisah', () => {
+  const insSave = (o) => { S.settings.sigOn = false; openNew({ type: 'exp', acc: 'c1' }); Object.assign(ui.flow, { cat: 'k1', step: 3, note: 'Laptop' }, o); ui.amt.expr = '6000000'; renderSheet(); A.fsave(); };
+  fresh({ cards: [{ id: 'c1', name: 'A', last4: '1', limit: 20e6, cut: 15, due: 1 }] });
+  openNew({ type: 'exp', acc: 'w1' }); Object.assign(ui.flow, { cat: 'k1', step: 3 }); renderSheet();
+  ok(!document.querySelector('#panel .ins-row'), 'dompet: tidak ada pilihan cicilan'); closeSheet();
+  openNew({ type: 'exp', acc: 'c1' }); Object.assign(ui.flow, { cat: 'k1', step: 3 }); renderSheet();
+  ok(document.querySelector('#panel .ins-row'), 'kartu: ada pilihan cicilan');
+  A.fins(null, '6'); ok(document.querySelector('#panel [data-action="fins"][role="switch"]') && !document.querySelector('#panel [data-action="frep"]'), 'cicilan tidak bisa sekaligus berulang');
+  const r = document.querySelector('#f_insr'); r.value = '1,5'; r.dispatchEvent(new Event('input', { bubbles: true }));
+  eq(ui.flow.ins, { n: 6, r: 1.5 }); closeSheet();
+  insSave({ ins: { n: 6, r: 1.5 }, rep: true });
+  const L = S.tx.find((x) => x.note === 'Laptop'), F = S.tx.find((x) => x.insOf === L.id);
+  eq(L.ins, { n: 6, r: 1.5 }); eq(S.recur.length, 0, 'tidak dibuat berulang');
+  eq([F.amt, F.sub, F.cat, F.ins], [540000, 'Bunga', adminCatId(), { n: 6 }], 'bunga flat 1,5% × 6 bulan');
+  eq(D.debt.c1, 6540000); eq(insInfo(L).per, 1090000, 'angsuran per bulan termasuk bunga');
+});
+t('cicilan: membuka catatan bunga membuka belanjanya; ubah dan hapus ikut membawa bunga', () => {
+  const insSave = (o) => { S.settings.sigOn = false; openNew({ type: 'exp', acc: 'c1' }); Object.assign(ui.flow, { cat: 'k1', step: 3, note: 'Laptop' }, o); ui.amt.expr = '6000000'; renderSheet(); A.fsave(); };
+  fresh({ cards: [{ id: 'c1', name: 'A', last4: '1', limit: 20e6, cut: 15, due: 1 }] }); insSave({ ins: { n: 3, r: 2 } });
+  const L = S.tx.find((x) => x.note === 'Laptop'), F = S.tx.find((x) => x.insOf === L.id);
+  eq(F.amt, 360000);
+  openEdit(F.id); eq([ui.flow.id, ui.flow.ins], [L.id, { n: 3, r: 2 }]);
+  ui.flow.ins.r = 0; A.fsave();
+  ok(!S.tx.some((x) => x.insOf === L.id), 'bunga 0%: catatan bunga dihapus'); eq(L.ins, { n: 3 });
+  openEdit(L.id); ui.flow.ins.r = 1; A.fsave(); eq(S.tx.filter((x) => x.insOf === L.id).map((x) => x.amt), [180000], 'bunga dibuat ulang, tidak dobel');
+  openEdit(L.id); A.fins(null, '0'); A.fsave();
+  ok(!L.ins && !S.tx.some((x) => x.insOf), 'cicilan dimatikan: kembali belanja biasa');
+  openEdit(L.id); A.fins(null, '12'); ui.flow.ins.r = 1; A.fsave();
+  const b = document.createElement('button'); A['tx-del'](b, null, L.id); A['tx-del'](b, null, L.id);
+  eq(S.tx.length, 0, 'hapus belanja ikut menghapus bunganya');
+});
+t('cicilan: data rusak dibersihkan saat dimuat', () => {
+  const s = normalize({ wallets: [{ id: 'w1', name: 'W' }], cards: [{ id: 'c1', name: 'K', last4: '1' }], cats: [{ id: 'k1', t: 'exp', name: 'X' }], tx: [
+    { id: 'a', d: '2026-11-01', t: 'exp', acc: 'w1', amt: 100, ins: { n: 3 } },
+    { id: 'b', d: '2026-11-01', t: 'exp', acc: 'c1', amt: 100, ins: { n: 1 } },
+    { id: 'c', d: '2026-11-01', t: 'exp', acc: 'c1', amt: 100, ins: { n: '6', r: 50 } },
+    { id: 'd', d: '2026-11-01', t: 'exp', acc: 'c1', amt: 100, ins: 'x' },
+    { id: 'e', d: '2026-11-01', t: 'exp', acc: 'c1', amt: 100, insOf: 'hilang' },
+    { id: 'f', d: '2026-11-01', t: 'inc', acc: 'c1', amt: 100, ins: { n: 3 } }] });
+  eq(s.tx.map((x) => [x.id, x.ins || null, x.insOf || null]), [['a', null, null], ['b', null, null], ['c', { n: 6, r: 10 }, null], ['d', null, null], ['e', null, null], ['f', null, null]]);
+});
+
 const smoke = [];
 const s = (name, code) => smoke.push([name, code]);
 ['home', 'mut', 'an', 'set'].forEach((v) => s('halaman ' + v, `ui.setSec=null;ui.view='${v}';render()`));
@@ -692,6 +771,7 @@ s('sheet Bayar kartu', `openPay(S.cards[0].id);ui.amt.expr='1000';updateAmt()`);
 s('sheet Gestun', `openGest(S.cards[0].id);ui.amt.expr='1000000';ui.gest.feeVal='3';updateAmt()`);
 s('sheet Detail dompet', `ui.accd={id:S.wallets[0].id};ui.sheet='accd';renderSheet()`);
 s('sheet Detail kartu', `ui.accd={id:S.cards[0].id};ui.sheet='accd';renderSheet()`);
+s('sheet Catat cicilan', `openNew({type:'exp',acc:S.cards[0].id});ui.flow.cat=S.cats.find(c=>c.t==='exp').id;ui.flow.step=3;ui.flow.ins={n:6,r:1};ui.amt.expr='1200000';renderSheet();updateAmt()`);
 s('sheet Tambah dompet', `openForm('wallet')`);
 s('sheet Tambah kategori', `openForm('cat')`);
 s('sheet Ekspor cadangan', `ui.backup={mode:'export'};ui.sheet='backup';renderSheet()`);
