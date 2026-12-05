@@ -795,6 +795,59 @@ t('pemakaian semua halaman: halaman, sheet, simpan berhasil, geser jauh', () => 
   ui.setSec = null; ui.view = 'home'; render(); window.scrollTo(0, 0);
 });
 
+/* ============ Beranda Fase 2: tab Dompet / Kartu / Anggaran / Mutasi ============ */
+t('beranda: blok selain grafik & aksi jadi tab, tab diingat di perangkat, bukan di data', () => {
+  fresh(); safeStorage.del('penniq.bt'); ui.hmTab = ''; ui.view = 'home'; render();
+  const tabs = () => [...document.querySelectorAll('.hm-tabs [role=tab]')];
+  eq(tabs().map((b) => b.dataset.arg), ['wallets', 'cards', 'budget', 'tx'], 'urutan bawaan: Dompet dulu');
+  eq(tabs().filter((b) => b.getAttribute('aria-selected') === 'true').map((b) => b.dataset.arg), ['wallets'], 'Dompet terbuka bawaan');
+  ok(document.querySelector('#hmp .wg') && !document.querySelector('#hmp .wl'), 'hanya isi tab Dompet yang tampil');
+  ok(document.querySelector('#chart') && document.querySelector('.acts'), 'grafik dan aksi tetap di atas');
+  ok(!document.querySelector('.split.sub'), 'Total aset/Tagihan pindah ke tab');
+  ok(/Rp/.test(document.querySelector('#hmt-cards small').textContent), 'tab Kartu menampilkan tagihan');
+  A['hm-tab'](tabs()[1], 'cards');
+  ok(document.querySelector('#hmp .blk-h') && /Kartu kredit/.test(document.querySelector('#hmp').textContent), 'tab Kartu tampil');
+  eq(safeStorage.get('penniq.bt'), 'cards', 'diingat');
+  ok(!JSON.stringify(S).includes('penniq.bt') && !('hmTab' in S.settings), 'tidak masuk data/cadangan');
+  ui.hmTab = ''; render(); eq(document.querySelector('[aria-selected=true]').dataset.arg, 'cards', 'dibuka lagi: tab terakhir');
+  S.settings.layout.find((b) => b.id === 'cards').on = false; render();
+  ok(!document.querySelector('#hmt-cards'), 'tab yang disembunyikan hilang');
+  eq(document.querySelector('[aria-selected=true]').dataset.arg, 'wallets', 'jatuh ke tab pertama yang tampil');
+  S.settings.privacy = true; render(); ok(!/\d/.test(document.querySelector('#hmt-wallets small').textContent), 'mode privasi menyembunyikan angka tab');
+  S.settings.privacy = false;
+  S.settings.layout.forEach((b) => { b.on = ['chart', 'wallets'].includes(b.id); }); render();
+  ok(!document.querySelector('.hm-tabs') && document.querySelector('.wsum') && document.querySelector('.split.sub'), 'satu bagian saja: tanpa tab, tampilan lama');
+  safeStorage.del('penniq.bt'); ui.hmTab = '';
+});
+
+t('beranda: panah kiri/kanan pindah tab', () => {
+  fresh(); safeStorage.del('penniq.bt'); ui.hmTab = ''; ui.view = 'home'; render();
+  const cur = () => document.querySelector('[aria-selected=true]');
+  cur().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+  eq(cur().dataset.arg, 'cards'); eq(document.activeElement && document.activeElement.dataset.arg, 'cards', 'fokus ikut');
+  cur().dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true })); eq(cur().dataset.arg, 'wallets');
+  cur().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })); eq(cur().dataset.arg, 'tx', 'berputar');
+  safeStorage.del('penniq.bt'); ui.hmTab = '';
+});
+
+t('beranda: susunan lama yang belum diubah tampil Dompet dulu tanpa menulis data; diurutkan sendiri tetap dihormati', () => {
+  fresh(); safeStorage.del('penniq.bt'); safeStorage.del('penniq.lo'); ui.hmTab = ''; ui.view = 'home';
+  const old = ['chart', 'actions', 'cards', 'wallets', 'budget', 'tx'];
+  S.settings.layout = old.map((id) => ({ id, on: true })); render();
+  const tabs = () => [...document.querySelectorAll('.hm-tabs [role=tab]')].map((b) => b.dataset.arg);
+  eq(tabs(), ['wallets', 'cards', 'budget', 'tx'], 'tampil urutan baru');
+  eq(S.settings.layout.map((b) => b.id), old, 'data tidak diubah');
+  ui.view = 'set'; ui.setSec = 'layout'; render();
+  A.ldown(null, null, 'tx');
+  eq(S.settings.layout.map((b) => b.id), ['chart', 'actions', 'wallets', 'cards', 'budget', 'tx'], 'turun di posisi terakhir: urutan baru disimpan, tidak bergeser');
+  A.lup(null, null, 'cards');
+  eq(S.settings.layout.map((b) => b.id), ['chart', 'actions', 'cards', 'wallets', 'budget', 'tx'], 'pengguna sengaja menaruh Kartu dulu');
+  ui.view = 'home'; render();
+  eq(tabs(), ['cards', 'wallets', 'budget', 'tx'], 'urutan pilihan pengguna dihormati');
+  ok(!JSON.stringify(S).includes('penniq.lo'), 'penanda hanya di perangkat');
+  ui.setSec = null; safeStorage.del('penniq.bt'); safeStorage.del('penniq.lo'); ui.hmTab = '';
+});
+
 const smoke = [];
 const s = (name, code) => smoke.push([name, code]);
 ['home', 'mut', 'an', 'set'].forEach((v) => s('halaman ' + v, `ui.setSec=null;ui.view='${v}';render()`));
