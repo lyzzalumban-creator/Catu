@@ -1946,6 +1946,10 @@ function donut(segs,total,draw){
 }
 function anCenterB(g){return`<span class="dcb-n"><i style="background:${g.color}"></i>${esc(g.name)} · ${anPct(g.total,AN.total)}</span><b class="num">${money(g.total)}</b><small>dari ${money(AN.total)}</small>`}
 /* pilih segmen: perbarui kelas dan teks tengah saja, tanpa menggambar ulang */
+/* kategori Analitik yang terbuka: diingat hanya di perangkat ini (penniq.ao), tidak masuk kantong.v1 atau cadangan */
+const AO_KEY='penniq.ao';
+function anOpenGet(){if(!ui.anOpen){let o={};try{o=JSON.parse(safeStorage.get(AO_KEY)||'{}')||{}}catch(e){}ui.anOpen=o&&typeof o==='object'&&!Array.isArray(o)?o:{}}return ui.anOpen}
+function anOpenSave(){const o=anOpenGet();Object.keys(o).forEach(k=>{if(!o[k])delete o[k]});safeStorage.set(AO_KEY,JSON.stringify(o))}
 const anAllLabel=()=>{const b=document.querySelector('[data-action="tgcall"]');if(!b)return;const o=!!document.querySelector('.grp[data-ck].open');b.textContent=o?'Tutup semua':'Buka semua';b.setAttribute('aria-label',o?'Tutup semua kategori':'Buka semua kategori')};
 function anSelSync(){
   const w=$('.dn-w');if(!w||!AN)return;const k=ui.anSel,g=AN.segs.find(x=>x.k===k);
@@ -2060,7 +2064,7 @@ VIEWS.an=function(){
   const segs=anSegs(rows,total),dkey=key+A.type,draw=ui.anDrawn!==dkey;ui.anDrawn=dkey;
   if(ui.anSel&&!segs.some(g=>g.k===ui.anSel))ui.anSel='';
   AN={segs,total};const selG=segs.find(g=>g.k===ui.anSel),totTxt=money(total);
-  const opn=ui.anOpen||(ui.anOpen={}),anyOpen=rows.some(r=>opn[r.k]),dl=ctot-ptot;
+  const opn=anOpenGet(),anyOpen=rows.some(r=>opn[r.k]),dl=ctot-ptot;
   const pLbl=cut?(days===1?'1 ':'1–'+days+' ')+MON[pm.getMonth()]:MON[pm.getMonth()];
   const dtxt=ptot>0?`${dl>=0?'Naik':'Turun'} ${money(Math.abs(dl))} dari ${pLbl}`:cut?'Belum ada data di periode yang sama bulan lalu':'Belum ada data bulan sebelumnya';
   return`${anFlowBlk()}<section class="blk an-m ${draw?'an-draw':''}">
@@ -3140,14 +3144,14 @@ const A={
   tg(el,arg,id){S.settings.collapsed[id]=!S.settings.collapsed[id];persist();const n=document.getElementById('wg-'+id);if(n){const o=!S.settings.collapsed[id];n.classList.toggle('open',o);n.querySelector('.wg-h').setAttribute('aria-expanded',o);const c=n.querySelector('.chev');if(c)c.classList.toggle('o',o);const any=S.groups.some(g=>!S.settings.collapsed[g.id]);document.querySelectorAll('[data-action="tgall"]').forEach(b=>b.textContent=any?'Tutup semua':'Buka semua')}else render()},
   tgall(el){const any=S.groups.some(g=>!S.settings.collapsed[g.id]);S.groups.forEach(g=>{S.settings.collapsed[g.id]=any;const n=document.getElementById('wg-'+g.id);if(n){n.classList.toggle('open',!any);const c=n.querySelector('.chev');if(c)c.classList.toggle('o',!any)}});persist();if(el)el.textContent=any?'Buka semua':'Tutup semua'},
   tgc(el,arg,id){
-    const o=ui.anOpen||(ui.anOpen={});o[id]=!o[id];const open=o[id],g=el.closest('.grp');
+    const o=anOpenGet();o[id]=!o[id];const open=o[id],g=el.closest('.grp');anOpenSave();
     if(g){g.classList.toggle('open',open);el.setAttribute('aria-expanded',open);const c=el.querySelector('.chev');if(c)c.classList.toggle('o',open)}
     if(open)kc('an','buka kategori');anAllLabel();
   },
   tgcall(){
     const gs=[...document.querySelectorAll('.grp[data-ck]')],any=gs.some(g=>g.classList.contains('open'));
-    const o=ui.anOpen||(ui.anOpen={});gs.forEach(g=>{const k=g.dataset.ck;o[k]=!any;g.classList.toggle('open',!any);const b=g.querySelector('.cat-h');if(b)b.setAttribute('aria-expanded',!any);const c=g.querySelector('.chev');if(c)c.classList.toggle('o',!any)});
-    anAllLabel();
+    const o=anOpenGet();gs.forEach(g=>{const k=g.dataset.ck;o[k]=!any;g.classList.toggle('open',!any);const b=g.querySelector('.cat-h');if(b)b.setAttribute('aria-expanded',!any);const c=g.querySelector('.chev');if(c)c.classList.toggle('o',!any)});
+    anOpenSave();anAllLabel();
   },
   anprev(){const a=ui.an;a.m--;if(a.m<0){a.m=11;a.y--}ui.anSel='';render()},
   annext(){const a=ui.an;a.m++;if(a.m>11){a.m=0;a.y++}ui.anSel='';render()},

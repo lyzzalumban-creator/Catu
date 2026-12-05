@@ -1735,3 +1735,7 @@ button.c-row:active{background:var(--wash-1)}
 @media (max-width:300px){.an-m+.blk .bud-t{flex-wrap:wrap}.an-m+.blk .sub-r{flex-wrap:wrap;padding-left:0}}
 @media (max-width:359px){.an-f .bgroup.rng.sub{grid-template-columns:repeat(5,1fr)}}
 @media (max-width:299px){.an-f .bgroup.rng.sub{grid-template-columns:repeat(3,1fr)}.an-f .blk-h .legend{display:none}}
+/* jarak bulan → kategori lebih rapat */
+#view>.blk.an-m{margin-bottom:var(--sp-3)}
+.an-m+.blk>.blk-h{margin-bottom:var(--sp-1)}
+.an-m+.blk>.surface{padding-top:0}
