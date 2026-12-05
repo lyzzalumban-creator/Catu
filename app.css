@@ -1467,3 +1467,12 @@ textarea{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--tx);bac
 .ins-it .lm{min-width:0}
 .ins-it .lm small{white-space:normal}
 .ins-bar{display:block;height:4px;border-radius:2px;margin-top:6px;background:linear-gradient(90deg,var(--acc) var(--p),var(--s4) var(--p))}
+/* catatan pemakaian Kelola (Atur → Ekspor & impor) */
+.kc-d{padding:0 16px 14px}
+.kc-d summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--acc)}
+.kc-t{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin-top:4px}
+.kc-t th,.kc-t td{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line)}
+.kc-t th[scope=row],.kc-t thead th:first-child{text-align:left;font-weight:600}
+.kc-t thead th{font-size:12px;color:var(--mute);font-weight:500}
+.kc-x{font-size:12.5px;color:var(--tx2);margin:10px 0}
+.kc-b{display:flex;gap:8px}

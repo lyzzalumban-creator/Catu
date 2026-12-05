@@ -758,6 +758,22 @@ t('cicilan: data rusak dibersihkan saat dimuat', () => {
   eq(s.tx.map((x) => [x.id, x.ins || null, x.insOf || null]), [['a', null, null], ['b', null, null], ['c', { n: 6, r: 10 }, null], ['d', null, null], ['e', null, null], ['f', null, null]]);
 });
 
+/* ============ catatan pemakaian Kelola (hanya lokal) ============ */
+t('pemakaian Kelola: menghitung buka tab, ubah, tambah, urutkan; tidak ikut cadangan', () => {
+  fresh(); safeStorage.del('penniq.kc'); ui.view = 'home'; ui.mg = 'wallet'; render();
+  A.nav(null, 'manage'); A.mgtab(null, 'cat'); A.mgtab(null, 'cat'); A.mgsort(); A.mgsort();
+  A.fedit(null, 'cat', 'k1'); closeSheet(); A.fnew(null, 'cat'); closeSheet();
+  A.mgtab(null, 'card'); A.fedit(null, 'pool', 'x'); closeSheet();
+  const o = kcGet();
+  eq([o.v, o.tab.wallet, o.tab.cat, o.tab.card, o.sort, o.open.cat, o.add.cat, o.open.card], [1, 1, 1, 1, 1, 1, 1, 1]);
+  A.nav(null, 'manage'); eq(kcGet().v, 1, 'tetap di Kelola tidak dihitung lagi');
+  ok(!JSON.stringify(S).includes('penniq.kc') && !('kc' in S), 'tidak masuk data/cadangan');
+  ui.view = 'set'; ui.setSec = 'ekspor'; render();
+  ok(document.querySelector('.kc-t'), 'rincian tampil di Atur → Ekspor & impor');
+  const b = document.createElement('button'); A['kc-reset'](b); A['kc-reset'](b); eq(kcGet().v, 0, 'mulai ulang');
+  ui.setSec = null; ui.view = 'home'; render();
+});
+
 const smoke = [];
 const s = (name, code) => smoke.push([name, code]);
 ['home', 'mut', 'an', 'set'].forEach((v) => s('halaman ' + v, `ui.setSec=null;ui.view='${v}';render()`));

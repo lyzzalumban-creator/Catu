@@ -1,0 +1,1869 @@
+{
+ "errs": [],
+ "res": [
+  {
+   "size": "320",
+   "data": "contoh",
+   "tab": "wallet",
+   "vw": 320,
+   "vh": 568,
+   "headerBottom": 74,
+   "dockTop": 484,
+   "contentArea": 410,
+   "pageH": 2125,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "grafik Pareto",
+     "y": 215,
+     "h": 295
+    },
+    {
+     "k": "daftar",
+     "y": 522,
+     "h": 1429
+    }
+   ],
+   "rows": 16,
+   "firstRowY": 560,
+   "rowsVisible": 0,
+   "scrollToRow8": 667,
+   "tapsToEditRow8": 2,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "tab": "cat",
+   "vw": 320,
+   "vh": 568,
+   "headerBottom": 74,
+   "dockTop": 484,
+   "contentArea": 410,
+   "pageH": 1691,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "pilih jenis",
+     "y": 215,
+     "h": 48
+    },
+    {
+     "k": "dasbor",
+     "y": 275,
+     "h": 316
+    },
+    {
+     "k": "daftar",
+     "y": 598,
+     "h": 919
+    }
+   ],
+   "rows": 16,
+   "firstRowY": 636,
+   "rowsVisible": 0,
+   "scrollToRow8": 605,
+   "tapsToEditRow8": 2,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "on[cttype]": {
+     "n": 1,
+     "min": 40
+    },
+    "BUTTON[cttype]": {
+     "n": 1,
+     "min": 40
+    },
+    "xp-tg[xptog]": {
+     "n": 1,
+     "min": 30
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "tab": "rec",
+   "vw": 320,
+   "vh": 568,
+   "headerBottom": 74,
+   "dockTop": 484,
+   "contentArea": 410,
+   "pageH": 1459,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 215,
+     "h": 589
+    },
+    {
+     "k": "daftar",
+     "y": 811,
+     "h": 474
+    }
+   ],
+   "rows": 6,
+   "firstRowY": 817,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 2
+     }
+    ]
+   }
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "tab": "group",
+   "vw": 320,
+   "vh": 568,
+   "headerBottom": 74,
+   "dockTop": 484,
+   "contentArea": 410,
+   "pageH": 937,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 215,
+     "h": 548
+    }
+   ],
+   "rows": 5,
+   "firstRowY": 330,
+   "rowsVisible": 1,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "tab": "pur",
+   "vw": 320,
+   "vh": 568,
+   "headerBottom": 74,
+   "dockTop": 484,
+   "contentArea": 410,
+   "pageH": 954,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 215,
+     "h": 565
+    }
+   ],
+   "rows": 4,
+   "firstRowY": 330,
+   "rowsVisible": 1,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "tab": "card",
+   "vw": 320,
+   "vh": 568,
+   "headerBottom": 74,
+   "dockTop": 484,
+   "contentArea": 410,
+   "pageH": 1556,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 215,
+     "h": 519
+    },
+    {
+     "k": "judul+tombol",
+     "y": 753,
+     "h": 34
+    },
+    {
+     "k": "daftar",
+     "y": 798,
+     "h": 583
+    }
+   ],
+   "rows": 6,
+   "firstRowY": 874,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[fnew]": {
+     "n": 2,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "320",
+   "data": "mirip",
+   "tab": "wallet",
+   "vw": 320,
+   "vh": 568,
+   "headerBottom": 74,
+   "dockTop": 484,
+   "contentArea": 410,
+   "pageH": 1646,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "grafik Pareto",
+     "y": 215,
+     "h": 295
+    },
+    {
+     "k": "daftar",
+     "y": 522,
+     "h": 950
+    }
+   ],
+   "rows": 14,
+   "firstRowY": 560,
+   "rowsVisible": 0,
+   "scrollToRow8": 614,
+   "tapsToEditRow8": 2,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "tab": "wallet",
+   "vw": 390,
+   "vh": 844,
+   "headerBottom": 74,
+   "dockTop": 760,
+   "contentArea": 686,
+   "pageH": 1902,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "grafik Pareto",
+     "y": 215,
+     "h": 239
+    },
+    {
+     "k": "daftar",
+     "y": 467,
+     "h": 1261
+    }
+   ],
+   "rows": 16,
+   "firstRowY": 505,
+   "rowsVisible": 4,
+   "scrollToRow8": 302,
+   "tapsToEditRow8": 2,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "tab": "cat",
+   "vw": 390,
+   "vh": 844,
+   "headerBottom": 74,
+   "dockTop": 760,
+   "contentArea": 686,
+   "pageH": 1626,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "pilih jenis",
+     "y": 215,
+     "h": 48
+    },
+    {
+     "k": "dasbor",
+     "y": 275,
+     "h": 299
+    },
+    {
+     "k": "daftar",
+     "y": 581,
+     "h": 871
+    }
+   ],
+   "rows": 16,
+   "firstRowY": 619,
+   "rowsVisible": 2,
+   "scrollToRow8": 264,
+   "tapsToEditRow8": 2,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "on[cttype]": {
+     "n": 1,
+     "min": 40
+    },
+    "BUTTON[cttype]": {
+     "n": 1,
+     "min": 40
+    },
+    "xp-tg[xptog]": {
+     "n": 1,
+     "min": 30
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "tab": "rec",
+   "vw": 390,
+   "vh": 844,
+   "headerBottom": 74,
+   "dockTop": 760,
+   "contentArea": 686,
+   "pageH": 1371,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 215,
+     "h": 589
+    },
+    {
+     "k": "daftar",
+     "y": 811,
+     "h": 386
+    }
+   ],
+   "rows": 6,
+   "firstRowY": 817,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "tab": "group",
+   "vw": 390,
+   "vh": 844,
+   "headerBottom": 74,
+   "dockTop": 760,
+   "contentArea": 686,
+   "pageH": 937,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 215,
+     "h": 548
+    }
+   ],
+   "rows": 5,
+   "firstRowY": 330,
+   "rowsVisible": 5,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "tab": "pur",
+   "vw": 390,
+   "vh": 844,
+   "headerBottom": 74,
+   "dockTop": 760,
+   "contentArea": 686,
+   "pageH": 937,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 215,
+     "h": 548
+    }
+   ],
+   "rows": 4,
+   "firstRowY": 330,
+   "rowsVisible": 4,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "tab": "card",
+   "vw": 390,
+   "vh": 844,
+   "headerBottom": 74,
+   "dockTop": 760,
+   "contentArea": 686,
+   "pageH": 1500,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 215,
+     "h": 513
+    },
+    {
+     "k": "judul+tombol",
+     "y": 746,
+     "h": 34
+    },
+    {
+     "k": "daftar",
+     "y": 792,
+     "h": 534
+    }
+   ],
+   "rows": 6,
+   "firstRowY": 851,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[fnew]": {
+     "n": 2,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "390",
+   "data": "mirip",
+   "tab": "wallet",
+   "vw": 390,
+   "vh": 844,
+   "headerBottom": 74,
+   "dockTop": 760,
+   "contentArea": 686,
+   "pageH": 1574,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "grafik Pareto",
+     "y": 215,
+     "h": 239
+    },
+    {
+     "k": "daftar",
+     "y": 467,
+     "h": 934
+    }
+   ],
+   "rows": 14,
+   "firstRowY": 505,
+   "rowsVisible": 3,
+   "scrollToRow8": 266,
+   "tapsToEditRow8": 2,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "tab": "wallet",
+   "vw": 430,
+   "vh": 932,
+   "headerBottom": 74,
+   "dockTop": 848,
+   "contentArea": 774,
+   "pageH": 1834,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "grafik Pareto",
+     "y": 215,
+     "h": 239
+    },
+    {
+     "k": "daftar",
+     "y": 467,
+     "h": 1194
+    }
+   ],
+   "rows": 16,
+   "firstRowY": 505,
+   "rowsVisible": 5,
+   "scrollToRow8": 197,
+   "tapsToEditRow8": 2,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "tab": "cat",
+   "vw": 430,
+   "vh": 932,
+   "headerBottom": 74,
+   "dockTop": 848,
+   "contentArea": 774,
+   "pageH": 1626,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "pilih jenis",
+     "y": 215,
+     "h": 48
+    },
+    {
+     "k": "dasbor",
+     "y": 275,
+     "h": 299
+    },
+    {
+     "k": "daftar",
+     "y": 581,
+     "h": 871
+    }
+   ],
+   "rows": 16,
+   "firstRowY": 619,
+   "rowsVisible": 4,
+   "scrollToRow8": 176,
+   "tapsToEditRow8": 2,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "on[cttype]": {
+     "n": 1,
+     "min": 40
+    },
+    "BUTTON[cttype]": {
+     "n": 1,
+     "min": 40
+    },
+    "xp-tg[xptog]": {
+     "n": 1,
+     "min": 30
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "tab": "rec",
+   "vw": 430,
+   "vh": 932,
+   "headerBottom": 74,
+   "dockTop": 848,
+   "contentArea": 774,
+   "pageH": 1357,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 215,
+     "h": 589
+    },
+    {
+     "k": "daftar",
+     "y": 811,
+     "h": 372
+    }
+   ],
+   "rows": 6,
+   "firstRowY": 817,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "tab": "group",
+   "vw": 430,
+   "vh": 932,
+   "headerBottom": 74,
+   "dockTop": 848,
+   "contentArea": 774,
+   "pageH": 937,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 215,
+     "h": 548
+    }
+   ],
+   "rows": 5,
+   "firstRowY": 330,
+   "rowsVisible": 5,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "tab": "pur",
+   "vw": 430,
+   "vh": 932,
+   "headerBottom": 74,
+   "dockTop": 848,
+   "contentArea": 774,
+   "pageH": 937,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 215,
+     "h": 548
+    }
+   ],
+   "rows": 4,
+   "firstRowY": 330,
+   "rowsVisible": 4,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "tab": "card",
+   "vw": 430,
+   "vh": 932,
+   "headerBottom": 74,
+   "dockTop": 848,
+   "contentArea": 774,
+   "pageH": 1500,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 215,
+     "h": 513
+    },
+    {
+     "k": "judul+tombol",
+     "y": 746,
+     "h": 34
+    },
+    {
+     "k": "daftar",
+     "y": 792,
+     "h": 534
+    }
+   ],
+   "rows": 6,
+   "firstRowY": 851,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[fnew]": {
+     "n": 2,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "430",
+   "data": "mirip",
+   "tab": "wallet",
+   "vw": 430,
+   "vh": 932,
+   "headerBottom": 74,
+   "dockTop": 848,
+   "contentArea": 774,
+   "pageH": 1574,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 80,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 126,
+     "h": 78
+    },
+    {
+     "k": "grafik Pareto",
+     "y": 215,
+     "h": 239
+    },
+    {
+     "k": "daftar",
+     "y": 467,
+     "h": 934
+    }
+   ],
+   "rows": 14,
+   "firstRowY": 505,
+   "rowsVisible": 5,
+   "scrollToRow8": 178,
+   "tapsToEditRow8": 2,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": false,
+   "axe": {
+    "violations": [],
+    "incomplete": []
+   }
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "tab": "wallet",
+   "vw": 195,
+   "vh": 422,
+   "headerBottom": 83,
+   "dockTop": 338,
+   "contentArea": 255,
+   "pageH": 3197,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 89,
+     "h": 51
+    },
+    {
+     "k": "tab (chip)",
+     "y": 152,
+     "h": 78
+    },
+    {
+     "k": "grafik Pareto",
+     "y": 242,
+     "h": 350
+    },
+    {
+     "k": "daftar",
+     "y": 604,
+     "h": 2419
+    }
+   ],
+   "rows": 16,
+   "firstRowY": 642,
+   "rowsVisible": 0,
+   "scrollToRow8": 1231,
+   "tapsToEditRow8": 2,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "nv[nav]": {
+     "n": 5,
+     "min": 41
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": true,
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 1
+     }
+    ]
+   }
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "tab": "cat",
+   "vw": 195,
+   "vh": 422,
+   "headerBottom": 83,
+   "dockTop": 338,
+   "contentArea": 255,
+   "pageH": 2106,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 89,
+     "h": 51
+    },
+    {
+     "k": "tab (chip)",
+     "y": 152,
+     "h": 78
+    },
+    {
+     "k": "pilih jenis",
+     "y": 242,
+     "h": 48
+    },
+    {
+     "k": "dasbor",
+     "y": 302,
+     "h": 351
+    },
+    {
+     "k": "daftar",
+     "y": 659,
+     "h": 1273
+    }
+   ],
+   "rows": 16,
+   "firstRowY": 697,
+   "rowsVisible": 0,
+   "scrollToRow8": 1038,
+   "tapsToEditRow8": 2,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "on[cttype]": {
+     "n": 1,
+     "min": 40
+    },
+    "BUTTON[cttype]": {
+     "n": 1,
+     "min": 40
+    },
+    "nv[nav]": {
+     "n": 5,
+     "min": 41
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": true,
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 3
+     }
+    ]
+   }
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "tab": "rec",
+   "vw": 195,
+   "vh": 422,
+   "headerBottom": 83,
+   "dockTop": 338,
+   "contentArea": 255,
+   "pageH": 1880,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 89,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 135,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 225,
+     "h": 649
+    },
+    {
+     "k": "daftar",
+     "y": 879,
+     "h": 826
+    }
+   ],
+   "rows": 6,
+   "firstRowY": 885,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "nv[nav]": {
+     "n": 5,
+     "min": 41
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": true,
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 1
+     }
+    ]
+   }
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "tab": "group",
+   "vw": 195,
+   "vh": 422,
+   "headerBottom": 83,
+   "dockTop": 338,
+   "contentArea": 255,
+   "pageH": 997,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 89,
+     "h": 51
+    },
+    {
+     "k": "tab (chip)",
+     "y": 152,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 242,
+     "h": 580
+    }
+   ],
+   "rows": 5,
+   "firstRowY": 374,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "nv[nav]": {
+     "n": 5,
+     "min": 41
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": true,
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 1
+     }
+    ]
+   }
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "tab": "pur",
+   "vw": 195,
+   "vh": 422,
+   "headerBottom": 83,
+   "dockTop": 338,
+   "contentArea": 255,
+   "pageH": 1064,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 89,
+     "h": 51
+    },
+    {
+     "k": "tab (chip)",
+     "y": 152,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 242,
+     "h": 648
+    }
+   ],
+   "rows": 4,
+   "firstRowY": 357,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "nv[nav]": {
+     "n": 5,
+     "min": 41
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": true,
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 4
+     }
+    ]
+   }
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "tab": "card",
+   "vw": 195,
+   "vh": 422,
+   "headerBottom": 83,
+   "dockTop": 338,
+   "contentArea": 255,
+   "pageH": 1996,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 89,
+     "h": 34
+    },
+    {
+     "k": "tab (chip)",
+     "y": 135,
+     "h": 78
+    },
+    {
+     "k": "dasbor",
+     "y": 225,
+     "h": 570
+    },
+    {
+     "k": "judul+tombol",
+     "y": 813,
+     "h": 51
+    },
+    {
+     "k": "daftar",
+     "y": 876,
+     "h": 946
+    }
+   ],
+   "rows": 6,
+   "firstRowY": 1002,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "tapsToEditRow8": null,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "nv[nav]": {
+     "n": 5,
+     "min": 41
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": true,
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 4
+     }
+    ]
+   }
+  },
+  {
+   "size": "390-zoom200",
+   "data": "mirip",
+   "tab": "wallet",
+   "vw": 195,
+   "vh": 422,
+   "headerBottom": 83,
+   "dockTop": 338,
+   "contentArea": 255,
+   "pageH": 1800,
+   "blocks": [
+    {
+     "k": "judul+tombol",
+     "y": 89,
+     "h": 51
+    },
+    {
+     "k": "tab (chip)",
+     "y": 152,
+     "h": 78
+    },
+    {
+     "k": "grafik Pareto",
+     "y": 242,
+     "h": 350
+    },
+    {
+     "k": "daftar",
+     "y": 604,
+     "h": 1021
+    }
+   ],
+   "rows": 14,
+   "firstRowY": 642,
+   "rowsVisible": 0,
+   "scrollToRow8": 898,
+   "tapsToEditRow8": 2,
+   "smallTargets": {
+    "ibtn[privacy]": {
+     "n": 1,
+     "min": 40
+    },
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 35
+    },
+    "nv[nav]": {
+     "n": 5,
+     "min": 41
+    },
+    "fm[fab-go]": {
+     "n": 3,
+     "min": 35
+    }
+   },
+   "hOverflow": true,
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 1
+     }
+    ]
+   }
+  }
+ ]
+}
