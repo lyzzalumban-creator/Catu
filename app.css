@@ -1683,7 +1683,7 @@ button.c-row:active{background:var(--wash-1)}
 @media (max-width:389px){.mhero .cbars{grid-template-columns:repeat(6,1fr) 26px}.mhero .cbars>.cd:nth-child(1){display:none}}
 @media (max-width:339px){.mhero .cbars{grid-template-columns:repeat(5,1fr) 26px}.mhero .cbars>.cd:nth-child(-n+2){display:none}}
 @media (max-width:299px){.mhero .cbars{grid-template-columns:repeat(3,1fr) 26px}.mhero .cbars>.cd:nth-child(-n+4){display:none}}
-.mhero .mcal .cb-t{height:28px}
+.mhero .mcal .cb-t{height:36px}
 /* judul hari yang menempel: warna sama dengan permukaan di belakangnya, melebar ke tepi kartu */
 #mutBody .dhs{margin:0 calc(-1 * var(--sp-4));padding-left:calc(var(--sp-4) + var(--sp-05));padding-right:calc(var(--sp-4) + var(--sp-05))}
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
