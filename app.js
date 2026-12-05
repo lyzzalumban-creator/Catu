@@ -1646,6 +1646,16 @@ function csvExport(){
   dlFile('penniq-transaksi-'+today()+'.csv','\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8');
   toast(rows.length-1+' transaksi diekspor');
 }
+function kcRow(){
+  const o=kcGet(),n=k=>o.tab[k]||0;
+  const rows=MG.map(m=>`<tr><th scope="row">${m[1]}</th><td>${n(m[0])}</td><td>${o.open[m[0]]||0}</td><td>${o.add[m[0]]||0}</td></tr>`).join('');
+  const dash=Object.keys(o.dash).map(k=>esc(k)+' '+o.dash[k]).join(' · ');
+  return`<div class="surface kc" style="margin-top:12px"><div class="setrow"><div><b>Catatan pemakaian Kelola</b><small>Sejak ${esc(fmtDate(ymd(new Date(o.since))))} · dibuka ${o.v} kali · hanya di perangkat ini, tidak ikut cadangan</small></div></div>
+    <details class="kc-d"><summary>Lihat rincian</summary>
+    <table class="kc-t"><thead><tr><th scope="col">Tab</th><th scope="col">Dibuka</th><th scope="col">Ubah</th><th scope="col">Tambah</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="kc-x">Ketuk grafik dompet <b>${o.chart}</b> · Urutkan <b>${o.sort}</b>${dash?' · '+dash:''}</p>
+    <div class="kc-b"><button class="pbtn" data-action="kc-copy">Salin</button><button class="tbtn" data-action="kc-reset">Mulai ulang</button></div></details></div>`;
+}
 const bkAgo=ts=>{if(!ts)return'Belum pernah';const d=Math.floor((Date.now()-ts)/864e5);return d<1?'Hari ini':d+' hari lalu'};
 /* data contoh: beri nilai dulu (bisa langsung dilihat-lihat), lalu tawarkan mulai dengan data sendiri */
 function demoNudge(){
@@ -2017,6 +2027,12 @@ VIEWS.an=function(){
 
 /* ---- kelola ---- */
 const EMPTY_MG={wallet:'Belum ada dompet. Buat dompet untuk rekening bank, e-wallet, atau tunai.',cat:'Belum ada kategori.',rec:'Belum ada transaksi berulang. Contohnya gaji, cicilan, atau langganan bulanan.',group:'Belum ada kelompok. Kelompokkan dompet per bank, misalnya BCA atau Jago.',pur:'Belum ada peruntukan. Buat satu, misalnya Darurat atau Tabungan, lalu pilih di formulir dompet.',card:'Belum ada kartu kredit. Tambah kartu untuk memantau limit dan tagihan.'};
+/* ---- catatan pemakaian Kelola: hanya di perangkat ini (kunci terpisah, tidak ikut cadangan/ekspor/Drive).
+   Dipakai untuk mengukur tab mana yang dibuka dan apa yang dilakukan, sebagai dasar menata ulang halaman Kelola. ---- */
+const KC_KEY='penniq.kc';
+function kcGet(){try{const o=JSON.parse(safeStorage.get(KC_KEY)||'null');if(o&&o.since)return Object.assign({v:0,tab:{},open:{},add:{},dash:{},sort:0,chart:0},o)}catch(e){}
+  return{since:Date.now(),v:0,tab:{},open:{},add:{},dash:{},sort:0,chart:0}}
+function kc(path,key){const o=kcGet();if(key!=null){o[path]=o[path]||{};o[path][key]=(o[path][key]||0)+1}else o[path]=(o[path]||0)+1;safeStorage.set(KC_KEY,JSON.stringify(o))}
 const MG=[['wallet','Dompet'],['cat','Kategori'],['rec','Berulang'],['group','Kelompok'],['pur','Peruntukan'],['card','Kartu & limit']];
 /* urutan yang bisa diubah: dompet (dalam satu kelompok), kelompok, kategori (dalam satu jenis) */
 const SORTABLE=['wallet','group','cat'];
@@ -2086,7 +2102,7 @@ function drawPareto(){
   W.forEach((_,i)=>dot(i,3.4));
   PC={cv,W,tot,w,h,dpr,layer,n,L,R,bw,cx,yp,top,ph,dot};
   const idxAt=e=>{const r=cv.getBoundingClientRect();return clamp(Math.floor((e.clientX-r.left-L)/bw),0,n-1)};
-  cv.onpointerdown=cv.onpointermove=e=>{if(e.type==='pointermove'&&!(e.buttons||e.pointerType==='touch'&&PC.on))return;PC.on=true;const i=idxAt(e);paintPareto(i);parRead(i)};
+  cv.onpointerdown=cv.onpointermove=e=>{if(e.type==='pointerdown')kc('chart');if(e.type==='pointermove'&&!(e.buttons||e.pointerType==='touch'&&PC.on))return;PC.on=true;const i=idxAt(e);paintPareto(i);parRead(i)};
   cv.onpointerup=cv.onpointercancel=cv.onpointerleave=()=>{PC.on=false;paintPareto(-1);parRead(-1)};
   paintPareto(-1);parRead(-1);
 }
@@ -2132,7 +2148,7 @@ function kuSet(root,f,moved){
 function kuInit(){document.querySelectorAll('.ku').forEach(r=>{if(!r.dataset.ini){r.dataset.ini=1;kuSet(r,+r.dataset.f0,false)}})}
 (function(){let D=null;
   const mv=e=>{if(!D)return;const r=D.getBoundingClientRect();kuSet(D.closest('.ku'),(e.clientX-r.left)/r.width,true)};
-  document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.ku-tr');if(!t)return;D=t;try{t.setPointerCapture(e.pointerId)}catch(x){}mv(e)});
+  document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.ku-tr');if(!t)return;kc('dash','simulasi-limit');D=t;try{t.setPointerCapture(e.pointerId)}catch(x){}mv(e)});
   document.addEventListener('pointermove',mv);
   ['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{D=null}));
 })();
@@ -2286,7 +2302,7 @@ VIEWS.set=function(){
      <div class="setrow"><div><b>Impor JSON</b><small>Ganti data dengan cadangan</small></div><button class="pbtn" data-action="bk-import">Impor</button></div>
      <div class="setrow"><div><b>Muat data contoh</b><small>180 hari transaksi, 16 dompet, 6 kartu</small></div><button class="pbtn" data-action="sample">Muat</button></div>
      ${snapRow()}
-   </div>`,
+   </div>${kcRow()}`,
     hapus:`<div class="surface dz-zone">
      <div class="setrow"><div><b>${S.settings.demo?'Hapus data contoh':'Hapus semua data'}</b><small>${S.settings.demo?'Mulai dari kosong dengan catatanmu sendiri':'Kosongkan dompet, kartu, dan transaksi'}</small></div><button class="pbtn dz" data-action="wipe">Hapus</button></div>
    </div>`
@@ -3054,7 +3070,7 @@ const A={
   'set-open'(el,arg){ui.setSec=arg;render();window.scrollTo(0,0)},
   'set-go'(el,arg){ui.setSec=arg;ui.view='set';ui.mgSort=false;if(ui.sheet)closeSheet();render();window.scrollTo(0,0)},
   'set-back'(){ui.setSec=null;render();window.scrollTo(0,0)},
-  nav(el,arg){const ch=ui.view!==arg;if(arg==='set')ui.setSec=null;ui.view=arg;ui.mgSort=false;if(arg==='home')ui.bwSeen={};if(arg==='an')ui.anDrawn='';if(ui.sheet)closeSheet();render();window.scrollTo(0,0);if(ch&&!RM()){const v=$('#view');v.classList.remove('vin');void v.offsetWidth;v.classList.add('vin');clearTimeout(v._t);v._t=setTimeout(()=>v.classList.remove('vin'),360)}},
+  nav(el,arg){const ch=ui.view!==arg;if(arg==='manage'&&ch){kc('v');kc('tab',ui.mg==='pool'?'card':ui.mg)}if(arg==='set')ui.setSec=null;ui.view=arg;ui.mgSort=false;if(arg==='home')ui.bwSeen={};if(arg==='an')ui.anDrawn='';if(ui.sheet)closeSheet();render();window.scrollTo(0,0);if(ch&&!RM()){const v=$('#view');v.classList.remove('vin');void v.offsetWidth;v.classList.add('vin');clearTimeout(v._t);v._t=setTimeout(()=>v.classList.remove('vin'),360)}},
   'sync-tap'(){if(gdAuto())gdLogin();else if(S.settings.gd.cid)toast('Aktifkan cadangan Drive di Atur');else{ui.view='set';render();window.scrollTo(0,0)}},
   'gd-login'(){gdLogin()},
   'gd-now'(){GD.act='now';setSync('gdsave');gdUpload(true).then(()=>{setSync('gdok');gdClear();render();toast('Tercadangkan ke Drive')}).catch(e=>{gdFail(e);toast(e.message);render()})},
@@ -3083,7 +3099,7 @@ const A={
   },
   anprev(){const a=ui.an;a.m--;if(a.m<0){a.m=11;a.y--}ui.anSel='';render()},
   annext(){const a=ui.an;a.m++;if(a.m>11){a.m=0;a.y++}ui.anSel='';render()},
-  cttype(el,arg){ui.ct=arg;render()},
+  cttype(el,arg){if(ui.view==='manage'&&arg!==ui.ct)kc('dash','kategori-jenis');ui.ct=arg;render()},
   antype(el,arg){
     if(ui.an.type===arg)return;const g=el.closest('.seg2'),go=()=>{ui.an.type=arg;ui.anSel='';render()};
     if(!g||RM())return go();
@@ -3117,8 +3133,8 @@ const A={
     if(bd){bd.classList.add(arg>old?'sl-in-r':'sl-in-l');setTimeout(()=>bd.classList.remove('sl-in-r','sl-in-l'),500)}
   },
   muts(){ui.mutS=!ui.mutS;if(!ui.mutS)ui.mutQ='';render();if(ui.mutS){const i=$('#mutq');if(i)i.focus()}},
-  mgtab(el,arg){ui.mg=arg;ui.mgSort=false;render()},
-  mgsort(){ui.mgSort=!ui.mgSort;render()},
+  mgtab(el,arg){if(arg!==ui.mg)kc('tab',arg);ui.mg=arg;ui.mgSort=false;render()},
+  mgsort(){ui.mgSort=!ui.mgSort;if(ui.mgSort)kc('sort');render()},
   mvup(el,arg,id){mvItem(arg,id,-1)},
   mvdn(el,arg,id){mvItem(arg,id,1)},
   'sheet-close'(){closeSheet()},
@@ -3257,14 +3273,17 @@ const A={
     S.settings.gLast={feeMode:G.feeMode,feeVal:String(G.feeVal||''),scheme:G.scheme};
     closeSheet();commit('Gestun tersimpan');
   },
-  fnew(el,arg){openForm(arg)},
+  'kc-copy'(){const t=JSON.stringify(kcGet());const done=()=>toast('Catatan pemakaian disalin');
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>dlFile('penniq-pemakaian-kelola.json',t,'application/json'));else dlFile('penniq-pemakaian-kelola.json',t,'application/json')},
+  'kc-reset'(el){if(!confirmTap(el,'kc','Ketuk lagi'))return;safeStorage.del(KC_KEY);render();toast('Catatan pemakaian dimulai ulang')},
+  fnew(el,arg){if(ui.view==='manage'&&!ui.sheet)kc('add',arg);openForm(arg)},
   frep(){ui.flow.rep=!ui.flow.rep;renderSheet()},
   fins(el,arg){const f=ui.flow,n=+arg;f.ins=n?{n,r:f.ins?f.ins.r||0:0}:null;if(n)f.rep=false;renderSheet()},
-  fedit(el,arg,id){openForm(arg,id)},
+  fedit(el,arg,id){if(ui.view==='manage'&&!ui.sheet)kc('open',arg==='pool'?'card':arg);openForm(arg,id)},
   fsaveform(){saveForm()},
   fdelform(el){deleteForm(el)},
   ctheme(el,arg){const h=$('#panel [name=theme]');if(h)h.value=arg;el.parentElement.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b===el));updateCardPrev()},
-  xptog(el){ui.cdSub=!ui.cdSub;el.classList.toggle('open',ui.cdSub);el.setAttribute('aria-expanded',ui.cdSub);const b=el.nextElementSibling;if(b)b.classList.toggle('open',ui.cdSub)},
+  xptog(el){ui.cdSub=!ui.cdSub;if(ui.cdSub)kc('dash','sub-kategori');el.classList.toggle('open',ui.cdSub);el.setAttribute('aria-expanded',ui.cdSub);const b=el.nextElementSibling;if(b)b.classList.toggle('open',ui.cdSub)},
   hptog(el){const r=el.closest('.hp'),o=r.classList.toggle('open');el.setAttribute('aria-expanded',o)},
   hpcopy(el){const hex=el.closest('.hp').dataset.hex;try{navigator.clipboard.writeText(hex).then(()=>toast('Kode '+hex+' disalin'),()=>toast('Salin manual: '+hex))}catch(e){toast('Salin manual: '+hex)}},
   pcol(el,arg){hpSet(el.closest('.hp'),arg)},
