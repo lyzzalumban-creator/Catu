@@ -1743,6 +1743,7 @@ button.c-row:active{background:var(--wash-1)}
 /* ===== Fase 2 · Kelola (arah B): menu 6 daftar, halaman daftar dengan tombol kembali ===== */
 .mg-list .sm-r{min-height:64px}
 .mg-r .lm{min-width:0}
+.mg-r .lm small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mg-r .lr{flex:none;text-align:right;max-width:46%}
 .mg-r .lr b{font-size:var(--fs-4);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mg-r .lr small{display:block;font-size:var(--fs-2);color:var(--mute);white-space:nowrap}
@@ -1764,6 +1765,7 @@ button.c-row:active{background:var(--wash-1)}
   .mg-h h2{white-space:normal;overflow-wrap:anywhere}
   .mg-h .bh-r{flex:1 1 100%;justify-content:flex-end}
   .mg-list .sm-ic{display:none}
+  .mg-r .lm small{white-space:normal}
   .kd-rh{flex-wrap:wrap;column-gap:var(--sp-2);row-gap:0}
   .kd-rh span{white-space:normal}
   .mg-fold{flex-wrap:wrap;gap:var(--sp-1) var(--sp-3)}
