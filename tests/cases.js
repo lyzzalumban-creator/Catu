@@ -391,6 +391,31 @@ t('analitik: bulan berjalan dibandingkan dengan periode yang sama bulan lalu', (
   eq(document.querySelector('.dchip').textContent.replace(/[▲▼]/g, ''), 'Turun Rp 250.000 dari November', 'bulan lain: sebulan penuh');
   ui.view = 'home'; render();
 });
+t('analitik A: kategori terlipat bawaan, buka/tutup tidak mengubah data', () => {
+  fresh({ tx: [
+    tx({ t: 'exp', acc: 'w1', amt: 100000, cat: 'k1', sub: 'Kopi', d: '2026-11-05' }),
+    tx({ t: 'inc', acc: 'w1', amt: 900000, cat: 'k1', d: '2026-11-06' })] });
+  safeStorage.set('penniq.ao', '{}'); ui.anOpen = null; ui.an = { y: 2026, m: 10, type: 'exp' }; ui.view = 'an'; render();
+  const g = document.querySelector('.grp[data-ck]');
+  ok(g && !g.classList.contains('open'), 'kategori tertutup bawaan');
+  eq(g.querySelector('.cat-h').getAttribute('aria-expanded'), 'false');
+  ok(!document.querySelector('.stats') && !document.querySelector('.lg2'), 'baris Masuk/Keluar ganda dan legenda dihapus');
+  ok(document.querySelector('.an-f') && document.querySelector('.an-f').compareDocumentPosition(document.querySelector('.an-m')) & 4, 'arus kas di atas bulan');
+  const before = JSON.stringify(S);
+  A.tgc(g.querySelector('.cat-h'), null, g.dataset.ck);
+  ok(g.classList.contains('open'), 'terbuka setelah diketuk');
+  eq(JSON.stringify(S), before, 'kantong.v1 tidak berubah');
+  eq(document.querySelector('[data-action="tgcall"]').textContent, 'Tutup semua');
+  ok(JSON.parse(safeStorage.get('penniq.ao'))[g.dataset.ck], 'diingat di perangkat (penniq.ao)');
+  ui.anOpen = null; render();
+  ok(document.querySelector('.grp[data-ck]').classList.contains('open'), 'tetap terbuka setelah halaman dibuka lagi');
+  ok(!JSON.stringify(S).includes('penniq.ao'), 'tidak masuk kantong.v1');
+  A.tgcall(); ok(!document.querySelector('.grp[data-ck]').classList.contains('open'), 'tutup semua');
+  eq(safeStorage.get('penniq.ao'), '{}', 'tutup semua: penanda dibersihkan');
+  S.settings.privacy = true; render();
+  ok(!/565|100\.000/.test(document.querySelector('.an-card').textContent), 'ringkasan ikut mode privasi');
+  S.settings.privacy = false; ui.view = 'home'; render();
+});
 t('mode privasi: peringatan saat mencatat tidak menampilkan nominal tersimpan', () => {
   fresh({ cats: [{ id: 'k1', name: 'Makan', t: 'exp', icon: '🍜', subs: [], budget: 1000000 }, { id: 'k2', name: 'Gaji', t: 'inc', icon: '💼', subs: [] }],
     tx: [tx({ t: 'exp', acc: 'w1', amt: 700000, cat: 'k1', d: '2026-11-02' })] });
