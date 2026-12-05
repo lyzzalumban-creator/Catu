@@ -25,6 +25,7 @@ Butuh Node dan paket `playwright` (Chromium). Yang diuji:
 - Gestun skema A/B, limit kartu dan plafon bersama, tagihan berulang, `nextOcc`/`recDate`, ringkasan bulanan, `series`.
 - `normalize` (data lama/impor yang rusak, transaksi tanpa tanggal atau jumlah tidak sah) dan data contoh.
 - Siklus tagihan kartu, termasuk bayar sebelum tanggal cetak dan bayar lunas termasuk belanja yang belum ditagih.
+- Cicilan kartu: pembagian ke tagihan, bayar lebih awal, kartu tanpa tanggal cetak, bunga, ubah/hapus, dan data cicilan yang rusak.
 - Keamanan data: ganti data yang gagal tampil tidak disimpan, salinan otomatis dan Urungkan, penyimpanan penuh.
 - Pembanding bulan di Analitik dan mode privasi di peringatan.
 - Uji asap: semua halaman dan sheet terbuka tanpa galat JavaScript.
@@ -43,6 +44,13 @@ Saat halaman dibuka (atau saat kembali ke aplikasi, paling sering tiap 30 detik)
 
 ## Dompet terhubung ke kartu kredit
 Setiap kartu punya satu dompet terhubung (field `wallet` pada kartu). Bayar kartu hanya keluar dari dompet itu, dan dana gestun cair ke dompet itu. Kartu lama yang belum punya dompet terhubung tetap bisa dipakai dengan memilih dompet manual, sampai dompetnya diatur lewat Kelola → Kartu → Ubah.
+
+## Cicilan kartu kredit
+Saat mencatat pengeluaran dengan kartu kredit, nyalakan **Cicilan** lalu pilih tenor (3×, 6×, 12×, 24×, atau isi 2–60 bulan) dan bunga flat per bulan (boleh 0%). Pratinjau menampilkan angsuran per bulan dan total bunga.
+- **Data**: belanjanya disimpan sebagai satu transaksi dengan `ins: {n, r}`. Bunga (`jumlah × r% × n`) dicatat terpisah sebagai pengeluaran Admin › Bunga dengan `insOf` berisi id belanjanya, juga dicicil `n` kali. Bunga dibuat ulang setiap belanjanya disimpan, dan ikut terhapus saat belanjanya dihapus. Membuka catatan bunga membuka belanjanya. Cicilan tidak bisa sekaligus "Ulangi tiap bulan".
+- **Limit dan tagihan**: limit langsung terpakai sebesar pokok + bunga. Tiap tagihan menagih satu angsuran (sisa pembagian masuk ke angsuran pertama). Kartu dengan tanggal cetak: angsuran pertama masuk tagihan berikutnya sesudah tanggal belanja. Kartu tanpa tanggal cetak: satu angsuran per bulan kalender mulai bulan belanja, dan jumlah yang perlu dibayar adalah utang dikurangi angsuran bulan-bulan berikutnya (`cardDueAmt`). Bayar lebih dari tagihan melunasi angsuran berikutnya lebih awal.
+- **Tampilan**: baris transaksi diberi tanda "Cicilan 2/6" (angsuran yang sudah ditagih), detail kartu menampilkan daftar cicilan berjalan (angsuran per bulan, sisa, bulan terakhir), dan pengukur limit menyebut jumlah yang belum ditagih. Bayar kartu terisi jumlah yang perlu dibayar sekarang; tombol Lunas tetap mengisi seluruh utang. Ekspor CSV punya kolom Cicilan.
+- **Analitik dan anggaran** menghitung seluruh pokok dan bunga di bulan belanja.
 
 ## Menu Gestun
 Menu Gestun bisa dinyalakan atau dimatikan di Atur (`settings.gestun`, bawaan aktif). Saat nonaktif, tombol Gestun di Beranda, kartu, dan filter Transaksi disembunyikan. Riwayat gestun yang sudah ada tetap tersimpan dan terlihat di daftar transaksi.
