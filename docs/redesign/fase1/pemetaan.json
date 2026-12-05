@@ -1,0 +1,1679 @@
+{
+ "skipped": {
+  "art": 1179,
+  "kf": 118
+ },
+ "rows": [
+  {
+   "kind": "gerak",
+   "from": "200ms",
+   "to": "--dur-2 (200ms)",
+   "n": 28,
+   "loc": [
+    "app.css:54",
+    "app.css:78",
+    "app.css:96",
+    "app.css:96",
+    "app.css:101",
+    "app.css:197"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "400ms",
+   "to": "--dur-3 (350ms)",
+   "n": 26,
+   "loc": [
+    "app.css:197",
+    "app.css:311",
+    "app.css:416",
+    "app.css:479",
+    "app.css:510",
+    "app.css:521"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "300ms",
+   "to": "--dur-3 (350ms)",
+   "n": 19,
+   "loc": [
+    "app.css:96",
+    "app.css:311",
+    "app.css:311",
+    "app.css:315",
+    "app.css:483",
+    "app.css:535"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "350ms",
+   "to": "--dur-3 (350ms)",
+   "n": 16,
+   "loc": [
+    "app.css:54",
+    "app.css:102",
+    "app.css:496",
+    "app.css:529",
+    "app.css:529",
+    "app.css:530"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "500ms",
+   "to": "--dur-4 (600ms)",
+   "n": 16,
+   "loc": [
+    "app.css:188",
+    "app.css:418",
+    "app.css:472",
+    "app.css:480",
+    "app.css:522",
+    "app.css:530"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "450ms",
+   "to": "--dur-3 (350ms)",
+   "n": 10,
+   "loc": [
+    "app.css:96",
+    "app.css:311",
+    "app.css:318",
+    "app.css:483",
+    "app.css:632",
+    "app.css:639"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "250ms",
+   "to": "--dur-2 (200ms)",
+   "n": 6,
+   "loc": [
+    "app.css:305",
+    "app.css:318",
+    "app.css:523",
+    "app.css:615",
+    "app.css:715",
+    "app.css:732"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "600ms",
+   "to": "--dur-4 (600ms)",
+   "n": 5,
+   "loc": [
+    "app.css:558",
+    "app.css:595",
+    "app.css:980",
+    "app.css:988",
+    "app.css:1423"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "150ms",
+   "to": "--dur-1 (120ms)",
+   "n": 3,
+   "loc": [
+    "app.css:458",
+    "app.css:786",
+    "app.css:788"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "320ms",
+   "to": "--dur-3 (350ms)",
+   "n": 3,
+   "loc": [
+    "app.css:738",
+    "app.css:1199",
+    "app.css:1207"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "120ms",
+   "to": "--dur-1 (120ms)",
+   "n": 3,
+   "loc": [
+    "app.css:894",
+    "app.css:894",
+    "app.css:918"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "220ms",
+   "to": "--dur-2 (200ms)",
+   "n": 2,
+   "loc": [
+    "app.css:717",
+    "app.css:734"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "240ms",
+   "to": "--dur-2 (200ms)",
+   "n": 2,
+   "loc": [
+    "app.css:717",
+    "app.css:735"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "80ms",
+   "to": "--dur-1 (120ms)",
+   "n": 2,
+   "loc": [
+    "app.css:896",
+    "app.css:902"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "420ms",
+   "to": "--dur-3 (350ms)",
+   "n": 2,
+   "loc": [
+    "app.css:1172",
+    "app.css:1173"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "180ms",
+   "to": "--dur-2 (200ms)",
+   "n": 1,
+   "loc": [
+    "app.css:45"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "650ms",
+   "to": "--dur-4 (600ms)",
+   "n": 1,
+   "loc": [
+    "app.css:214"
+   ]
+  },
+  {
+   "kind": "gerak",
+   "from": "160ms",
+   "to": "--dur-2 (200ms)",
+   "n": 1,
+   "loc": [
+    "app.css:459"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "12px",
+   "to": "--fs-2 (12px)",
+   "n": 54,
+   "loc": [
+    "app.css:46",
+    "app.css:48",
+    "app.css:113",
+    "app.css:117",
+    "app.css:180",
+    "app.css:181"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "12.5px",
+   "to": "--fs-3 (13px)",
+   "n": 28,
+   "loc": [
+    "app.css:37",
+    "app.css:65",
+    "app.css:89",
+    "app.css:124",
+    "app.css:125",
+    "app.css:129"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "14px",
+   "to": "--fs-4 (14px)",
+   "n": 23,
+   "loc": [
+    "app.css:26",
+    "app.css:124",
+    "app.css:180",
+    "app.css:476",
+    "app.css:478",
+    "app.css:494"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "13px",
+   "to": "--fs-3 (13px)",
+   "n": 22,
+   "loc": [
+    "app.css:65",
+    "app.css:77",
+    "app.css:78",
+    "app.css:96",
+    "app.css:114",
+    "app.css:305"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "11.5px",
+   "to": "--fs-2 (12px)",
+   "n": 18,
+   "loc": [
+    "app.css:123",
+    "app.css:512",
+    "app.css:545",
+    "app.css:561",
+    "app.css:597",
+    "app.css:657"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "13.5px",
+   "to": "--fs-4 (14px)",
+   "n": 11,
+   "loc": [
+    "app.css:81",
+    "app.css:499",
+    "app.css:680",
+    "app.css:806",
+    "app.css:825",
+    "app.css:905"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "20px",
+   "to": "--fs-6 (20px)",
+   "n": 5,
+   "loc": [
+    "app.css:436",
+    "app.css:447",
+    "app.css:496",
+    "app.css:681",
+    "app.css:969"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "14.5px",
+   "to": "--fs-4 (14px)",
+   "n": 4,
+   "loc": [
+    "app.css:101",
+    "app.css:422",
+    "app.css:425",
+    "app.css:808"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "16px",
+   "to": "--fs-5 (16px)",
+   "n": 4,
+   "loc": [
+    "app.css:114",
+    "app.css:165",
+    "app.css:793",
+    "app.css:820"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "17px",
+   "to": "--fs-5 (16px)",
+   "n": 4,
+   "loc": [
+    "app.css:318",
+    "app.css:461",
+    "app.css:519",
+    "app.css:977"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "15px",
+   "to": "--fs-5 (16px)",
+   "n": 4,
+   "loc": [
+    "app.css:587",
+    "app.css:722",
+    "app.css:1163",
+    "app.css:1258"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "11px",
+   "to": "--fs-1 (11px)",
+   "n": 4,
+   "loc": [
+    "app.css:661",
+    "app.css:1206",
+    "app.css:1436",
+    "app.css:1452"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "24px",
+   "to": "--fs-7 (24px)",
+   "n": 4,
+   "loc": [
+    "app.css:784",
+    "app.css:958",
+    "app.css:1165",
+    "app.css:1403"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "19px",
+   "to": "--fs-6 (20px)",
+   "n": 3,
+   "loc": [
+    "app.css:44",
+    "app.css:449",
+    "app.css:752"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "18px",
+   "to": "--fs-6 (20px)",
+   "n": 3,
+   "loc": [
+    "app.css:76",
+    "app.css:429",
+    "app.css:767"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "10.5px",
+   "to": "--fs-1 (11px)",
+   "n": 3,
+   "loc": [
+    "app.css:447",
+    "app.css:634",
+    "app.css:1164"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "22px",
+   "to": "--fs-7 (24px)",
+   "n": 2,
+   "loc": [
+    "app.css:177",
+    "app.css:1394"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "26px",
+   "to": "--fs-7 (24px)",
+   "n": 2,
+   "loc": [
+    "app.css:455",
+    "app.css:881"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "21px",
+   "to": "--fs-6 (20px)",
+   "n": 2,
+   "loc": [
+    "app.css:540",
+    "app.css:581"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "34px",
+   "to": "--fs-8 (32px)",
+   "n": 2,
+   "loc": [
+    "app.css:984",
+    "app.css:1159"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "42px",
+   "to": "--fs-9 (42px)",
+   "n": 1,
+   "loc": [
+    "app.css:87"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "46px",
+   "to": "--fs-9 (42px)",
+   "n": 1,
+   "loc": [
+    "app.css:176"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "15.5px",
+   "to": "--fs-5 (16px)",
+   "n": 1,
+   "loc": [
+    "app.css:760"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "38px",
+   "to": "--fs-9 (42px)",
+   "n": 1,
+   "loc": [
+    "app.css:768"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "23px",
+   "to": "--fs-7 (24px)",
+   "n": 1,
+   "loc": [
+    "app.css:788"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "25px",
+   "to": "--fs-7 (24px)",
+   "n": 1,
+   "loc": [
+    "app.css:790"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "30px",
+   "to": "--fs-8 (32px)",
+   "n": 1,
+   "loc": [
+    "app.css:1160"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "10px",
+   "to": "--fs-1 (11px)",
+   "n": 1,
+   "loc": [
+    "app.css:1190"
+   ]
+  },
+  {
+   "kind": "huruf",
+   "from": "28px",
+   "to": "--fs-8 (32px)",
+   "n": 1,
+   "loc": [
+    "app.css:1394"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "10px [margin/gap]",
+   "to": "--sp-2 (8px)",
+   "n": 53,
+   "loc": [
+    "app.css:42",
+    "app.css:75",
+    "app.css:91",
+    "app.css:174",
+    "app.css:181",
+    "app.css:193"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "8px [margin/gap]",
+   "to": "--sp-2 (8px)",
+   "n": 53,
+   "loc": [
+    "app.css:47",
+    "app.css:87",
+    "app.css:88",
+    "app.css:110",
+    "app.css:129",
+    "app.css:166"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "6px [margin/gap]",
+   "to": "--sp-1 (4px)",
+   "n": 49,
+   "loc": [
+    "app.css:41",
+    "app.css:48",
+    "app.css:77",
+    "app.css:84",
+    "app.css:100",
+    "app.css:128"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "2px [margin/gap]",
+   "to": "--sp-05 (2px)",
+   "n": 42,
+   "loc": [
+    "app.css:121",
+    "app.css:175",
+    "app.css:179",
+    "app.css:430",
+    "app.css:449",
+    "app.css:460"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "12px [margin/gap]",
+   "to": "--sp-3 (12px)",
+   "n": 38,
+   "loc": [
+    "app.css:75",
+    "app.css:95",
+    "app.css:110",
+    "app.css:132",
+    "app.css:196",
+    "app.css:318"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "10px [padding]",
+   "to": "--sp-3 (12px)",
+   "n": 37,
+   "loc": [
+    "app.css:38",
+    "app.css:89",
+    "app.css:125",
+    "app.css:125",
+    "app.css:193",
+    "app.css:419"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "12px [padding]",
+   "to": "--sp-3 (12px)",
+   "n": 37,
+   "loc": [
+    "app.css:41",
+    "app.css:78",
+    "app.css:111",
+    "app.css:125",
+    "app.css:125",
+    "app.css:163"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "8px [padding]",
+   "to": "--sp-2 (8px)",
+   "n": 29,
+   "loc": [
+    "app.css:41",
+    "app.css:78",
+    "app.css:101",
+    "app.css:122",
+    "app.css:427",
+    "app.css:456"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "4px [margin/gap]",
+   "to": "--sp-1 (4px)",
+   "n": 29,
+   "loc": [
+    "app.css:75",
+    "app.css:81",
+    "app.css:87",
+    "app.css:166",
+    "app.css:440",
+    "app.css:455"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "6px [padding]",
+   "to": "--sp-2 (8px)",
+   "n": 29,
+   "loc": [
+    "app.css:80",
+    "app.css:96",
+    "app.css:163",
+    "app.css:305",
+    "app.css:428",
+    "app.css:486"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "14px [padding]",
+   "to": "--sp-4 (16px)",
+   "n": 29,
+   "loc": [
+    "app.css:111",
+    "app.css:413",
+    "app.css:428",
+    "app.css:434",
+    "app.css:454",
+    "app.css:459"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "14px [margin/gap]",
+   "to": "--sp-3 (12px)",
+   "n": 23,
+   "loc": [
+    "app.css:81",
+    "app.css:304",
+    "app.css:430",
+    "app.css:440",
+    "app.css:486",
+    "app.css:518"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "4px [padding]",
+   "to": "--sp-1 (4px)",
+   "n": 21,
+   "loc": [
+    "app.css:129",
+    "app.css:132",
+    "app.css:179",
+    "app.css:520",
+    "app.css:563",
+    "app.css:592"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "16px [padding]",
+   "to": "--sp-4 (16px)",
+   "n": 20,
+   "loc": [
+    "app.css:38",
+    "app.css:41",
+    "app.css:80",
+    "app.css:132",
+    "app.css:434",
+    "app.css:499"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "3px [margin/gap]",
+   "to": "--sp-05 (2px)",
+   "n": 14,
+   "loc": [
+    "app.css:95",
+    "app.css:114",
+    "app.css:437",
+    "app.css:456",
+    "app.css:535",
+    "app.css:554"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "9px [padding]",
+   "to": "--sp-2 (8px)",
+   "n": 13,
+   "loc": [
+    "app.css:117",
+    "app.css:182",
+    "app.css:509",
+    "app.css:510",
+    "app.css:514",
+    "app.css:542"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "2px [padding]",
+   "to": "--sp-05 (2px)",
+   "n": 12,
+   "loc": [
+    "app.css:122",
+    "app.css:132",
+    "app.css:503",
+    "app.css:503",
+    "app.css:565",
+    "app.css:597"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "18px [padding]",
+   "to": "--sp-5 (20px)",
+   "n": 12,
+   "loc": [
+    "app.css:434",
+    "app.css:444",
+    "app.css:473",
+    "app.css:486",
+    "app.css:690",
+    "app.css:816"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "5px [margin/gap]",
+   "to": "--sp-1 (4px)",
+   "n": 10,
+   "loc": [
+    "app.css:450",
+    "app.css:488",
+    "app.css:558",
+    "app.css:587",
+    "app.css:600",
+    "app.css:784"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "7px [padding]",
+   "to": "--sp-2 (8px)",
+   "n": 8,
+   "loc": [
+    "app.css:48",
+    "app.css:117",
+    "app.css:588",
+    "app.css:694",
+    "app.css:906",
+    "app.css:1449"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "7px [margin/gap]",
+   "to": "--sp-2 (8px)",
+   "n": 8,
+   "loc": [
+    "app.css:488",
+    "app.css:539",
+    "app.css:589",
+    "app.css:784",
+    "app.css:831",
+    "app.css:875"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "16px [margin/gap]",
+   "to": "--sp-4 (16px)",
+   "n": 7,
+   "loc": [
+    "app.css:121",
+    "app.css:185",
+    "app.css:317",
+    "app.css:444",
+    "app.css:754",
+    "app.css:891"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "11px [padding]",
+   "to": "--sp-3 (12px)",
+   "n": 6,
+   "loc": [
+    "app.css:48",
+    "app.css:96",
+    "app.css:101",
+    "app.css:584",
+    "app.css:896",
+    "app.css:1163"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "5px [padding]",
+   "to": "--sp-1 (4px)",
+   "n": 6,
+   "loc": [
+    "app.css:89",
+    "app.css:117",
+    "app.css:193",
+    "app.css:806",
+    "app.css:896",
+    "app.css:1417"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "13px [padding]",
+   "to": "--sp-3 (12px)",
+   "n": 6,
+   "loc": [
+    "app.css:101",
+    "app.css:305",
+    "app.css:486",
+    "app.css:486",
+    "app.css:674",
+    "app.css:1433"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "-16px [margin/gap]",
+   "to": "--sp-4 (16px)",
+   "n": 5,
+   "loc": [
+    "app.css:41",
+    "app.css:91",
+    "app.css:132",
+    "app.css:572",
+    "app.css:1161"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "3px [padding]",
+   "to": "--sp-1 (4px)",
+   "n": 4,
+   "loc": [
+    "app.css:182",
+    "app.css:1190",
+    "app.css:1214",
+    "app.css:1214"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "20px [padding]",
+   "to": "--sp-5 (20px)",
+   "n": 4,
+   "loc": [
+    "app.css:454",
+    "app.css:454",
+    "app.css:742",
+    "app.css:975"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "15px [padding]",
+   "to": "--sp-4 (16px)",
+   "n": 3,
+   "loc": [
+    "app.css:473",
+    "app.css:473",
+    "app.css:808"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "-5px [margin/gap]",
+   "to": "--sp-1 (4px)",
+   "n": 2,
+   "loc": [
+    "app.css:191",
+    "app.css:1423"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "40px [padding]",
+   "to": "--sp-10 (40px)",
+   "n": 2,
+   "loc": [
+    "app.css:503",
+    "app.css:892"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "-2px [margin/gap]",
+   "to": "--sp-05 (2px)",
+   "n": 2,
+   "loc": [
+    "app.css:505",
+    "app.css:881"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "18px [margin/gap]",
+   "to": "--sp-4 (16px)",
+   "n": 2,
+   "loc": [
+    "app.css:569",
+    "app.css:1410"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "11px [margin/gap]",
+   "to": "--sp-3 (12px)",
+   "n": 2,
+   "loc": [
+    "app.css:705",
+    "app.css:923"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "22px [padding]",
+   "to": "--sp-6 (24px)",
+   "n": 2,
+   "loc": [
+    "app.css:748",
+    "app.css:1392"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "26px [padding]",
+   "to": "--sp-6 (24px)",
+   "n": 2,
+   "loc": [
+    "app.css:879",
+    "app.css:1392"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "-3px [margin/gap]",
+   "to": "--sp-05 (2px)",
+   "n": 2,
+   "loc": [
+    "app.css:1426",
+    "app.css:1426"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "-4.5px [margin/gap]",
+   "to": "--sp-1 (4px)",
+   "n": 2,
+   "loc": [
+    "app.css:1427",
+    "app.css:1427"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "26px [margin/gap]",
+   "to": "--sp-6 (24px)",
+   "n": 1,
+   "loc": [
+    "app.css:74"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "38px [margin/gap]",
+   "to": "--sp-10 (40px)",
+   "n": 1,
+   "loc": [
+    "app.css:562"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "9px [margin/gap]",
+   "to": "--sp-2 (8px)",
+   "n": 1,
+   "loc": [
+    "app.css:711"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "-12px [margin/gap]",
+   "to": "--sp-3 (12px)",
+   "n": 1,
+   "loc": [
+    "app.css:938"
+   ]
+  },
+  {
+   "kind": "jarak",
+   "from": "44px [padding]",
+   "to": "--sp-12 (48px)",
+   "n": 1,
+   "loc": [
+    "app.css:1161"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "99px",
+   "to": "--r-full",
+   "n": 55,
+   "loc": [
+    "app.css:48",
+    "app.css:78",
+    "app.css:89",
+    "app.css:97",
+    "app.css:97",
+    "app.css:98"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "50%",
+   "to": "--r-full",
+   "n": 25,
+   "loc": [
+    "app.css:49",
+    "app.css:54",
+    "app.css:85",
+    "app.css:416",
+    "app.css:470",
+    "app.css:475"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "var(--r-2xl) = 36px",
+   "to": "--r-xl (36px)",
+   "n": 10,
+   "loc": [
+    "app.css:716",
+    "app.css:716",
+    "app.css:742",
+    "app.css:742",
+    "app.css:748",
+    "app.css:748"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "var(--r-xl) = 28px",
+   "to": "--r-lg (24px)",
+   "n": 9,
+   "loc": [
+    "app.css:80",
+    "app.css:434",
+    "app.css:472",
+    "app.css:569",
+    "app.css:975",
+    "app.css:1180"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "14px",
+   "to": "--r-md (16px)",
+   "n": 9,
+   "loc": [
+    "app.css:419",
+    "app.css:486",
+    "app.css:656",
+    "app.css:722",
+    "app.css:960",
+    "app.css:969"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "8px",
+   "to": "--r-sm (10px)",
+   "n": 7,
+   "loc": [
+    "app.css:96",
+    "app.css:97",
+    "app.css:97",
+    "app.css:98",
+    "app.css:98",
+    "app.css:923"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "var(--r-lg) = 20px",
+   "to": "--r-lg (24px)",
+   "n": 7,
+   "loc": [
+    "app.css:111",
+    "app.css:755",
+    "app.css:760",
+    "app.css:800",
+    "app.css:801",
+    "app.css:805"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "12px",
+   "to": "--r-sm (10px)",
+   "n": 6,
+   "loc": [
+    "app.css:55",
+    "app.css:624",
+    "app.css:770",
+    "app.css:946",
+    "app.css:1183",
+    "app.css:1429"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "3px",
+   "to": "--r-xs (4px)",
+   "n": 6,
+   "loc": [
+    "app.css:442",
+    "app.css:452",
+    "app.css:600",
+    "app.css:894",
+    "app.css:1167",
+    "app.css:1167"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "18px",
+   "to": "--r-md (16px)",
+   "n": 5,
+   "loc": [
+    "app.css:319",
+    "app.css:584",
+    "app.css:783",
+    "app.css:1176",
+    "app.css:1401"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "16px",
+   "to": "--r-md (16px)",
+   "n": 5,
+   "loc": [
+    "app.css:459",
+    "app.css:788",
+    "app.css:809",
+    "app.css:819",
+    "app.css:958"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "var(--r-md) = 16px",
+   "to": "--r-md (16px)",
+   "n": 5,
+   "loc": [
+    "app.css:709",
+    "app.css:764",
+    "app.css:776",
+    "app.css:985",
+    "app.css:1468"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "2px",
+   "to": "--r-xs (4px)",
+   "n": 3,
+   "loc": [
+    "app.css:187",
+    "app.css:898",
+    "app.css:1482"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "10px",
+   "to": "--r-sm (10px)",
+   "n": 3,
+   "loc": [
+    "app.css:510",
+    "app.css:613",
+    "app.css:1460"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "20px",
+   "to": "--r-lg (24px)",
+   "n": 3,
+   "loc": [
+    "app.css:572",
+    "app.css:632",
+    "app.css:639"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "6px",
+   "to": "--r-xs (4px)",
+   "n": 2,
+   "loc": [
+    "app.css:155",
+    "app.css:1190"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "30px",
+   "to": "--r-xl (36px)",
+   "n": 2,
+   "loc": [
+    "app.css:640",
+    "app.css:676"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "24px",
+   "to": "--r-lg (24px)",
+   "n": 2,
+   "loc": [
+    "app.css:674",
+    "app.css:781"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "27px",
+   "to": "--r-lg (24px)",
+   "n": 1,
+   "loc": [
+    "app.css:793"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "15px",
+   "to": "--r-md (16px)",
+   "n": 1,
+   "loc": [
+    "app.css:918"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "7px",
+   "to": "--r-sm (10px)",
+   "n": 1,
+   "loc": [
+    "app.css:1234"
+   ]
+  },
+  {
+   "kind": "sudut",
+   "from": "999px",
+   "to": "--r-full",
+   "n": 1,
+   "loc": [
+    "app.css:1475"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.06)",
+   "to": "--wash-2 (putih 0.07)",
+   "n": 11,
+   "loc": [
+    "app.css:1302",
+    "app.css:1314",
+    "app.css:1316",
+    "app.css:1317",
+    "app.css:1320",
+    "app.css:1372"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.08)",
+   "to": "--wash-2 (putih 0.07)",
+   "n": 6,
+   "loc": [
+    "app.css:319",
+    "app.css:918",
+    "app.css:941",
+    "app.css:1309",
+    "app.css:1317",
+    "app.css:1461"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.09)",
+   "to": "--wash-2 (putih 0.07)",
+   "n": 6,
+   "loc": [
+    "app.css:1302",
+    "app.css:1303",
+    "app.css:1319",
+    "app.css:1320",
+    "app.css:1440",
+    "app.css:1455"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "#FF6B6B",
+   "to": "--neg",
+   "n": 5,
+   "loc": [
+    "app.css:183",
+    "app.css:821",
+    "app.css:895",
+    "app.css:897",
+    "app.css:905"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.03)",
+   "to": "--wash-1 (putih 0.04)",
+   "n": 5,
+   "loc": [
+    "app.css:420",
+    "app.css:474",
+    "app.css:487",
+    "app.css:1272",
+    "app.css:1374"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.05)",
+   "to": "--wash-1 (putih 0.04)",
+   "n": 5,
+   "loc": [
+    "app.css:635",
+    "app.css:1377",
+    "app.css:1382",
+    "app.css:1419",
+    "app.css:1430"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.12)",
+   "to": "--wash-3 (putih 0.12)",
+   "n": 5,
+   "loc": [
+    "app.css:1279",
+    "app.css:1294",
+    "app.css:1299",
+    "app.css:1308",
+    "app.css:1376"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.14)",
+   "to": "--wash-4 (putih 0.16)",
+   "n": 4,
+   "loc": [
+    "app.css:902",
+    "app.css:965",
+    "app.css:1291",
+    "app.css:1292"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.1)",
+   "to": "--wash-3 (putih 0.12)",
+   "n": 4,
+   "loc": [
+    "app.css:1314",
+    "app.css:1317",
+    "app.css:1372",
+    "app.css:1378"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(0,0,0,.5)",
+   "to": "--scrim-2 (hitam 0.5)",
+   "n": 3,
+   "loc": [
+    "app.css:716",
+    "app.css:747",
+    "app.css:879"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(0,0,0,.45)",
+   "to": "--scrim-2 (hitam 0.5)",
+   "n": 3,
+   "loc": [
+    "app.css:748",
+    "app.css:1272",
+    "app.css:1324"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(0,0,0,.4)",
+   "to": "--scrim-2 (hitam 0.5)",
+   "n": 3,
+   "loc": [
+    "app.css:928",
+    "app.css:1286",
+    "app.css:1372"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.07)",
+   "to": "--wash-2 (putih 0.07)",
+   "n": 3,
+   "loc": [
+    "app.css:1308",
+    "app.css:1319",
+    "app.css:1320"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(0,0,0,.25)",
+   "to": "--scrim-1 (hitam 0.3)",
+   "n": 2,
+   "loc": [
+    "app.css:155",
+    "app.css:156"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(0,0,0,.55)",
+   "to": "--scrim-2 (hitam 0.5)",
+   "n": 2,
+   "loc": [
+    "app.css:459",
+    "app.css:715"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(0,0,0,.6)",
+   "to": "--scrim-2 (hitam 0.5)",
+   "n": 2,
+   "loc": [
+    "app.css:631",
+    "app.css:878"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.45)",
+   "to": "--wash-6 (putih 0.45)",
+   "n": 2,
+   "loc": [
+    "app.css:901",
+    "app.css:1295"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.16)",
+   "to": "--wash-4 (putih 0.16)",
+   "n": 2,
+   "loc": [
+    "app.css:1273",
+    "app.css:1294"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.22)",
+   "to": "--wash-5 (putih 0.26)",
+   "n": 2,
+   "loc": [
+    "app.css:1276",
+    "app.css:1288"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(0,0,0,.28)",
+   "to": "--scrim-1 (hitam 0.3)",
+   "n": 2,
+   "loc": [
+    "app.css:1308",
+    "app.css:1314"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "#070A08",
+   "to": "--bg",
+   "n": 1,
+   "loc": [
+    "app.css:41"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(0,0,0,.72)",
+   "to": "--scrim-3 (hitam 0.8)",
+   "n": 1,
+   "loc": [
+    "app.css:315"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.04)",
+   "to": "--wash-1 (putih 0.04)",
+   "n": 1,
+   "loc": [
+    "app.css:472"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(0,0,0,.9)",
+   "to": "--scrim-3 (hitam 0.8)",
+   "n": 1,
+   "loc": [
+    "app.css:629"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(0,0,0,.66)",
+   "to": "--scrim-3 (hitam 0.8)",
+   "n": 1,
+   "loc": [
+    "app.css:732"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.15)",
+   "to": "--wash-4 (putih 0.16)",
+   "n": 1,
+   "loc": [
+    "app.css:945"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "#a8f552",
+   "to": "--acc",
+   "n": 1,
+   "loc": [
+    "app.css:947"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.025)",
+   "to": "--wash-1 (putih 0.04)",
+   "n": 1,
+   "loc": [
+    "app.css:1183"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.55)",
+   "to": "--wash-6 (putih 0.45)",
+   "n": 1,
+   "loc": [
+    "app.css:1276"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.2)",
+   "to": "--wash-4 (putih 0.16)",
+   "n": 1,
+   "loc": [
+    "app.css:1299"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.18)",
+   "to": "--wash-4 (putih 0.16)",
+   "n": 1,
+   "loc": [
+    "app.css:1318"
+   ]
+  },
+  {
+   "kind": "warna",
+   "from": "rgba(255,255,255,.4)",
+   "to": "--wash-6 (putih 0.45)",
+   "n": 1,
+   "loc": [
+    "app.css:1321"
+   ]
+  }
+ ]
+}

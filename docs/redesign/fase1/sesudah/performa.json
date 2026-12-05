@@ -1,0 +1,135 @@
+{
+ "lighthouse": {
+  "pertama": {
+   "runs": [
+    {
+     "perf": 70,
+     "a11y": 100,
+     "bp": 100,
+     "fcp": 3456,
+     "lcp": 6308,
+     "tbt": 6,
+     "cls": 0,
+     "si": 3456,
+     "bytes": 961772,
+     "a11yFail": []
+    },
+    {
+     "perf": 69,
+     "a11y": 100,
+     "bp": 100,
+     "fcp": 3803,
+     "lcp": 6316,
+     "tbt": 0,
+     "cls": 0,
+     "si": 3803,
+     "bytes": 961771,
+     "a11yFail": []
+    },
+    {
+     "perf": 69,
+     "a11y": 100,
+     "bp": 100,
+     "fcp": 3819,
+     "lcp": 6312,
+     "tbt": 0,
+     "cls": 0,
+     "si": 3819,
+     "bytes": 961772,
+     "a11yFail": []
+    }
+   ],
+   "median": {
+    "perf": 69,
+    "a11y": 100,
+    "bp": 100,
+    "fcp": 3803,
+    "lcp": 6312,
+    "tbt": 0,
+    "cls": 0,
+    "si": 3803,
+    "bytes": 961772
+   },
+   "a11yFail": []
+  },
+  "ulang": {
+   "runs": [
+    {
+     "perf": 83,
+     "a11y": 100,
+     "bp": 100,
+     "fcp": 2306,
+     "lcp": 4145,
+     "tbt": 11,
+     "cls": 0,
+     "si": 2829,
+     "bytes": 502798,
+     "a11yFail": []
+    },
+    {
+     "perf": 100,
+     "a11y": 100,
+     "bp": 100,
+     "fcp": 572,
+     "lcp": 1255,
+     "tbt": 70,
+     "cls": 0,
+     "si": 1470,
+     "bytes": 573,
+     "a11yFail": []
+    },
+    {
+     "perf": 99,
+     "a11y": 100,
+     "bp": 100,
+     "fcp": 569,
+     "lcp": 1226,
+     "tbt": 102,
+     "cls": 0,
+     "si": 1480,
+     "bytes": 573,
+     "a11yFail": []
+    }
+   ],
+   "median": {
+    "perf": 99,
+    "a11y": 100,
+    "bp": 100,
+    "fcp": 572,
+    "lcp": 1255,
+    "tbt": 70,
+    "cls": 0,
+    "si": 1480,
+    "bytes": 573
+   },
+   "a11yFail": []
+  }
+ },
+ "idle": {
+  "no-preference": {
+   "detik": 10,
+   "cpuMsPerDetik": 430,
+   "scriptMsPerDetik": 15,
+   "layoutMsPerDetik": 18,
+   "styleMsPerDetik": 19,
+   "frames": 602,
+   "bgAktif": true
+  },
+  "reduce": {
+   "detik": 10,
+   "cpuMsPerDetik": 192,
+   "scriptMsPerDetik": 13,
+   "layoutMsPerDetik": 15,
+   "styleMsPerDetik": 14,
+   "frames": 600,
+   "bgAktif": true
+  }
+ },
+ "nav": {
+  "mut": 180,
+  "an": 151,
+  "manage": 85,
+  "set": 51,
+  "home": 249
+ }
+}

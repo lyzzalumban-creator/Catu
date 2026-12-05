@@ -18,7 +18,9 @@ const MEASURE=`((ROWSEL,SAVE)=>{
   const small={};let nT=0;
   const live=e=>{if(getComputedStyle(e).pointerEvents==='none')return false;for(let x=e;x&&x!==document.body;x=x.parentElement){const c=getComputedStyle(x);if(c.visibility==='hidden'||+c.opacity===0||x.hidden||x.getAttribute('aria-hidden')==='true')return false}return true};
   for(const e of new Set(pool)){if(e.offsetParent===null&&getComputedStyle(e).position!=='fixed')continue;if(!live(e))continue;const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;if(e.closest('.ov'))continue;nT++;
-    if(r.width<44||r.height<44){const k=((typeof e.className==='string'&&e.className.split(' ')[0])||e.tagName.toLowerCase())+(e.dataset.action?'['+e.dataset.action+']':'');small[k]=small[k]||{n:0,min:99};small[k].n++;small[k].min=Math.min(small[k].min,Math.round(Math.min(r.width,r.height)))}}
+    /* area sentuh lewat ::before yang melebar (Fase 1): pakai yang lebih besar */
+    const hb=getComputedStyle(e,'::before');let hw=r.width,hh=r.height;if(hb.content!=='none'&&hb.position==='absolute'){const f=v=>parseFloat(v)||0;hw=Math.max(hw,r.width-f(hb.left)-f(hb.right));hh=Math.max(hh,r.height-f(hb.top)-f(hb.bottom))}
+    if(hw<44||hh<44){const k=((typeof e.className==='string'&&e.className.split(' ')[0])||e.tagName.toLowerCase())+(e.dataset.action?'['+e.dataset.action+']':'');small[k]=small[k]||{n:0,min:99};small[k].n++;small[k].min=Math.min(small[k].min,Math.round(Math.min(hw,hh)))}}
   const o={vw:innerWidth,vh:innerHeight,targets:nT,smallN:Object.values(small).reduce((a,b)=>a+b.n,0),small,hOverflow:pn?pn.scrollWidth>pn.clientWidth+1:document.documentElement.scrollWidth>innerWidth+1};
   if(pn){const sv=pn.querySelector(SAVE),sr=sv&&sv.getBoundingClientRect();
     Object.assign(o,{kind:'sheet',panelTop:Math.round(pn.getBoundingClientRect().top),panelVisH:Math.round(bot-top),contentH:pn.scrollHeight,scrollNeeded:Math.max(0,pn.scrollHeight-pn.clientHeight),
@@ -37,7 +39,17 @@ const MEASURE=`((ROWSEL,SAVE)=>{
     const ax=await p.evaluate(async()=>{const tgt=document.getElementById('sheet').hidden?document.querySelector('#app')||document.body:document.getElementById('sheet');
       const r=await axe.run(tgt,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}});
       const cn=r.passes.find(v=>v.id==='color-contrast');let lo=null;if(cn)for(const n of cn.nodes){const c=n.any[0]&&n.any[0].data&&n.any[0].data.contrastRatio;if(c&&(lo===null||c<lo))lo=c}
-      return{violations:r.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,ex:v.nodes.slice(0,3).map(n=>n.target.join(' '))})),incomplete:r.incomplete.map(v=>({id:v.id,n:v.nodes.length})),contrastPassNodes:cn?cn.nodes.length:0,contrastMin:lo}});
+      /* target-size yang gagal karena "partially obscured" oleh tombol menempel (sticky/fixed): geser target ke tengah, cek ulang node itu.
+         Lolos setelah digeser → dicatat terpisah (geser), bukan dihapus. */
+      const geser=[];
+      for(const v of r.violations.filter(v=>v.id==='target-size')){
+        for(const n of [...v.nodes]){if(!/obscured/.test(n.failureSummary||''))continue;const el=document.querySelector(n.target.join(' '));if(!el)continue;
+          el.scrollIntoView({block:'center'});await new Promise(q=>setTimeout(q,60));
+          const r2=await axe.run(el,{runOnly:{type:'rule',values:['target-size']}});
+          if(!r2.violations.length){geser.push(n.target.join(' '));v.nodes.splice(v.nodes.indexOf(n),1)}}
+        const pn=document.getElementById('panel');if(pn)pn.scrollTop=0;scrollTo(0,0)}
+      const vs=r.violations.filter(v=>v.nodes.length);
+      return{geser,violations:vs.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,ex:v.nodes.slice(0,3).map(n=>n.target.join(' '))})),incomplete:r.incomplete.map(v=>({id:v.id,n:v.nodes.length})),contrastPassNodes:cn?cn.nodes.length:0,contrastMin:lo}});
     res.push({size,data,screen:s.id,label:s.label,...m,axe:ax,errs});errAll.push(...errs.map(e=>size+' '+data+' '+s.id+': '+e));
     const f=`${s.id}-${data}-${size}`;
     if(data==='contoh'||size==='390')await p.screenshot({path:path.join(OUT,'layar',f+'.jpg'),type:'jpeg',quality:72});
