@@ -1946,7 +1946,7 @@ function donut(segs,total,draw){
 }
 function anCenterB(g){return`<span class="dcb-n"><i style="background:${g.color}"></i>${esc(g.name)} · ${anPct(g.total,AN.total)}</span><b class="num">${money(g.total)}</b><small>dari ${money(AN.total)}</small>`}
 /* pilih segmen: perbarui kelas dan teks tengah saja, tanpa menggambar ulang */
-const anAllLabel=()=>{const b=document.querySelector('[data-action="tgcall"]');if(b)b.textContent=document.querySelector('.grp[data-ck].open')?'Tutup semua':'Buka semua'};
+const anAllLabel=()=>{const b=document.querySelector('[data-action="tgcall"]');if(!b)return;const o=!!document.querySelector('.grp[data-ck].open');b.textContent=o?'Tutup semua':'Buka semua';b.setAttribute('aria-label',o?'Tutup semua kategori':'Buka semua kategori')};
 function anSelSync(){
   const w=$('.dn-w');if(!w||!AN)return;const k=ui.anSel,g=AN.segs.find(x=>x.k===k);
   w.classList.toggle('has-sel',!!g);
@@ -1977,20 +1977,20 @@ function anBuckets(r){
 let AC=null;
 function anFlowBlk(){
   if(ui.arange==null)ui.arange=90;
-  return`<section class="blk"><div class="blk-h"><h2>Arus kas</h2><div class="legend u-m0"><span><b style="background:var(--acc)"></b>Masuk</span><span><b style="background:var(--neg)"></b>Keluar</span></div></div>
+  return`<section class="blk an-f"><div class="blk-h"><h2>Arus kas</h2><div class="legend u-m0"><span><b style="background:var(--acc)"></b>Masuk</span><span><b style="background:var(--neg)"></b>Keluar</span></div></div>
     <div class="surface" style="padding:var(--sp-4) 0 var(--sp-4)">
       <div style="padding:0 var(--sp-4)"><small id="anLab" class="lbl"></small>
-        <div class="u-mt-1" style="display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:var(--sp-2);white-space:nowrap"><div><small class="lbl">Masuk</small><br><b id="anI" style="color:var(--acc);font-size:var(--fs-4)"></b></div><div><small class="lbl">Keluar</small><br><b id="anE" style="color:var(--neg);font-size:var(--fs-4)"></b></div><div><small class="lbl">Selisih</small><br><b id="anN" style="font-size:var(--fs-4)"></b></div></div></div>
-      <div class="chart-wrap" style="margin:var(--sp-3) 0 0;height:230px"><canvas id="achart" aria-label="Grafik arus kas"></canvas></div>
-      <div class="bgroup rng" role="group" aria-label="Rentang waktu" style="margin:var(--sp-1) var(--sp-4) 0">${AR.map(r=>`<button class="${ui.arange===r[0]?'on':''}" data-action="arange" data-arg="${r[0]}">${r[1]}</button>`).join('')}</div>
+        <div class="u-mt-1 an-fl"><div><small class="lbl">Masuk</small><br><b id="anI" style="color:var(--acc);font-size:var(--fs-4)"></b></div><div><small class="lbl">Keluar</small><br><b id="anE" style="color:var(--neg);font-size:var(--fs-4)"></b></div><div><small class="lbl">Selisih</small><br><b id="anN" style="font-size:var(--fs-4)"></b></div></div></div>
+      <div class="chart-wrap an-ch"><canvas id="achart" aria-label="Grafik arus kas"></canvas></div>
+      <div class="bgroup rng sub" role="group" aria-label="Rentang waktu" style="margin:var(--sp-1) var(--sp-4) 0">${AR.map(r=>`<button class="${ui.arange===r[0]?'on':''}" data-action="arange" data-arg="${r[0]}">${r[1]}</button>`).join('')}</div>
     </div></section>`;
 }
 function drawAn(){
   const cv=$('#achart');if(!cv)return;
   const B=anBuckets(ui.arange),n=B.length,priv=S.settings.privacy;
-  const w=cv.parentElement.clientWidth||340,h=230,dpr=Math.min(window.devicePixelRatio||1,2);
+  const w=cv.parentElement.clientWidth||340,h=cv.parentElement.clientHeight||160,dpr=Math.min(window.devicePixelRatio||1,2);
   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.width=w+'px';cv.style.height=h+'px';
-  const L=priv?20:50,R=22,top=14,bot=28,pw=w-L-R,ph=h-top-bot;
+  const L=priv?20:50,R=22,top=10,bot=24,pw=w-L-R,ph=h-top-bot;
   let mx=Math.max(1,...B.map(b=>Math.max(b.inc,b.ex)))*1.08;
   const raw=mx/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),nz=[1,2,2.5,5,10].find(k=>raw<=k*mag)*mag;mx=nz*4;
   const xs=B.map((_,i)=>L+(n>1?i/(n-1):.5)*pw),yv=v=>top+(1-v/mx)*ph;
@@ -2060,21 +2060,18 @@ VIEWS.an=function(){
   const segs=anSegs(rows,total),dkey=key+A.type,draw=ui.anDrawn!==dkey;ui.anDrawn=dkey;
   if(ui.anSel&&!segs.some(g=>g.k===ui.anSel))ui.anSel='';
   AN={segs,total};const selG=segs.find(g=>g.k===ui.anSel),totTxt=money(total);
-  const mx=rows.length?rows[0].total:1,anyOpen=rows.some(r=>!S.settings.anCollapsed[r.k]),dl=ctot-ptot;
+  const opn=ui.anOpen||(ui.anOpen={}),anyOpen=rows.some(r=>opn[r.k]),dl=ctot-ptot;
   const pLbl=cut?(days===1?'1 ':'1–'+days+' ')+MON[pm.getMonth()]:MON[pm.getMonth()];
   const dtxt=ptot>0?`${dl>=0?'Naik':'Turun'} ${money(Math.abs(dl))} dari ${pLbl}`:cut?'Belum ada data di periode yang sama bulan lalu':'Belum ada data bulan sebelumnya';
-  return`${anFlowBlk()}<section class="blk ${draw?'an-draw':''}">
-    <div class="mnav"><button class="ibtn sm" data-action="anprev" aria-label="Bulan sebelumnya">${IC.back}</button><b>${MON[A.m]} ${A.y}</b><button class="ibtn sm" data-action="annext" aria-label="Bulan berikutnya">${IC.fwd}</button></div>
-    <div class="seg2 ${A.type==='inc'?'r':''}" role="group" aria-label="Jenis"><span class="seg2-t"></span><button class="${A.type==='exp'?'on':''}" data-action="antype" data-arg="exp" data-t="exp">Pengeluaran</button><button class="${A.type==='inc'?'on':''}" data-action="antype" data-arg="inc" data-t="inc">Pemasukan</button></div>
-    <div class="surface an-card"><div class="dn-w ${selG?'has-sel':''}">${donut(segs,total,draw)}<div class="donut-c"><div class="dc-a"><small>Total ${A.type==='exp'?'keluar':'masuk'}</small><b class="num" ${totTxt.length>13?'style="font-size:var(--fs-5)" ':''}${mv('dt:'+A.type,total)}>${totTxt}</b><small>${rows.length} kategori</small></div><div class="dc-b">${selG?anCenterB(selG):''}</div></div></div>
-    <p class="dchip ${ptot>0?((dl>=0)===(A.type==='exp')?'bad':'good'):''}">${ptot>0?`<i>${dl>=0?'▲':'▼'}</i>`:''}${esc(dtxt)}</p>
-    ${segs.length?`<div class="lg2-w">${segs.map(g=>`<button class="lg2 ${selG&&selG.k===g.k?'on':''}" data-action="ansel" data-arg="${esc(g.k)}" data-c="${esc(g.k)}" aria-pressed="${!!selG&&selG.k===g.k}"><i style="background:${g.color}"></i>${esc(g.name)}<b>${anPct(g.total,total)}</b></button>`).join('')}</div>`:''}</div>
-    <div class="stats"><div class="st"><span>Masuk</span><b class="pos" ${mv('si',inc)}>${priv()?money(inc):cpRp(inc)}</b></div><div class="st"><span>Keluar</span><b class="neg" ${mv('sx',ex)}>${priv()?money(ex):cpRp(ex)}</b></div><div class="st"><span>Rata-rata/hari</span><b>${priv()?money(ex/days):cpRp(ex/days)}</b></div></div>
+  return`${anFlowBlk()}<section class="blk an-m ${draw?'an-draw':''}">
+    <div class="an-bar"><div class="mnav"><button class="ibtn" data-action="anprev" aria-label="Bulan sebelumnya">${IC.back}</button><h2>${MON[A.m]} ${A.y}</h2><button class="ibtn" data-action="annext" aria-label="Bulan berikutnya">${IC.fwd}</button></div>
+    <div class="seg2 ${A.type==='inc'?'r':''}" role="group" aria-label="Jenis"><span class="seg2-t"></span><button class="${A.type==='exp'?'on':''}" data-action="antype" data-arg="exp" data-t="exp" aria-pressed="${A.type==='exp'}">Keluar</button><button class="${A.type==='inc'?'on':''}" data-action="antype" data-arg="inc" data-t="inc" aria-pressed="${A.type==='inc'}">Masuk</button></div></div>
+    <div class="surface an-card"><div class="dn-w an-s ${selG?'has-sel':''}"><div class="dn-d">${donut(segs,total,draw)}</div><div class="donut-c"><div class="dc-a"><small>Total ${A.type==='exp'?'keluar':'masuk'}</small><b class="num" ${mv('dt:'+A.type,total)}>${totTxt}</b><small>${rows.length} kategori${A.type==='exp'&&total?' · '+(priv()?money(0):cpRp(total/days))+'/hari':''}</small><p class="dchip ${ptot>0?((dl>=0)===(A.type==='exp')?'bad':'good'):''}">${ptot>0?`<i>${dl>=0?'▲':'▼'}</i>`:''}${esc(dtxt)}</p></div><div class="dc-b" aria-live="polite">${selG?anCenterB(selG):''}</div></div></div></div>
   </section>
-  <section class="blk"><div class="blk-h"><h2>Per kategori</h2><button class="tbtn" data-action="tgcall">${anyOpen?'Tutup semua':'Buka semua'}</button></div><div class="surface">
-    ${rows.map(r=>{const open=!S.settings.anCollapsed[r.k],pc=total?Math.round(r.total/total*100):0,on=!!selG&&(selG.k===r.k||(selG.k==='_o'&&r.og));
-      return`<div class="grp ${open?'open':''} ${on?'on':''}" data-ck="${esc(r.k)}" ${r.og?'data-og="1" ':''}style="--rc:${r.color}"><button class="cat-h" data-action="tgc" data-id="${esc(r.k)}" aria-expanded="${open}"><div class="cat-l">${catIcon(r.cat,38)}<span class="lm"><b>${r.cat?esc(r.cat.name):'Tanpa kategori'}</b></span><span class="p">${pc}%</span><span class="lr"><b>${money(r.total)}</b></span>${chev(open)}</div><div class="pbar"><i style="width:${total?(r.total/total*100).toFixed(1):0}%;background:${r.color}"></i></div></button>${budMeter(r,A.type)}
-      <div class="sub-w"><div class="sub-in">${Object.keys(r.subs).sort((a,b)=>r.subs[b]-r.subs[a]).map(sn=>`<div class="sub-r"><span>${esc(sn)}</span><span class="num">${money(r.subs[sn])}</span></div>`).join('')}${A.type==='exp'&&r.cat?`<button class="tbtn bud-set" data-action="fedit" data-arg="cat" data-id="${esc(r.cat.id)}">${r.cat.budget>0?'Anggaran '+money(+r.cat.budget)+' · Ubah':'+ Anggaran'}</button>`:''}<div style="height:var(--sp-2)"></div></div></div></div>`}).join('')||'<p class="empty">Belum ada data di bulan ini.</p>'}
+  <section class="blk"><div class="blk-h"><h2>Per kategori</h2><button class="tbtn" data-action="tgcall" aria-label="${anyOpen?'Tutup semua kategori':'Buka semua kategori'}">${anyOpen?'Tutup semua':'Buka semua'}</button></div><div class="surface">
+    ${rows.map(r=>{const open=!!opn[r.k],pc=total?Math.round(r.total/total*100):0,on=!!selG&&(selG.k===r.k||(selG.k==='_o'&&r.og));
+      return`<div class="grp ${open?'open':''} ${on?'on':''}" data-ck="${esc(r.k)}" ${r.og?'data-og="1" ':''}style="--rc:${r.color}"><button class="cat-h" data-action="tgc" data-id="${esc(r.k)}" aria-expanded="${open}"><div class="cat-l">${catIcon(r.cat,38)}<span class="lm"><b>${r.cat?esc(r.cat.name):'Tanpa kategori'}</b></span><span class="p">${pc}%</span><span class="lr"><b>${money(r.total)}</b></span>${chev(open)}</div><div class="pbar"><i style="width:${total?(r.total/total*100).toFixed(1):0}%;background:${r.color}"></i></div></button>
+      <div class="sub-w"><div class="sub-in">${budMeter(r,A.type)}${Object.keys(r.subs).sort((a,b)=>r.subs[b]-r.subs[a]).map(sn=>`<div class="sub-r"><span>${esc(sn)}</span><span class="num">${money(r.subs[sn])}</span></div>`).join('')}${A.type==='exp'&&r.cat?`<button class="tbtn bud-set" data-action="fedit" data-arg="cat" data-id="${esc(r.cat.id)}">${r.cat.budget>0?'Anggaran '+money(+r.cat.budget)+' · Ubah':'+ Anggaran'}</button>`:''}<div style="height:var(--sp-2)"></div></div></div></div>`}).join('')||'<p class="empty">Belum ada data di bulan ini.</p>'}
   </div></section>`;
 };
 
@@ -3143,14 +3140,14 @@ const A={
   tg(el,arg,id){S.settings.collapsed[id]=!S.settings.collapsed[id];persist();const n=document.getElementById('wg-'+id);if(n){const o=!S.settings.collapsed[id];n.classList.toggle('open',o);n.querySelector('.wg-h').setAttribute('aria-expanded',o);const c=n.querySelector('.chev');if(c)c.classList.toggle('o',o);const any=S.groups.some(g=>!S.settings.collapsed[g.id]);document.querySelectorAll('[data-action="tgall"]').forEach(b=>b.textContent=any?'Tutup semua':'Buka semua')}else render()},
   tgall(el){const any=S.groups.some(g=>!S.settings.collapsed[g.id]);S.groups.forEach(g=>{S.settings.collapsed[g.id]=any;const n=document.getElementById('wg-'+g.id);if(n){n.classList.toggle('open',!any);const c=n.querySelector('.chev');if(c)c.classList.toggle('o',!any)}});persist();if(el)el.textContent=any?'Buka semua':'Tutup semua'},
   tgc(el,arg,id){
-    S.settings.anCollapsed[id]=!S.settings.anCollapsed[id];const open=!S.settings.anCollapsed[id],g=el.closest('.grp');
+    const o=ui.anOpen||(ui.anOpen={});o[id]=!o[id];const open=o[id],g=el.closest('.grp');
     if(g){g.classList.toggle('open',open);el.setAttribute('aria-expanded',open);const c=el.querySelector('.chev');if(c)c.classList.toggle('o',open)}
-    persist();anAllLabel();
+    if(open)kc('an','buka kategori');anAllLabel();
   },
   tgcall(){
     const gs=[...document.querySelectorAll('.grp[data-ck]')],any=gs.some(g=>g.classList.contains('open'));
-    gs.forEach(g=>{const k=g.dataset.ck;S.settings.anCollapsed[k]=any;g.classList.toggle('open',!any);const b=g.querySelector('.cat-h');if(b)b.setAttribute('aria-expanded',!any);const c=g.querySelector('.chev');if(c)c.classList.toggle('o',!any)});
-    persist();anAllLabel();
+    const o=ui.anOpen||(ui.anOpen={});gs.forEach(g=>{const k=g.dataset.ck;o[k]=!any;g.classList.toggle('open',!any);const b=g.querySelector('.cat-h');if(b)b.setAttribute('aria-expanded',!any);const c=g.querySelector('.chev');if(c)c.classList.toggle('o',!any)});
+    anAllLabel();
   },
   anprev(){const a=ui.an;a.m--;if(a.m<0){a.m=11;a.y--}ui.anSel='';render()},
   annext(){const a=ui.an;a.m++;if(a.m>11){a.m=0;a.y++}ui.anSel='';render()},
