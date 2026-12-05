@@ -291,7 +291,115 @@ t('data contoh: data pengguna lama tidak dianggap contoh', () => {
   eq(s.settings.demo, false);
 });
 
+t('normalize: transaksi rusak dibuang, sisanya dirapikan', () => {
+  const s = normalize({ wallets: [{ id: 'w1', g: 'g', name: 'A', open: '1000' }], tx: [
+    { id: 'a', t: 'exp', acc: 'w1', amt: 5 },                       /* tanpa tanggal */
+    { id: 'b', t: 'exp', acc: 'w1', amt: 'abc', d: '2026-11-01' },  /* jumlah bukan angka */
+    { id: 'c', t: 'beli', acc: 'w1', amt: 5, d: '2026-11-01' },     /* jenis tidak dikenal */
+    { id: 'd', t: 'exp', acc: 'w1', amt: 5, d: '2026-02-30' },      /* tanggal tidak ada */
+    { id: 'e', t: 'exp', acc: 'w1', amt: -5, d: '2026-11-01' },     /* jumlah minus */
+    null,
+    { id: 'f', t: 'exp', acc: 'w1', amt: '1500.4', d: '2026-11-03T10:00:00Z' },
+    { id: 'f', t: 'inc', acc: 'w1', amt: 20, d: '2026-11-04' },     /* id kembar */
+    { t: 'gfee', amt: 0, d: '2026-11-05' }                          /* biaya 0 sah, id dibuat */
+  ] });
+  eq(NORM_BAD, 6, 'enam baris dibuang');
+  eq(s.tx.map((x) => [x.t, x.amt, x.d]), [['exp', 1500, '2026-11-03'], ['inc', 20, '2026-11-04'], ['gfee', 0, '2026-11-05']]);
+  eq(new Set(s.tx.map((x) => x.id)).size, 3, 'semua id unik');
+  ok(s.tx.every((x) => typeof x.note === 'string' && typeof x.cat === 'string'), 'teks kosong, bukan undefined');
+  eq(s.wallets[0].open, 1000, 'saldo awal jadi angka');
+});
+t('normalize: entri tanpa id dibuang, nama kosong diberi nama', () => {
+  const s = normalize({ groups: [{ id: 'g' }, { name: 'tanpa id' }], wallets: [{ id: 'w1', g: 'g', name: '  ' }, null], cats: [{ id: 'k', t: 'aneh' }], cards: [{ id: 'c', name: 'K', limit: 'x' }] });
+  eq([s.groups.length, s.wallets.length], [1, 1]);
+  eq([s.groups[0].name, s.wallets[0].name, s.cats[0].name, s.cats[0].t], ['Tanpa nama', 'Tanpa nama', 'Tanpa nama', 'exp']);
+  eq(s.cards[0].limit, 0);
+});
+t('impor rusak: semua halaman tetap tampil', () => {
+  S = normalize({ wallets: [{ id: 'w1', g: 'g1', name: 'A', open: 100 }], groups: [{ id: 'g1', name: 'B' }], cats: [],
+    tx: [{ id: 't1', t: 'exp', acc: 'w1', amt: 5 }, { id: 't2', t: 'exp', acc: 'w1', amt: 30, d: '2026-11-02' }] });
+  recalc();
+  ['home', 'mut', 'an', 'manage', 'set'].forEach((v) => { ui.view = v; render(); });
+  eq(D.bal.w1, 70);
+  ui.view = 'home'; render();
+});
+
+/* ============ salinan otomatis, urungkan, penyimpanan penuh ============ */
+t('ganti data: kalau tampilan gagal, data lama dipakai dan tidak disimpan', () => {
+  fresh({ tx: [tx({ t: 'exp', acc: 'w1', amt: 1000, cat: 'k1' })] }); ui.view = 'home'; persist();
+  const old = S, saved = localStorage.getItem('kantong.v1'), orig = VIEWS.home;
+  VIEWS.home = function () { if (!S.tx.length) throw new Error('macet'); return orig.apply(this, arguments); };
+  try {
+    const okk = replaceData(normalize({ wallets: [], tx: [] }), 'x', 'impor');
+    eq(okk, false); ok(S === old, 'data lama tetap dipakai');
+    eq(localStorage.getItem('kantong.v1'), saved, 'tidak ada yang tersimpan');
+  } finally { VIEWS.home = orig; render(); }
+});
+t('ganti data: salinan otomatis bisa dikembalikan, dan bisa dibalik lagi', () => {
+  fresh({ tx: [tx({ t: 'exp', acc: 'w1', amt: 1000, cat: 'k1' }), tx({ t: 'inc', acc: 'w1', amt: 5000, cat: 'k2' })] }); ui.view = 'home'; persist();
+  replaceData(normalize({ wallets: [{ id: 'x', g: 'g', name: 'Baru' }], groups: [{ id: 'g', name: 'G' }], tx: [] }), 'Data diimpor', 'impor');
+  eq([S.tx.length, S.wallets[0].name], [0, 'Baru']);
+  ok(document.querySelector('#snack .snack-b'), 'tombol Urungkan muncul');
+  eq(snapGet().why, 'impor');
+  A['snack-act']();
+  eq(S.tx.length, 2, 'data lama kembali');
+  eq(JSON.parse(localStorage.getItem('kantong.v1')).tx.length, 2, 'dan tersimpan');
+  eq(snapGet().why, 'balik', 'data impor kini jadi salinan');
+  snapRestore(); eq(S.wallets[0].name, 'Baru', 'bisa dibalik lagi');
+  ui.setSec = 'ekspor'; ui.view = 'set'; render();
+  ok(document.querySelector('[data-action="snap-restore"]'), 'baris Kembalikan di Atur');
+  ui.setSec = null; ui.view = 'home'; render();
+});
+t('hapus transaksi: Urungkan mengembalikan, tapi tidak setelah ada perubahan lain', () => {
+  fresh({ tx: [tx({ id: 'ta', t: 'exp', acc: 'w1', amt: 1000, cat: 'k1' }), tx({ id: 'tb', t: 'exp', acc: 'w1', amt: 2000, cat: 'k1' })] });
+  const b = document.createElement('button');
+  A['tx-del'](b, null, 'ta'); A['tx-del'](b, null, 'ta');
+  eq(S.tx.map((x) => x.id), ['tb']);
+  A['snack-act']();
+  eq(S.tx.map((x) => x.id), ['ta', 'tb'], 'kembali di urutan semula');
+  A['tx-del'](b, null, 'ta'); A['tx-del'](b, null, 'ta');
+  const undo = toast.fn;
+  S.tx.push(tx({ t: 'exp', acc: 'w1', amt: 3, cat: 'k1' })); commit();
+  undo();
+  ok(!S.tx.some((x) => x.id === 'ta'), 'tidak diurungkan karena sudah ada catatan baru');
+});
+t('penyimpanan penuh: salinan dikorbankan dulu, lalu peringatan tampil', () => {
+  fresh({}); ui.view = 'home';
+  const orig = safeStorage.set;
+  try {
+    snapSave('impor');
+    safeStorage.set = (k, v) => (k === 'kantong.v1' && safeStorage.get('penniq.snap') ? false : orig(k, v));
+    eq(saveLocal(), true, 'berhasil setelah salinan dihapus');
+    ok(!safeStorage.get('penniq.snap'), 'salinan dihapus');
+    eq(storeNudge(), '');
+    safeStorage.set = () => false;
+    eq(saveLocal(), false);
+    ok(ui.storeFail && storeNudge().includes('Penyimpanan HP penuh'), 'peringatan tampil');
+  } finally { safeStorage.set = orig; saveLocal(); }
+  ok(!ui.storeFail, 'peringatan hilang setelah bisa menyimpan lagi');
+});
+
 /* ============ peringatan & pembanding ============ */
+t('analitik: bulan berjalan dibandingkan dengan periode yang sama bulan lalu', () => {
+  fresh({ tx: [
+    tx({ t: 'exp', acc: 'w1', amt: 100000, cat: 'k1', d: '2026-10-05' }),
+    tx({ t: 'exp', acc: 'w1', amt: 500000, cat: 'k1', d: '2026-10-25' }),   /* sesudah tgl 17: tidak dibandingkan */
+    tx({ t: 'exp', acc: 'w1', amt: 250000, cat: 'k1', d: '2026-11-10' })] });
+  ui.an = { y: 2026, m: 10, type: 'exp' }; ui.view = 'an'; render();
+  eq(document.querySelector('.dchip').textContent.replace(/[▲▼]/g, ''), 'Naik Rp 150.000 dari 1–17 Oktober');
+  ui.an = { y: 2026, m: 11, type: 'exp' }; render();
+  eq(document.querySelector('.dchip').textContent.replace(/[▲▼]/g, ''), 'Turun Rp 250.000 dari November', 'bulan lain: sebulan penuh');
+  ui.view = 'home'; render();
+});
+t('mode privasi: peringatan saat mencatat tidak menampilkan nominal tersimpan', () => {
+  fresh({ cats: [{ id: 'k1', name: 'Makan', t: 'exp', icon: '🍜', subs: [], budget: 1000000 }, { id: 'k2', name: 'Gaji', t: 'inc', icon: '💼', subs: [] }],
+    tx: [tx({ t: 'exp', acc: 'w1', amt: 700000, cat: 'k1', d: '2026-11-02' })] });
+  S.settings.privacy = true;
+  ui.flow = { mode: 'new', step: 3, type: 'exp', acc: 'w1', cat: 'k1', sub: '', openCat: '', date: '2026-11-17', note: '', id: null, ret: 0 };
+  eq(budWarn(200000).t, 'Sisa anggaran Makan setelah ini Rp •••••• dari Rp ••••••.');
+  ok(!limitWarn(9e6) || !/\d/.test(limitWarn(9e6)), 'sisa limit tidak bocor');
+  S.settings.privacy = false;
+});
 t('anggaran saat mencatat: sisa (info) dan melebihi (peringatan)', () => {
   fresh({ cats: [{ id: 'k1', name: 'Makan', t: 'exp', icon: '🍜', subs: [], budget: 1000000 }, { id: 'k2', name: 'Gaji', t: 'inc', icon: '💼', subs: [] }],
     tx: [tx({ t: 'exp', acc: 'w1', amt: 700000, cat: 'k1', d: '2026-11-02' })] });
@@ -375,14 +483,33 @@ t('siklus kartu: belanja sampai tgl cetak ditagih, jatuh tempo 1 Des; belanja se
   eq(b.unbilled, 100000, 'belanja 16 Nov belum ditagih');
   eq(D.debt.c1, 800000, 'total utang tetap utuh');
 });
-t('siklus kartu: sudah dibayar sesudah tagihan terbit = tidak ada jatuh tempo; bayar sebelum terbit tidak dihitung', () => {
+t('siklus kartu: sudah dibayar sesudah tagihan terbit = tidak ada jatuh tempo; bayar sebelum terbit ikut melunasi', () => {
   const base = [tx({ t: 'exp', acc: 'c1', amt: 700000, cat: 'k1', d: '2026-11-10' }), tx({ t: 'exp', acc: 'c1', amt: 100000, cat: 'k1', d: '2026-11-16' })];
   fresh({ cards: [{ id: 'c1', name: 'A', last4: '1', cut: 15, due: 1 }], tx: base.concat(tx({ t: 'pay', acc: 'w1', to: 'c1', amt: 700000, d: '2026-11-16' })) }); recalc();
   eq(cardBills(S.cards[0]).bills, [], 'lunas');
   eq(planFor('2026-12-01'), [], 'tidak ada Tempo 1 Des');
   eq(dueNudge(), '');
   fresh({ cards: [{ id: 'c1', name: 'A', last4: '1', cut: 15, due: 1 }], tx: base.concat(tx({ t: 'pay', acc: 'w1', to: 'c1', amt: 700000, d: '2026-11-14' })) }); recalc();
-  eq(cardBills(S.cards[0]).billed, 700000, 'pembayaran 14 Nov mendahului tagihan 15 Nov');
+  eq(cardBills(S.cards[0]).billed, 0, 'pembayaran 14 Nov sudah melunasi belanja 10 Nov sebelum tagihan 15 Nov terbit');
+  eq(dueNudge(), '', 'tidak ada peringatan jatuh tempo');
+  fresh({ cards: [{ id: 'c1', name: 'A', last4: '1', cut: 15, due: 1 }], tx: base.concat(tx({ t: 'pay', acc: 'w1', to: 'c1', amt: 300000, d: '2026-11-12' })) }); recalc();
+  eq(cardBills(S.cards[0]).bills.map((x) => x.amt), [400000], 'bayar sebagian sebelum cetak mengurangi tagihan');
+});
+t('siklus kartu: bayar lunas termasuk belanja yang belum ditagih tidak memunculkan tagihan palsu', () => {
+  fresh({ cards: [{ id: 'c1', name: 'A', last4: '1', cut: 20, due: 8 }], tx: [
+    tx({ t: 'exp', acc: 'c1', amt: 300000, cat: 'k1', d: '2026-07-10' }),   /* tagihan 20 Jul */
+    tx({ t: 'exp', acc: 'c1', amt: 2000000, cat: 'k1', d: '2026-08-02' }),  /* tagihan 20 Agu */
+    tx({ t: 'pay', acc: 'w1', to: 'c1', amt: 2300000, d: '2026-08-05' }),   /* lunas semua, termasuk belanja 2 Agu */
+    tx({ t: 'exp', acc: 'c1', amt: 50000, cat: 'k1', d: '2026-11-16' })] }); recalc();
+  const b = cardBills(S.cards[0]);
+  eq([b.billed, b.unbilled, D.debt.c1], [0, 50000, 50000], 'tagihan + belum ditagih = utang');
+  eq(dueNudge(), '', 'tidak ada "terlambat"');
+});
+t('siklus kartu: pembayaran utang lama di luar aplikasi tidak menghapus tagihan baru', () => {
+  fresh({ cards: [{ id: 'c1', name: 'A', last4: '1', cut: 15, due: 1 }], tx: [
+    tx({ t: 'pay', acc: 'w1', to: 'c1', amt: 1000000, d: '2026-10-01' }),   /* utang sebelum aplikasi dipakai */
+    tx({ t: 'exp', acc: 'c1', amt: 400000, cat: 'k1', d: '2026-11-10' })] }); recalc();
+  eq(cardBills(S.cards[0]).bills.map((x) => [x.stmt, x.amt]), [['2026-11-15', 400000]]);
 });
 t('siklus kartu: tagihan sebelum aplikasi dipakai, pembayaran dilunaskan paling lama dulu', () => {
   fresh({ cards: [{ id: 'c1', name: 'A', last4: '1', cut: 15, due: 1 }], tx: [

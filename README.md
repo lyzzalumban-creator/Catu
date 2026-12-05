@@ -23,13 +23,23 @@ Butuh Node dan paket `playwright` (Chromium). Yang diuji:
 - Kalkulator (`evalExpr`, `pressKey`) dan format uang.
 - Saldo dan tagihan (`effect`, `recalc`): pengeluaran, pemasukan, transfer, bayar kartu, gestun.
 - Gestun skema A/B, limit kartu dan plafon bersama, tagihan berulang, `nextOcc`/`recDate`, ringkasan bulanan, `series`.
-- `normalize` (data lama/impor yang rusak) dan data contoh.
+- `normalize` (data lama/impor yang rusak, transaksi tanpa tanggal atau jumlah tidak sah) dan data contoh.
+- Siklus tagihan kartu, termasuk bayar sebelum tanggal cetak dan bayar lunas termasuk belanja yang belum ditagih.
+- Keamanan data: ganti data yang gagal tampil tidak disimpan, salinan otomatis dan Urungkan, penyimpanan penuh.
+- Pembanding bulan di Analitik dan mode privasi di peringatan.
 - Uji asap: semua halaman dan sheet terbuka tanpa galat JavaScript.
 
 Setelah mengubah logika hitungan, jalankan uji ini sebelum menggabungkan. Kalau menambah fungsi hitungan baru, tambahkan ujinya di `tests/cases.js`.
 
 ## Pembaruan otomatis
-Saat halaman dibuka (atau saat kembali ke aplikasi), aplikasi mengecek versi terbaru di server (gabungan `index.html`, `app.css`, dan `app.js`) dan memuat ulang sendiri kalau ada yang berubah. Berkas CSS/JS diambil dengan `cache: 'reload'` supaya cache browser ikut segar. Sidik jari versi disimpan di kunci `catu.ver`; data keuangan (`kantong.v1`) tidak diubah. Syaratnya, perubahan sudah digabung ke branch yang dipublikasikan GitHub Pages.
+Saat halaman dibuka (atau saat kembali ke aplikasi, paling sering tiap 30 detik), aplikasi mengecek versi terbaru di server dan memuat ulang sendiri kalau ada yang berubah. Supaya hemat kuota, cek biasa hanya memakai permintaan `HEAD` (tanpa isi) ke `index.html`, `app.css`, dan `app.js`, lalu membandingkan `ETag`/`Last-Modified` dengan kunci `catu.hd`. Isi ketiga berkas baru diunduh kalau header berubah (atau server tidak mengirimnya); sidik jari isi di kunci `catu.ver` tetap yang menentukan muat ulang, jadi header yang berubah tanpa isi baru tidak menyebabkan muat ulang berulang. Berkas CSS/JS diambil dengan `cache: 'reload'` supaya cache browser ikut segar. Kalau sebuah form sedang terbuka, muat ulang ditunda sampai cek berikutnya. Data keuangan (`kantong.v1`) tidak diubah. Syaratnya, perubahan sudah digabung ke branch yang dipublikasikan GitHub Pages.
+
+## Keamanan data
+- **Data rusak**: `normalize` membuang transaksi tanpa tanggal yang sah, jenis tidak dikenal, atau jumlah bukan angka/minus, merapikan jumlah ke bilangan bulat, memberi id baru pada id kosong/kembar, dan membuang dompet/kartu/kategori/kelompok tanpa id. Jumlah transaksi yang dibuang dicatat di `NORM_BAD` dan disebut saat impor ("2 transaksi rusak dilewati").
+- **Ganti seluruh data** (impor JSON, hapus semua data, muat data contoh, pulihkan dari Drive) lewat `replaceData`: data lama disalin dulu ke kunci `penniq.snap` (satu salinan, juga di memori), data baru dicoba tampil dulu, dan baru disimpan kalau berhasil. Kalau gagal, data lama tetap dipakai. Notifikasi menampilkan tombol **Urungkan**; salinan juga bisa dikembalikan dari Atur → Ekspor & impor → Kembalikan data sebelumnya. Mengembalikan salinan juga menyalin data saat itu, jadi bisa dibalik lagi. Impor JSON dan pulihkan dari Drive mempertahankan pengaturan Drive dan mode privasi perangkat ini. Hapus semua data dan data contoh tetap mematikan cadangan Drive supaya cadangan di Drive tidak tertimpa.
+- **Hapus satu catatan** (transaksi, dompet, kartu, kategori, anggaran, dll.) menampilkan tombol Urungkan selama 6 detik. Urungkan ditolak kalau sudah ada perubahan lain sesudahnya (`EDIT_N`).
+- **Penyimpanan penuh**: `safeStorage.set` mengembalikan `false` kalau data hanya masuk memori. `saveLocal` lalu menghapus salinan otomatis dan mencoba lagi; kalau tetap gagal, Beranda menampilkan peringatan merah dengan tombol Unduh cadangan. Setelah catatan pertama di tiap sesi, aplikasi meminta `navigator.storage.persist()` supaya browser tidak menghapus data saat ruang HP menipis.
+- **Tampilan darurat**: kalau data tersimpan tetap tidak bisa digambar saat aplikasi dibuka, muncul layar "Data tidak bisa ditampilkan" dengan tombol Unduh data (dan Kembalikan salinan bila ada), bukan layar kosong. Data tidak diubah.
 
 ## Dompet terhubung ke kartu kredit
 Setiap kartu punya satu dompet terhubung (field `wallet` pada kartu). Bayar kartu hanya keluar dari dompet itu, dan dana gestun cair ke dompet itu. Kartu lama yang belum punya dompet terhubung tetap bisa dipakai dengan memilih dompet manual, sampai dompetnya diatur lewat Kelola → Kartu → Ubah.
@@ -59,6 +69,9 @@ Papan angka berupa grid 4×4 yang sejajar: angka dan tombol = di kiri, operator 
 ## Cadangan, ekspor, pengingat
 - Atur → Data: **Cadangkan sekarang** (unduh file `.json`, mencatat `settings.lastBackup`) dan **Ekspor CSV** (pemisah `;`, BOM UTF-8, terbuka benar di Excel Indonesia). Beranda menampilkan pengingat kalau data belum dicadangkan 7 hari (tombol Nanti menunda 3 hari).
 - **Jatuh tempo kartu**: kartu dengan tagihan dan tanggal jatuh tempo ≤5 hari lagi muncul di atas Beranda dengan tombol Bayar. Tanggal jatuh tempo berikutnya juga tampil sebagai "Tempo" di kalender Riwayat.
+- **Siklus tagihan kartu** (`cardBills`, kartu dengan tanggal cetak): pembayaran melunasi tagihan yang sudah terbit (paling lama dulu), lalu belanja tercatat yang belum ditagih sampai tanggal bayar. Jadi bayar lunas termasuk belanja baru, atau bayar sebelum tanggal cetak, tidak lagi memunculkan tagihan "terlambat" palsu. Kelebihan bayar di atas belanja yang tercatat dianggap membayar utang di luar aplikasi dan diabaikan.
+- **Pembanding bulan di Analitik**: bulan berjalan dibandingkan dengan periode yang sama bulan lalu (mis. "dari 1–5 November"), bulan lain dengan sebulan penuh.
+- **Mode privasi** juga menyamarkan nominal di peringatan saat mencatat (sisa anggaran, sisa limit, saldo, tagihan) dan di detail transaksi.
 - **Anggaran per kategori** (`cat.budget`): atur di Kelola → Kategori (atau tombol "Atur anggaran bulanan" di Analitik). Meter di Analitik hijau di bawah 80%, kuning 80–99%, merah mulai 100%.
 - **Transaksi berulang** (`S.recur`): nyalakan "Ulangi tiap bulan" saat mencatat, atau kelola di Kelola → Berulang. Transaksi dibuat otomatis saat aplikasi dibuka pada atau setelah tanggalnya (`runRecur`), dan rencana berikutnya tampil di kalender dengan garis kuning.
 
