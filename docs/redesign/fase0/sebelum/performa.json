@@ -1,0 +1,151 @@
+{
+ "lighthouse": {
+  "pertama": {
+   "runs": [
+    {
+     "perf": 71,
+     "a11y": 96,
+     "bp": 100,
+     "fcp": 3453,
+     "lcp": 5854,
+     "tbt": 0,
+     "cls": 0,
+     "si": 3453,
+     "bytes": 927291,
+     "a11yFail": [
+      "color-contrast"
+     ]
+    },
+    {
+     "perf": 69,
+     "a11y": 96,
+     "bp": 100,
+     "fcp": 3755,
+     "lcp": 6158,
+     "tbt": 0,
+     "cls": 0,
+     "si": 3755,
+     "bytes": 927291,
+     "a11yFail": [
+      "color-contrast"
+     ]
+    },
+    {
+     "perf": 75,
+     "a11y": 96,
+     "bp": 100,
+     "fcp": 2303,
+     "lcp": 6153,
+     "tbt": 0,
+     "cls": 0,
+     "si": 2607,
+     "bytes": 927290,
+     "a11yFail": [
+      "color-contrast"
+     ]
+    }
+   ],
+   "median": {
+    "perf": 71,
+    "a11y": 96,
+    "bp": 100,
+    "fcp": 3453,
+    "lcp": 6153,
+    "tbt": 0,
+    "cls": 0,
+    "si": 3453,
+    "bytes": 927291
+   },
+   "a11yFail": [
+    "color-contrast"
+   ]
+  },
+  "ulang": {
+   "runs": [
+    {
+     "perf": 78,
+     "a11y": 96,
+     "bp": 100,
+     "fcp": 3755,
+     "lcp": 4032,
+     "tbt": 4,
+     "cls": 0,
+     "si": 3755,
+     "bytes": 485558,
+     "a11yFail": [
+      "color-contrast"
+     ]
+    },
+    {
+     "perf": 100,
+     "a11y": 96,
+     "bp": 100,
+     "fcp": 433,
+     "lcp": 1072,
+     "tbt": 0,
+     "cls": 0,
+     "si": 1099,
+     "bytes": 573,
+     "a11yFail": [
+      "color-contrast"
+     ]
+    },
+    {
+     "perf": 100,
+     "a11y": 96,
+     "bp": 100,
+     "fcp": 389,
+     "lcp": 1030,
+     "tbt": 0,
+     "cls": 0,
+     "si": 1055,
+     "bytes": 573,
+     "a11yFail": [
+      "color-contrast"
+     ]
+    }
+   ],
+   "median": {
+    "perf": 100,
+    "a11y": 96,
+    "bp": 100,
+    "fcp": 433,
+    "lcp": 1072,
+    "tbt": 0,
+    "cls": 0,
+    "si": 1099,
+    "bytes": 573
+   },
+   "a11yFail": [
+    "color-contrast"
+   ]
+  }
+ },
+ "idle": {
+  "no-preference": {
+   "detik": 10,
+   "cpuMsPerDetik": 325,
+   "scriptMsPerDetik": 9,
+   "layoutMsPerDetik": 11,
+   "styleMsPerDetik": 13,
+   "frames": 602,
+   "bgAktif": true
+  },
+  "reduce": {
+   "detik": 10,
+   "cpuMsPerDetik": 129,
+   "scriptMsPerDetik": 8,
+   "layoutMsPerDetik": 9,
+   "styleMsPerDetik": 9,
+   "frames": 602,
+   "bgAktif": true
+  }
+ },
+ "nav": {
+  "mut": 117,
+  "an": 129,
+  "manage": 61,
+  "set": 40,
+  "home": 123
+ }
+}

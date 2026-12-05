@@ -774,6 +774,27 @@ t('pemakaian Kelola: menghitung buka tab, ubah, tambah, urutkan; tidak ikut cada
   ui.setSec = null; ui.view = 'home'; render();
 });
 
+t('pemakaian semua halaman: halaman, sheet, simpan berhasil, geser jauh', () => {
+  fresh(); safeStorage.del('penniq.kc'); ui.view = 'home'; render();
+  A.nav(null, 'mut'); A.nav(null, 'mut'); A.nav(null, 'an'); A.nav(null, 'home');
+  let o = kcGet();
+  eq([o.page.mut, o.page.an, o.page.home], [1, 1, 1], 'pindah halaman dihitung, tetap di halaman tidak');
+  openNew({ type: 'exp', acc: S.wallets[0].id }); ui.flow.cat = S.cats.find((c) => c.t === 'exp').id; ui.flow.step = 3; ui.amt.expr = '12000'; renderSheet(); renderSheet();
+  eq(kcGet().sheet.flow, 1, 'sheet dihitung sekali per buka');
+  A.fsave(); o = kcGet();
+  eq(o.done['catat-keluar'], 1, 'simpan berhasil dihitung');
+  openNew({ type: 'exp' }); closeSheet(); eq(kcGet().done['catat-keluar'], 1, 'batal tidak dihitung');
+  openPay(S.cards[0].id); ui.amt.expr = '1000'; A['p-save'](); eq(kcGet().done['bayar-kartu'], 1);
+  openForm('wallet'); closeSheet(); eq(kcGet().sheet['form-wallet'], 1);
+  ui.kcDeep = 0; window.scrollTo(0, innerHeight * 3); window.dispatchEvent(new Event('scroll'));
+  ok(!ui.sheet && (kcGet().deep.home || 0) <= 1, 'geser jauh paling banyak sekali per kunjungan');
+  ok(!JSON.stringify(S).includes('penniq.kc'), 'tidak masuk data/cadangan');
+  ui.view = 'set'; ui.setSec = 'ekspor'; render();
+  const txt = document.querySelector('.kc').textContent;
+  ok(/Beranda/.test(txt) && /Catat pengeluaran/.test(txt) && /Bayar kartu/.test(txt), 'rincian menampilkan halaman dan simpan');
+  ui.setSec = null; ui.view = 'home'; render(); window.scrollTo(0, 0);
+});
+
 const smoke = [];
 const s = (name, code) => smoke.push([name, code]);
 ['home', 'mut', 'an', 'set'].forEach((v) => s('halaman ' + v, `ui.setSec=null;ui.view='${v}';render()`));
