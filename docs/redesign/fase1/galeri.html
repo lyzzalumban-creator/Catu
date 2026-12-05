@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>penniq — galeri komponen dasar (Fase 1)</title>
+<link rel="stylesheet" href="../../../app.css">
+<style>
+  /* tata letak halaman galeri saja, juga hanya dari token */
+  body.gal{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:var(--fs-4);line-height:1.4}
+  .gal main{max-width:520px;margin:0 auto;padding:var(--sp-6) var(--sp-4) var(--sp-12)}
+  .gal h1{font-size:var(--fs-7);margin:0 0 var(--sp-1)}
+  .gal h2{font-size:var(--fs-5);margin:var(--sp-8) 0 var(--sp-3);color:var(--tx)}
+  .gal .ket{color:var(--tx2);font-size:var(--fs-3);margin:0 0 var(--sp-3)}
+  .gal .baris{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+  .gal .tumpuk{display:flex;flex-direction:column;gap:var(--sp-3)}
+  .gal .sheet-demo{background:var(--scrim-2);border-radius:var(--r-lg);padding-top:var(--sp-8);overflow:hidden}
+  .gal .sheet-demo .c-sheet{max-height:none}
+  .gal code{font-size:var(--fs-2);color:var(--tx2)}
+</style>
+</head>
+<body class="gal">
+<main>
+  <h1>Komponen dasar</h1>
+  <p class="ket">Semua nilai dari token di <code>:root</code> app.css. Area sentuh tiap kontrol minimal 44px. Halaman ini dicek oleh <code>alat/kontras.js</code> dan axe seperti layar aplikasi.</p>
+
+  <h2>Tombol</h2>
+  <div class="tumpuk">
+    <div class="baris">
+      <button class="c-btn c-btn--primer" type="button">Simpan</button>
+      <button class="c-btn" type="button">Batal</button>
+      <button class="c-btn c-btn--tonal" type="button">+ Catat</button>
+      <button class="c-btn c-btn--teks" type="button">Lihat semua</button>
+    </div>
+    <div class="baris">
+      <button class="c-btn c-btn--bahaya" type="button">Hapus</button>
+      <button class="c-btn c-btn--kecil" type="button">+ Kartu</button>
+      <button class="c-btn" type="button" disabled>Tidak aktif</button>
+      <button class="c-ibtn" type="button" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <button class="c-btn c-btn--primer c-btn--penuh" type="button">Simpan · <span class="c-uang"><small>Rp</small>45.000</span></button>
+  </div>
+
+  <h2>Chip &amp; tab</h2>
+  <div class="tumpuk">
+    <div class="c-chips" role="group" aria-label="Filter">
+      <button class="c-chip" type="button" aria-pressed="true">Semua</button>
+      <button class="c-chip" type="button" aria-pressed="false">Keluar</button>
+      <button class="c-chip" type="button" aria-pressed="false">Masuk</button>
+      <button class="c-chip" type="button" aria-pressed="false">Transfer</button>
+    </div>
+    <div class="c-tabs" role="tablist" aria-label="Jenis">
+      <button class="c-tab" role="tab" type="button" aria-selected="true">Pengeluaran</button>
+      <button class="c-tab" role="tab" type="button" aria-selected="false">Pemasukan</button>
+    </div>
+  </div>
+
+  <h2>Kartu &amp; baris daftar</h2>
+  <section class="c-card" aria-labelledby="g-hari">
+    <h3 class="c-card__judul" id="g-hari">Hari ini <button class="c-btn c-btn--teks c-btn--kecil" type="button">Semua</button></h3>
+    <div class="c-list">
+      <button class="c-row" type="button">
+        <span class="c-row__ikon" aria-hidden="true">🍜</span>
+        <span class="c-row__isi"><b>Makan · Kopi &amp; jajan</b><small>Tunai · 08.15</small></span>
+        <span class="c-row__nilai"><span class="c-uang c-uang--kecil c-uang--keluar">−Rp28.500</span></span>
+      </button>
+      <button class="c-row" type="button">
+        <span class="c-row__ikon" aria-hidden="true">💼</span>
+        <span class="c-row__isi"><b>Gaji</b><small>Bank Utama · 07.00</small></span>
+        <span class="c-row__nilai"><span class="c-uang c-uang--kecil c-uang--masuk">+Rp8.500.000</span></span>
+      </button>
+      <button class="c-row" type="button">
+        <span class="c-row__ikon" aria-hidden="true">💳</span>
+        <span class="c-row__isi"><b>Bayar kartu dengan nama yang sangat panjang sekali</b><small>Bank Digital → Cashback</small></span>
+        <span class="c-row__nilai"><span class="c-uang c-uang--kecil">Rp286.000</span><small>lunas</small></span>
+      </button>
+    </div>
+  </section>
+  <div class="c-card c-card--naik" style="margin-top:var(--sp-3)">
+    <p class="ket" style="margin:0">Kekayaan bersih</p>
+    <div class="c-uang c-uang--besar"><small>Rp</small>80.841.500</div>
+    <div class="c-uang c-uang--sedang c-uang--keluar">−Rp3.356.000</div>
+  </div>
+
+  <h2>Sheet</h2>
+  <div class="sheet-demo">
+    <div class="c-sheet" role="dialog" aria-labelledby="g-sheet" aria-modal="false">
+      <span class="c-sheet__pegangan" aria-hidden="true"></span>
+      <div class="c-sheet__kepala"><h3 id="g-sheet">Bayar kartu</h3><button class="c-ibtn" type="button" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <p class="ket">Isi sheet. Tombol aksi menempel di bawah saat isi digeser.</p>
+      <div class="c-sheet__aksi"><button class="c-btn" type="button">Batal</button><button class="c-btn c-btn--primer" type="button">Bayar</button></div>
+    </div>
+  </div>
+
+  <h2>Kosong &amp; galat</h2>
+  <div class="tumpuk">
+    <div class="c-card c-kosong">
+      <span class="c-kosong__ikon" aria-hidden="true">🧾</span>
+      <b>Belum ada transaksi</b>
+      <p>Catat pengeluaran pertamamu. Saldo dan grafik akan terisi otomatis.</p>
+      <button class="c-btn c-btn--primer" type="button">+ Catat</button>
+    </div>
+    <div class="c-galat" role="alert">
+      <span><b>Gagal menyimpan</b>Penyimpanan HP penuh. Unduh cadangan, lalu hapus data lama.</span>
+      <button class="c-btn c-btn--kecil" type="button">Unduh</button>
+    </div>
+  </div>
+</main>
+</body>
+</html>
