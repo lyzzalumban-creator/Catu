@@ -1,0 +1,605 @@
+{
+ "ref": "HEAD",
+ "res": [
+  {
+   "screen": "beranda",
+   "label": "Beranda",
+   "size": "320",
+   "w": 320,
+   "h": 568,
+   "pct": 6.8,
+   "hA": 568,
+   "hB": 568
+  },
+  {
+   "screen": "transaksi",
+   "label": "Transaksi",
+   "size": "320",
+   "w": 320,
+   "h": 568,
+   "pct": 10.38,
+   "hA": 568,
+   "hB": 568
+  },
+  {
+   "screen": "analitik",
+   "label": "Analitik",
+   "size": "320",
+   "w": 320,
+   "h": 568,
+   "pct": 8.26,
+   "hA": 568,
+   "hB": 568
+  },
+  {
+   "screen": "kelola",
+   "label": "Kelola",
+   "size": "320",
+   "w": 320,
+   "h": 568,
+   "pct": 8.17,
+   "hA": 568,
+   "hB": 568
+  },
+  {
+   "screen": "atur",
+   "label": "Atur",
+   "size": "320",
+   "w": 320,
+   "h": 568,
+   "pct": 9.46,
+   "hA": 568,
+   "hB": 568
+  },
+  {
+   "screen": "catat-1",
+   "label": "Catat (langkah 1)",
+   "size": "320",
+   "w": 320,
+   "h": 568,
+   "pct": 14.6,
+   "hA": 568,
+   "hB": 568
+  },
+  {
+   "screen": "catat-3",
+   "label": "Catat (langkah akhir)",
+   "size": "320",
+   "w": 320,
+   "h": 568,
+   "pct": 8.35,
+   "hA": 568,
+   "hB": 568
+  },
+  {
+   "screen": "bayar-kartu",
+   "label": "Bayar kartu",
+   "size": "320",
+   "w": 320,
+   "h": 568,
+   "pct": 5.29,
+   "hA": 568,
+   "hB": 568
+  },
+  {
+   "screen": "transfer",
+   "label": "Transfer",
+   "size": "320",
+   "w": 320,
+   "h": 568,
+   "pct": 5.29,
+   "hA": 568,
+   "hB": 568
+  },
+  {
+   "screen": "gestun",
+   "label": "Gestun",
+   "size": "320",
+   "w": 320,
+   "h": 568,
+   "pct": 6.03,
+   "hA": 568,
+   "hB": 568
+  },
+  {
+   "screen": "detail-dompet",
+   "label": "Detail dompet",
+   "size": "320",
+   "w": 320,
+   "h": 568,
+   "pct": 7.51,
+   "hA": 568,
+   "hB": 568
+  },
+  {
+   "screen": "detail-kartu",
+   "label": "Detail kartu",
+   "size": "320",
+   "w": 320,
+   "h": 568,
+   "pct": 6.5,
+   "hA": 568,
+   "hB": 568
+  },
+  {
+   "screen": "form-dompet",
+   "label": "Form kelola (dompet)",
+   "size": "320",
+   "w": 320,
+   "h": 568,
+   "pct": 15.79,
+   "hA": 568,
+   "hB": 568
+  },
+  {
+   "screen": "form-kartu",
+   "label": "Form kelola (kartu)",
+   "size": "320",
+   "w": 320,
+   "h": 568,
+   "pct": 5.17,
+   "hA": 568,
+   "hB": 568
+  },
+  {
+   "screen": "cadangan",
+   "label": "Cadangan (ekspor)",
+   "size": "320",
+   "w": 320,
+   "h": 568,
+   "pct": 4.77,
+   "hA": 568,
+   "hB": 568
+  },
+  {
+   "screen": "beranda",
+   "label": "Beranda",
+   "size": "390",
+   "w": 390,
+   "h": 4220,
+   "pct": 15.49,
+   "hA": 4220,
+   "hB": 4208
+  },
+  {
+   "screen": "transaksi",
+   "label": "Transaksi",
+   "size": "390",
+   "w": 390,
+   "h": 1250,
+   "pct": 8.49,
+   "hA": 1229,
+   "hB": 1250
+  },
+  {
+   "screen": "analitik",
+   "label": "Analitik",
+   "size": "390",
+   "w": 390,
+   "h": 2539,
+   "pct": 7.26,
+   "hA": 2496,
+   "hB": 2539
+  },
+  {
+   "screen": "kelola",
+   "label": "Kelola",
+   "size": "390",
+   "w": 390,
+   "h": 1949,
+   "pct": 10.49,
+   "hA": 1902,
+   "hB": 1949
+  },
+  {
+   "screen": "atur",
+   "label": "Atur",
+   "size": "390",
+   "w": 390,
+   "h": 860,
+   "pct": 7.3,
+   "hA": 848,
+   "hB": 860
+  },
+  {
+   "screen": "catat-1",
+   "label": "Catat (langkah 1)",
+   "size": "390",
+   "w": 390,
+   "h": 844,
+   "pct": 4.51,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "catat-3",
+   "label": "Catat (langkah akhir)",
+   "size": "390",
+   "w": 390,
+   "h": 844,
+   "pct": 6.32,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "bayar-kartu",
+   "label": "Bayar kartu",
+   "size": "390",
+   "w": 390,
+   "h": 844,
+   "pct": 4.71,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "transfer",
+   "label": "Transfer",
+   "size": "390",
+   "w": 390,
+   "h": 844,
+   "pct": 4.95,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "gestun",
+   "label": "Gestun",
+   "size": "390",
+   "w": 390,
+   "h": 844,
+   "pct": 5.75,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "detail-dompet",
+   "label": "Detail dompet",
+   "size": "390",
+   "w": 390,
+   "h": 844,
+   "pct": 7.04,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "detail-kartu",
+   "label": "Detail kartu",
+   "size": "390",
+   "w": 390,
+   "h": 844,
+   "pct": 5.3,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "form-dompet",
+   "label": "Form kelola (dompet)",
+   "size": "390",
+   "w": 390,
+   "h": 844,
+   "pct": 12.35,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "form-kartu",
+   "label": "Form kelola (kartu)",
+   "size": "390",
+   "w": 390,
+   "h": 844,
+   "pct": 5.85,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "cadangan",
+   "label": "Cadangan (ekspor)",
+   "size": "390",
+   "w": 390,
+   "h": 844,
+   "pct": 3.15,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "beranda",
+   "label": "Beranda",
+   "size": "430",
+   "w": 430,
+   "h": 932,
+   "pct": 8.46,
+   "hA": 932,
+   "hB": 932
+  },
+  {
+   "screen": "transaksi",
+   "label": "Transaksi",
+   "size": "430",
+   "w": 430,
+   "h": 932,
+   "pct": 10.16,
+   "hA": 932,
+   "hB": 932
+  },
+  {
+   "screen": "analitik",
+   "label": "Analitik",
+   "size": "430",
+   "w": 430,
+   "h": 932,
+   "pct": 6.23,
+   "hA": 932,
+   "hB": 932
+  },
+  {
+   "screen": "kelola",
+   "label": "Kelola",
+   "size": "430",
+   "w": 430,
+   "h": 932,
+   "pct": 6.97,
+   "hA": 932,
+   "hB": 932
+  },
+  {
+   "screen": "atur",
+   "label": "Atur",
+   "size": "430",
+   "w": 430,
+   "h": 932,
+   "pct": 6.18,
+   "hA": 932,
+   "hB": 932
+  },
+  {
+   "screen": "catat-1",
+   "label": "Catat (langkah 1)",
+   "size": "430",
+   "w": 430,
+   "h": 932,
+   "pct": 3.83,
+   "hA": 932,
+   "hB": 932
+  },
+  {
+   "screen": "catat-3",
+   "label": "Catat (langkah akhir)",
+   "size": "430",
+   "w": 430,
+   "h": 932,
+   "pct": 6.14,
+   "hA": 932,
+   "hB": 932
+  },
+  {
+   "screen": "bayar-kartu",
+   "label": "Bayar kartu",
+   "size": "430",
+   "w": 430,
+   "h": 932,
+   "pct": 4.06,
+   "hA": 932,
+   "hB": 932
+  },
+  {
+   "screen": "transfer",
+   "label": "Transfer",
+   "size": "430",
+   "w": 430,
+   "h": 932,
+   "pct": 3.75,
+   "hA": 932,
+   "hB": 932
+  },
+  {
+   "screen": "gestun",
+   "label": "Gestun",
+   "size": "430",
+   "w": 430,
+   "h": 932,
+   "pct": 5.31,
+   "hA": 932,
+   "hB": 932
+  },
+  {
+   "screen": "detail-dompet",
+   "label": "Detail dompet",
+   "size": "430",
+   "w": 430,
+   "h": 932,
+   "pct": 7.88,
+   "hA": 932,
+   "hB": 932
+  },
+  {
+   "screen": "detail-kartu",
+   "label": "Detail kartu",
+   "size": "430",
+   "w": 430,
+   "h": 932,
+   "pct": 4.89,
+   "hA": 932,
+   "hB": 932
+  },
+  {
+   "screen": "form-dompet",
+   "label": "Form kelola (dompet)",
+   "size": "430",
+   "w": 430,
+   "h": 932,
+   "pct": 11.8,
+   "hA": 932,
+   "hB": 932
+  },
+  {
+   "screen": "form-kartu",
+   "label": "Form kelola (kartu)",
+   "size": "430",
+   "w": 430,
+   "h": 932,
+   "pct": 5.4,
+   "hA": 932,
+   "hB": 932
+  },
+  {
+   "screen": "cadangan",
+   "label": "Cadangan (ekspor)",
+   "size": "430",
+   "w": 430,
+   "h": 932,
+   "pct": 2.86,
+   "hA": 932,
+   "hB": 932
+  },
+  {
+   "screen": "beranda",
+   "label": "Beranda",
+   "size": "390-zoom200",
+   "w": 390,
+   "h": 844,
+   "pct": 12.21,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "transaksi",
+   "label": "Transaksi",
+   "size": "390-zoom200",
+   "w": 390,
+   "h": 844,
+   "pct": 12.96,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "analitik",
+   "label": "Analitik",
+   "size": "390-zoom200",
+   "w": 390,
+   "h": 844,
+   "pct": 10.11,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "kelola",
+   "label": "Kelola",
+   "size": "390-zoom200",
+   "w": 390,
+   "h": 844,
+   "pct": 10.36,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "atur",
+   "label": "Atur",
+   "size": "390-zoom200",
+   "w": 390,
+   "h": 844,
+   "pct": 8.67,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "catat-1",
+   "label": "Catat (langkah 1)",
+   "size": "390-zoom200",
+   "w": 390,
+   "h": 844,
+   "pct": 28,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "catat-3",
+   "label": "Catat (langkah akhir)",
+   "size": "390-zoom200",
+   "w": 390,
+   "h": 844,
+   "pct": 8.86,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "bayar-kartu",
+   "label": "Bayar kartu",
+   "size": "390-zoom200",
+   "w": 390,
+   "h": 844,
+   "pct": 6.26,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "transfer",
+   "label": "Transfer",
+   "size": "390-zoom200",
+   "w": 390,
+   "h": 844,
+   "pct": 5.53,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "gestun",
+   "label": "Gestun",
+   "size": "390-zoom200",
+   "w": 390,
+   "h": 844,
+   "pct": 7.75,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "detail-dompet",
+   "label": "Detail dompet",
+   "size": "390-zoom200",
+   "w": 390,
+   "h": 844,
+   "pct": 16.71,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "detail-kartu",
+   "label": "Detail kartu",
+   "size": "390-zoom200",
+   "w": 390,
+   "h": 844,
+   "pct": 8.25,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "form-dompet",
+   "label": "Form kelola (dompet)",
+   "size": "390-zoom200",
+   "w": 390,
+   "h": 844,
+   "pct": 17.81,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "form-kartu",
+   "label": "Form kelola (kartu)",
+   "size": "390-zoom200",
+   "w": 390,
+   "h": 844,
+   "pct": 8.11,
+   "hA": 844,
+   "hB": 844
+  },
+  {
+   "screen": "cadangan",
+   "label": "Cadangan (ekspor)",
+   "size": "390-zoom200",
+   "w": 390,
+   "h": 844,
+   "pct": 5.04,
+   "hA": 844,
+   "hB": 844
+  }
+ ]
+}

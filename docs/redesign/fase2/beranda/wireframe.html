@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fase 2 · Beranda · 3 arah wireframe</title>
+<style>
+:root{--ink:#1d1d1f;--mid:#6b6b73;--line:#c9c9cf;--fill:#ececf0;--fill2:#dcdce2;--acc:#4f7d12;--fold:#d33}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f7f7f9}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:20px;margin:36px 0 6px}
+p{margin:6px 0}
+.lead{color:var(--mid)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;min-width:90px;text-align:left;vertical-align:top}
+th{background:var(--fill)}
+.ok{color:#1f6f2b;font-weight:600}.no{color:#a32020;font-weight:600}
+.tw{overflow-x:auto;margin:12px 0}.tw table{margin:0}
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:22px;margin-top:18px}
+.dir{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.dir h3{margin:0 0 4px;font-size:18px}
+.dir .tag{display:inline-block;font-size:12px;font-weight:700;background:var(--ink);color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px}
+ul{margin:6px 0 10px;padding-left:20px}
+li{margin:2px 0}
+/* ponsel 390 lebar, digambar 300px (skala ≈0,77) */
+.ph{position:relative;width:300px;height:760px!important;margin:12px auto 8px;border:2px solid var(--ink);border-radius:22px;padding:8px;background:#fff;overflow:hidden}
+.fold{position:absolute;left:0;right:0;border-top:2px dashed var(--fold);z-index:3}
+.fold span{position:absolute;right:6px;top:-18px;font-size:11px;color:var(--fold);background:#fff;padding:0 3px}
+.dock{position:absolute;left:14px;right:14px;height:40px;border-radius:20px!important;border-radius:17px;background:var(--fill2);border:1px solid var(--line);z-index:2;display:flex;justify-content:space-around;align-items:center;font-size:9px;color:var(--mid)}
+.b{background:var(--fill);border-radius:8px;margin:0 0 3px;padding:4px 8px;font-size:11px;color:var(--ink);position:relative;min-height:40px;display:flex;flex-direction:column;justify-content:center}
+.b.row{flex-direction:row}
+.b.o{min-height:46px}.g3 .b{min-height:46px;align-items:center}
+.b.d{background:var(--fill2)}
+.b.o{background:#fff;border:1px dashed var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.big{font-size:20px;font-weight:700}
+.sm{font-size:10px;color:var(--mid)}
+.lbl{font-size:11px;font-weight:700;height:31px;align-items:flex-end;padding:0 2px 5px;margin:0;display:flex;justify-content:space-between}
+.lbl i{font-style:normal;font-weight:500;color:var(--mid)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}.chips span{background:var(--fill2);border-radius:9px;padding:1px 6px;font-size:9px}
+.chips span.on{background:var(--ink);color:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.spark{height:22px;background:linear-gradient(135deg,transparent 45%,var(--line) 46%,var(--line) 50%,transparent 51%);border-radius:4px}
+.chart{height:var(--h,90px);border-radius:6px;background:repeating-linear-gradient(0deg,var(--fill) 0 18px,#fff 18px 19px)}
+.bar{height:5px;border-radius:3px;background:var(--fill2);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.note{position:absolute;right:10px;background:#ffe9a8;color:#5a4300;font-size:9px;font-weight:700;border-radius:5px;padding:0 4px;z-index:4}
+.seg{height:37px;align-items:stretch;display:flex;background:var(--fill2);border-radius:10px;padding:3px;gap:3px}.seg span{flex:1;display:flex;align-items:center;justify-content:center;font-size:10px;border-radius:8px}.seg span.on{background:#fff;font-weight:700}
+.cards{height:58px;border-radius:8px;background:repeating-linear-gradient(180deg,var(--fill2) 0 14px,var(--fill) 14px 15px)}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:26px}
+.q ol{padding-left:20px}
+small.k{color:var(--mid)}
+</style>
+</head>
+<body>
+<main>
+<h1>Fase 2 · putaran 1 · Beranda</h1>
+<p class="lead">Tiga arah wireframe untuk dipilih (atau dicampur). Abu-abu, tanpa warna, supaya yang dinilai susunan dan urutannya, belum gayanya. Warna lime, tema gelap, maskot, dan kartu kredit bergambar tetap dipakai di semua arah kecuali kamu bilang lain.</p>
+
+<h2>Masalah yang mau diselesaikan</h2>
+<div class="tw"><table>
+<tr><th>Ukuran (layar 390)</th><th>Sekarang</th><th>Target Fase 0</th></tr>
+<tr><td>Geser untuk melihat saldo satu dompet</td><td>705px (320: ±1.000px)</td><td>0px, atau 1 ketukan tanpa geser</td></tr>
+<tr><td>Tinggi halaman</td><td>4.208px (±5 layar)</td><td>≤2.600px</td></tr>
+<tr><td>Zoom 200%</td><td>header melebar, tab Atur tidak terlihat</td><td>tidak meluap</td></tr>
+<tr><td>Target ketuk &lt;44px di Beranda</td><td>±25</td><td>0</td></tr>
+</table></div>
+
+<h2>Perbandingan cepat</h2>
+<p class="lead">Angka di bawah adalah <b>perkiraan</b> dari tinggi baris (baris 56px, judul 40px). Angka sebenarnya diukur dengan skrip yang sama setelah arah yang dipilih dibangun.</p>
+<div class="tw"><table>
+<tr><th></th><th>A · Saldo dulu</th><th>B · Satu bagian sekaligus</th><th>C · Ubin ringkasan</th></tr>
+<tr><td>Saldo grup dompet terlihat tanpa geser</td><td class="ok">ya (y≈360)</td><td class="ok">ya (y≈560)</td><td class="ok">ya (y≈370)</td></tr>
+<tr><td>Saldo satu dompet (Bank Digital)</td><td>1 ketukan buka grup, tanpa geser</td><td class="ok">langsung terlihat, tanpa geser</td><td>1 ketukan buka ubin (sheet)</td></tr>
+<tr><td>Tinggi halaman</td><td class="ok">±1.700px</td><td class="ok">±1.300–1.900px (tergantung tab)</td><td class="ok">±1.400px</td></tr>
+<tr><td>Grafik kekayaan</td><td>garis kecil; ketuk untuk grafik penuh</td><td>tetap besar (140px) di atas</td><td>garis kecil di ubin atas</td></tr>
+<tr><td>Kartu kredit bergambar</td><td>tumpukan dipendekkan</td><td>di tab Kartu, utuh</td><td>pindah ke sheet Kartu</td></tr>
+<tr><td>Anggaran &amp; mutasi terlihat sekilas</td><td class="ok">ya, di bawah</td><td class="no">tidak, 1 ketukan tab</td><td class="ok">ya (3 anggaran terdekat batas)</td></tr>
+<tr><td>Perubahan buat kebiasaanmu</td><td>sedang (urutan berubah)</td><td>besar (bagian disembunyikan di tab)</td><td>besar (dompet jadi ubin)</td></tr>
+<tr><td>Risiko utama</td><td>grafik besar hilang dari layar pertama</td><td>lupa bagian di tab lain</td><td>saldo per dompet selalu 1 ketukan</td></tr>
+</table></div>
+
+<div class="dirs">
+
+<!-- ===================== A ===================== -->
+<section class="dir">
+<h3><span class="tag">A</span>Saldo dulu</h3>
+<p>Urutan diubah: angka penting di atas, grafik diringkas. Semua bagian tetap ada di Beranda, hanya lebih pendek.</p>
+<div class="ph" style="height:640px">
+  <div class="b o row"><span>☻ penniq · Sabtu, 5 Des</span><span>Lokal · 👁</span></div>
+  <div class="b" style="padding:8px;min-height:92px">
+    <div class="sm">Kekayaan bersih</div>
+    <div class="row"><span class="big">Rp 80.841.500</span><span class="spark" style="width:70px"></span></div>
+    <div class="sm">▼ Rp 3.356.000 · 4,0% · 1 bulan · <u>lihat grafik</u></div>
+  </div>
+  <div class="g3"><div class="b d" style="text-align:center">⇄ Transfer</div><div class="b d" style="text-align:center">▭ Bayar</div><div class="b d" style="text-align:center">ϟ Gestun</div></div>
+  <div class="lbl">Dompet &amp; akun <i>Rp 88.328.000</i></div>
+  <div class="b row"><span>Kas &amp; Bank <span class="sm">4</span></span><b>Rp 3.283.000 ›</b></div>
+  <div class="note" data-n="saldo grup tanpa geser"></div>
+  <div class="b row"><span>E-Wallet <span class="sm">3</span></span><b>Rp 3.520.000 ›</b></div>
+  <div class="b row"><span>Tabungan <span class="sm">3</span></span><b>Rp 24.900.000 ›</b></div>
+  <div class="b row"><span>Investasi <span class="sm">4</span></span><b>Rp 46.825.000 ›</b></div>
+  <div class="b row"><span>Usaha <span class="sm">2</span></span><b>Rp 9.800.000 ›</b></div>
+  <div class="lbl">Kartu kredit <i>tagihan Rp 7.486.500</i></div>
+  <div class="cards" style="height:108px"></div>
+  <div class="lbl">Anggaran <i>Rp 1.325.000 / 5.200.000</i></div>
+  <div class="b"><div class="row"><span>Makan</span><span class="sm">84%</span></div><div class="bar"><i style="width:84%"></i></div></div>
+  <div class="b"><div class="row"><span>Transport</span><span class="sm">82%</span></div><div class="bar"><i style="width:82%"></i></div></div>
+  <div class="lbl">Mutasi terbaru <i>Semua ›</i></div>
+  <div class="b row"><span>Transport · Ojek online</span><span>−17.000</span></div>
+  <div class="fold" style="top:658px"><span>batas layar 390×844</span></div>
+  <div class="dock" style="top:604px">Beranda · Transaksi · Analitik · Kelola · Atur</div>
+</div>
+<p class="sm">Ketuk grup → baris dompet terbuka di tempat (seperti sekarang, tapi grup tertutup secara bawaan, kecuali yang terakhir kamu buka).</p>
+<b>Untung</b>
+<ul><li>Saldo semua grup terlihat di layar pertama.</li><li>Tidak ada yang disembunyikan: anggaran dan mutasi tetap di Beranda.</li><li>Paling dekat dengan yang sekarang, jadi mudah dibiasakan.</li></ul>
+<b>Rugi</b>
+<ul><li>Grafik kekayaan besar tidak lagi di layar pertama (1 ketukan "lihat grafik").</li><li>Tumpukan kartu dipendekkan; gaya kartu tetap, tapi lebih kecil.</li><li>Anggaran hanya 2–3 yang paling dekat batas; sisanya lewat "Semua".</li></ul>
+</section>
+
+<!-- ===================== B ===================== -->
+<section class="dir">
+<h3><span class="tag">B</span>Satu bagian sekaligus</h3>
+<p>Bagian atas tetap seperti sekarang (kekayaan + grafik + aksi). Di bawahnya tab: Dompet · Kartu · Anggaran · Mutasi. Hanya satu yang tampil.</p>
+<div class="ph" style="height:640px">
+  <div class="b o row"><span>☻ penniq · Sabtu, 5 Des</span><span>Lokal · 👁</span></div>
+  <div class="b" style="padding:8px">
+    <div class="sm">Kekayaan bersih</div>
+    <div class="big">Rp 80.841.500</div>
+    <div class="sm">▼ Rp 3.356.000 · 4,0% · 1 bulan</div>
+    <div class="chart" style="--h:96px;margin-top:5px"></div>
+    <div class="chips" style="margin-top:4px"><span>7H</span><span class="on">1B</span><span>3B</span><span>6B</span><span>1T</span><span>YTD</span></div>
+  </div>
+  <div class="g3"><div class="b d" style="text-align:center">⇄ Transfer</div><div class="b d" style="text-align:center">▭ Bayar</div><div class="b d" style="text-align:center">ϟ Gestun</div></div>
+  <div class="seg" style="margin:8px 0 4px"><span class="on">Dompet</span><span>Kartu</span><span>Anggaran</span><span>Mutasi</span></div>
+  <div class="b row"><span><b>Kas &amp; Bank</b></span><b>Rp 3.283.000</b></div>
+  <div class="b row" style="margin-left:10px"><span>Tunai</span><span>405.500</span></div>
+  <div class="b row" style="margin-left:10px"><span>Bank Utama</span><span>1.328.000</span></div>
+  <div class="b row" style="margin-left:10px"><span>Bank Digital</span><span>749.500</span></div>
+  <div class="note" data-n="saldo dompet tanpa geser"></div>
+  <div class="b row" style="margin-left:10px"><span>Bank Syariah</span><span>800.000</span></div>
+  <div class="b row"><span><b>E-Wallet</b></span><b>Rp 3.520.000</b></div>
+  <div class="b row" style="margin-left:10px"><span>E-Wallet A</span><span>3.326.500</span></div>
+  <div class="fold" style="top:658px"><span>batas layar 390×844</span></div>
+  <div class="dock" style="top:604px">Beranda · Transaksi · Analitik · Kelola · Atur</div>
+</div>
+<p class="sm">Tab terakhir yang kamu pilih diingat. Tab "Kartu" berisi tumpukan kartu bergambar seperti sekarang.</p>
+<b>Untung</b>
+<ul><li>Saldo per dompet langsung terlihat, tanpa geser dan tanpa ketukan.</li><li>Grafik besar tetap di layar pertama.</li><li>Halaman pendek karena hanya satu bagian yang tampil.</li></ul>
+<b>Rugi</b>
+<ul><li>Anggaran yang hampir habis dan mutasi baru tidak terlihat kecuali tabnya dibuka.</li><li>Di layar 320 dan zoom 200%, tab 4 kata perlu disingkat atau digeser.</li><li>Ada 2 baris tombol berdekatan (aksi dan tab).</li></ul>
+</section>
+
+<!-- ===================== C ===================== -->
+<section class="dir">
+<h3><span class="tag">C</span>Ubin ringkasan</h3>
+<p>Beranda jadi ringkasan: tiap grup dompet dan kartu kredit satu ubin berisi total. Ketuk ubin → sheet dengan daftar dompet atau kartunya.</p>
+<div class="ph" style="height:640px">
+  <div class="b o row"><span>☻ penniq · Sabtu, 5 Des</span><span>Lokal · 👁</span></div>
+  <div class="b" style="padding:8px;min-height:92px">
+    <div class="sm">Kekayaan bersih</div>
+    <div class="row"><span class="big">Rp 80.841.500</span><span class="spark" style="width:70px"></span></div>
+    <div class="sm">▼ Rp 3.356.000 · 4,0% · 1 bulan · <u>lihat grafik</u></div>
+  </div>
+  <div class="g3"><div class="b d" style="text-align:center">⇄ Transfer</div><div class="b d" style="text-align:center">▭ Bayar</div><div class="b d" style="text-align:center">ϟ Gestun</div></div>
+  <div class="g2" style="margin-top:6px">
+    <div class="b" style="height:74px"><div class="sm">Kas &amp; Bank · 4</div><b>Rp 3.283.000</b><div class="bar" style="margin-top:6px"><i style="width:4%"></i></div></div>
+    <div class="b" style="height:74px"><div class="sm">E-Wallet · 3</div><b>Rp 3.520.000</b><div class="bar" style="margin-top:6px"><i style="width:4%"></i></div></div>
+    <div class="b" style="height:74px"><div class="sm">Tabungan · 3</div><b>Rp 24.900.000</b><div class="bar" style="margin-top:6px"><i style="width:28%"></i></div></div>
+    <div class="b" style="height:74px"><div class="sm">Investasi · 4</div><b>Rp 46.825.000</b><div class="bar" style="margin-top:6px"><i style="width:53%"></i></div></div>
+    <div class="b" style="height:74px"><div class="sm">Usaha · 2</div><b>Rp 9.800.000</b><div class="bar" style="margin-top:6px"><i style="width:11%"></i></div></div>
+    <div class="b d" style="height:74px"><div class="sm">Kartu kredit · 6</div><b>Tagihan Rp 7.486.500</b><div class="sm">+ jatuh tempo terdekat</div></div>
+  </div>
+  <div class="note" data-n="total grup tanpa geser"></div>
+  <div class="lbl">Perlu dilihat <i>Anggaran ›</i></div>
+  <div class="b row"><span>Makan 84% · sisa Rp 290.000</span><span class="sm">›</span></div>
+  <div class="lbl">Mutasi terbaru <i>Semua ›</i></div>
+  <div class="b row"><span>Transport · Ojek online</span><span>−17.000</span></div>
+  <div class="fold" style="top:658px"><span>batas layar 390×844</span></div>
+  <div class="dock" style="top:604px">Beranda · Transaksi · Analitik · Kelola · Atur</div>
+</div>
+<p class="sm">Ubin menyusun ulang jadi 1 kolom di layar sempit dan zoom 200%.</p>
+<b>Untung</b>
+<ul><li>Halaman paling pendek; semua ringkasan muat di layar pertama.</li><li>Kartu kredit dapat ubin sendiri dengan tagihan dan jatuh tempo.</li><li>Anggaran yang perlu perhatian muncul sendiri.</li></ul>
+<b>Rugi</b>
+<ul><li>Saldo satu dompet selalu butuh 1 ketukan (buka sheet).</li><li>Tumpukan kartu bergambar tidak lagi di Beranda; pindah ke sheet Kartu.</li><li>Paling jauh dari tampilan sekarang.</li></ul>
+</section>
+</div>
+
+<h2>Yang sama di ketiga arah</h2>
+<ul>
+<li>Header tidak meluap di zoom 200%: tanggal dan chip "Lokal" turun baris atau disembunyikan, tombol privasi tetap terlihat. Kelima tab bilah bawah terlihat.</li>
+<li>Semua tombol ≥44px, termasuk <code>+</code> per dompet dan chip rentang grafik.</li>
+<li>"Sesuaikan beranda" (urutan dan sembunyikan bagian) tetap ada.</li>
+<li>Tidak ada perubahan data atau hitungan.</li>
+</ul>
+
+<div class="q">
+<b>Yang perlu kamu jawab untuk putaran ini</b>
+<ol>
+<li><b>Pilih arah:</b> A, B, C, atau campuran (misalnya "A, tapi grup pertama terbuka" atau "C, tapi kartu tetap bergambar di Beranda").</li>
+<li><b>Yang paling sering kamu cari di Beranda:</b> saldo satu dompet, total kekayaan, tagihan kartu, anggaran, atau mutasi terakhir?</li>
+<li><b>Identitas:</b> lime + tema gelap tetap? Maskot di header tetap? Tumpukan kartu bergambar wajib tetap di Beranda?</li>
+</ol>
+<small class="k">Setelah kamu pilih, aku bangun versi nyatanya, ukur ulang dengan skrip Fase 0/1 (tinggi halaman, geser ke saldo, axe, kontras, target, zoom), lalu kirim screenshot sebelum/sesudah.</small>
+</div>
+</main>
+<script>document.querySelectorAll(".note[data-n]").forEach(n=>{const r=n.previousElementSibling;n.textContent=n.dataset.n;n.style.top=(r.offsetTop-7)+"px"})</script>
+</body>
+</html>

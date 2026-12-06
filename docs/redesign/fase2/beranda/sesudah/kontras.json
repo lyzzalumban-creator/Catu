@@ -1,0 +1,962 @@
+{
+ "matrix": [
+  {
+   "text": "--tx",
+   "bg": "--bg",
+   "ratio": 18.1,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx",
+   "bg": "--s1",
+   "ratio": 17.9,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx",
+   "bg": "--s2",
+   "ratio": 16.88,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx",
+   "bg": "--s3",
+   "ratio": 15.62,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx",
+   "bg": "--s4",
+   "ratio": 13.69,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx",
+   "bg": "--accC",
+   "ratio": 13.32,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx",
+   "bg": "--negC",
+   "ratio": 15.59,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx",
+   "bg": "--warnC",
+   "ratio": 13.54,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx",
+   "bg": "--acc",
+   "ratio": 1.21,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--tx",
+   "bg": "--wash-1 di atas --bg",
+   "ratio": 16.9,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx",
+   "bg": "--wash-1 di atas --s2",
+   "ratio": 15.4,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx",
+   "bg": "--wash-2 di atas --bg",
+   "ratio": 15.77,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx",
+   "bg": "--wash-2 di atas --s2",
+   "ratio": 14.18,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx",
+   "bg": "--wash-3 di atas --bg",
+   "ratio": 13.65,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx",
+   "bg": "--wash-3 di atas --s2",
+   "ratio": 12.1,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx",
+   "bg": "--wash-4 di atas --bg",
+   "ratio": 11.92,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx",
+   "bg": "--wash-4 di atas --s2",
+   "ratio": 10.52,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--bg",
+   "ratio": 11.71,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--s1",
+   "ratio": 11.58,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--s2",
+   "ratio": 10.92,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--s3",
+   "ratio": 10.1,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--s4",
+   "ratio": 8.86,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--accC",
+   "ratio": 8.62,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--negC",
+   "ratio": 10.09,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--warnC",
+   "ratio": 8.76,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--acc",
+   "ratio": 1.28,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--tx2",
+   "bg": "--wash-1 di atas --bg",
+   "ratio": 10.94,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--wash-1 di atas --s2",
+   "ratio": 9.97,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--wash-2 di atas --bg",
+   "ratio": 10.2,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--wash-2 di atas --s2",
+   "ratio": 9.17,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--wash-3 di atas --bg",
+   "ratio": 8.83,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--wash-3 di atas --s2",
+   "ratio": 7.83,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--wash-4 di atas --bg",
+   "ratio": 7.71,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--tx2",
+   "bg": "--wash-4 di atas --s2",
+   "ratio": 6.81,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--bg",
+   "ratio": 7.86,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--s1",
+   "ratio": 7.77,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--s2",
+   "ratio": 7.33,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--s3",
+   "ratio": 6.78,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--s4",
+   "ratio": 5.95,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--accC",
+   "ratio": 5.78,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--negC",
+   "ratio": 6.77,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--warnC",
+   "ratio": 5.88,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--acc",
+   "ratio": 1.91,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--mute",
+   "bg": "--wash-1 di atas --bg",
+   "ratio": 7.34,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--wash-1 di atas --s2",
+   "ratio": 6.69,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--wash-2 di atas --bg",
+   "ratio": 6.85,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--wash-2 di atas --s2",
+   "ratio": 6.16,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--wash-3 di atas --bg",
+   "ratio": 5.93,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--wash-3 di atas --s2",
+   "ratio": 5.25,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--wash-4 di atas --bg",
+   "ratio": 5.17,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--mute",
+   "bg": "--wash-4 di atas --s2",
+   "ratio": 4.57,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--bg",
+   "ratio": 15.01,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--s1",
+   "ratio": 14.84,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--s2",
+   "ratio": 13.99,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--s3",
+   "ratio": 12.95,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--s4",
+   "ratio": 11.35,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--accC",
+   "ratio": 11.04,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--negC",
+   "ratio": 12.92,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--warnC",
+   "ratio": 11.22,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--acc",
+   "ratio": 1,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc",
+   "bg": "--wash-1 di atas --bg",
+   "ratio": 14.01,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--wash-1 di atas --s2",
+   "ratio": 12.77,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--wash-2 di atas --bg",
+   "ratio": 13.07,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--wash-2 di atas --s2",
+   "ratio": 11.75,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--wash-3 di atas --bg",
+   "ratio": 11.31,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--wash-3 di atas --s2",
+   "ratio": 10.03,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--wash-4 di atas --bg",
+   "ratio": 9.88,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--acc",
+   "bg": "--wash-4 di atas --s2",
+   "ratio": 8.72,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--bg",
+   "ratio": 7.17,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--s1",
+   "ratio": 7.09,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--s2",
+   "ratio": 6.68,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--s3",
+   "ratio": 6.18,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--s4",
+   "ratio": 5.42,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--accC",
+   "ratio": 5.27,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--negC",
+   "ratio": 6.17,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--warnC",
+   "ratio": 5.36,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--acc",
+   "ratio": 2.09,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--neg",
+   "bg": "--wash-1 di atas --bg",
+   "ratio": 6.69,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--wash-1 di atas --s2",
+   "ratio": 6.1,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--wash-2 di atas --bg",
+   "ratio": 6.24,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--wash-2 di atas --s2",
+   "ratio": 5.61,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--wash-3 di atas --bg",
+   "ratio": 5.4,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--wash-3 di atas --s2",
+   "ratio": 4.79,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--wash-4 di atas --bg",
+   "ratio": 4.72,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--neg",
+   "bg": "--wash-4 di atas --s2",
+   "ratio": 4.17,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--warn",
+   "bg": "--bg",
+   "ratio": 10.92,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--warn",
+   "bg": "--s1",
+   "ratio": 10.8,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--warn",
+   "bg": "--s2",
+   "ratio": 10.18,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--warn",
+   "bg": "--s3",
+   "ratio": 9.42,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--warn",
+   "bg": "--s4",
+   "ratio": 8.26,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--warn",
+   "bg": "--accC",
+   "ratio": 8.03,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--warn",
+   "bg": "--negC",
+   "ratio": 9.4,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--warn",
+   "bg": "--warnC",
+   "ratio": 8.17,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--warn",
+   "bg": "--acc",
+   "ratio": 1.37,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--warn",
+   "bg": "--wash-1 di atas --bg",
+   "ratio": 10.2,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--warn",
+   "bg": "--wash-1 di atas --s2",
+   "ratio": 9.29,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--warn",
+   "bg": "--wash-2 di atas --bg",
+   "ratio": 9.51,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--warn",
+   "bg": "--wash-2 di atas --s2",
+   "ratio": 8.55,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--warn",
+   "bg": "--wash-3 di atas --bg",
+   "ratio": 8.23,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--warn",
+   "bg": "--wash-3 di atas --s2",
+   "ratio": 7.3,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--warn",
+   "bg": "--wash-4 di atas --bg",
+   "ratio": 7.19,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--warn",
+   "bg": "--wash-4 di atas --s2",
+   "ratio": 6.35,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--bg",
+   "ratio": 16.97,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--s1",
+   "ratio": 16.78,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--s2",
+   "ratio": 15.82,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--s3",
+   "ratio": 14.64,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--s4",
+   "ratio": 12.84,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--accC",
+   "ratio": 12.48,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--negC",
+   "ratio": 14.61,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--warnC",
+   "ratio": 12.69,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--acc",
+   "ratio": 1.13,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--wash-1 di atas --bg",
+   "ratio": 15.84,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--wash-1 di atas --s2",
+   "ratio": 14.44,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--wash-2 di atas --bg",
+   "ratio": 14.78,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--wash-2 di atas --s2",
+   "ratio": 13.29,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--wash-3 di atas --bg",
+   "ratio": 12.79,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--wash-3 di atas --s2",
+   "ratio": 11.34,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--wash-4 di atas --bg",
+   "ratio": 11.17,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--onAccC",
+   "bg": "--wash-4 di atas --s2",
+   "ratio": 9.86,
+   "used": false,
+   "pass": true
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--bg",
+   "ratio": 1.06,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--s1",
+   "ratio": 1.04,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--s2",
+   "ratio": 1.02,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--s3",
+   "ratio": 1.1,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--s4",
+   "ratio": 1.25,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--accC",
+   "ratio": 1.29,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--negC",
+   "ratio": 1.1,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--warnC",
+   "ratio": 1.27,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--acc",
+   "ratio": 14.22,
+   "used": true,
+   "pass": true
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--wash-1 di atas --bg",
+   "ratio": 1.01,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--wash-1 di atas --s2",
+   "ratio": 1.11,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--wash-2 di atas --bg",
+   "ratio": 1.09,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--wash-2 di atas --s2",
+   "ratio": 1.21,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--wash-3 di atas --bg",
+   "ratio": 1.26,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--wash-3 di atas --s2",
+   "ratio": 1.42,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--wash-4 di atas --bg",
+   "ratio": 1.44,
+   "used": false,
+   "pass": false
+  },
+  {
+   "text": "--acc-ink",
+   "bg": "--wash-4 di atas --s2",
+   "ratio": 1.63,
+   "used": false,
+   "pass": false
+  }
+ ],
+ "matrixFail": [],
+ "lint": [],
+ "scanCount": 1264,
+ "pairs": 422,
+ "fail": [],
+ "minRatio": 4.75
+}

@@ -1,0 +1,362 @@
+[
+ {
+  "task": "catat-kartu",
+  "label": "Catat belanja pakai kartu kredit Rp45.000",
+  "size": "320",
+  "taps": 10,
+  "scroll": 360,
+  "scrolls": 1,
+  "small": 3,
+  "steps": [
+   "tombol +",
+   "Pengeluaran",
+   "kategori Belanja",
+   "sub-kategori (pertama)",
+   "ganti akun (akun terakhir terpilih otomatis)",
+   "pilih kartu (geser 360px)",
+   "angka 4 [67×42]",
+   "angka 5 [67×42]",
+   "angka 000 [67×42]",
+   "Simpan"
+  ],
+  "ok": true,
+  "bukti": {
+   "amt": 45000,
+   "acc": "k1",
+   "cat": "c_belanja"
+  },
+  "errs": []
+ },
+ {
+  "task": "cari-saldo",
+  "label": "Cari saldo Bank Digital dari Beranda",
+  "size": "320",
+  "taps": 0,
+  "scroll": 1011,
+  "scrolls": 1,
+  "small": 0,
+  "steps": [
+   "baca baris \"Bank DigitalCashback & freelanceRp 749.500\" di y=1421 (geser 1011px)"
+  ],
+  "ok": true,
+  "bukti": {
+   "y": 1421,
+   "dy": 1011,
+   "txt": "Bank DigitalCashback & freelanceRp 749.500"
+  },
+  "errs": []
+ },
+ {
+  "task": "cari-saldo-mirip",
+  "label": "Cari saldo BCA dari Beranda",
+  "size": "320",
+  "taps": 0,
+  "scroll": 981,
+  "scrolls": 1,
+  "small": 0,
+  "steps": [
+   "baca baris \"BCAutamaRp 120.000\" di y=1391 (geser 981px)"
+  ],
+  "ok": true,
+  "bukti": {
+   "y": 1391,
+   "dy": 981,
+   "txt": "BCAutamaRp 120.000"
+  },
+  "errs": []
+ },
+ {
+  "task": "bayar-tagihan",
+  "label": "Bayar tagihan kartu yang jatuh tempo",
+  "size": "320",
+  "taps": 4,
+  "scroll": 160,
+  "scrolls": 1,
+  "small": 2,
+  "steps": [
+   "tombol Bayar di Beranda (geser 160px)",
+   "pilih kartu Travel Miles [147×34]",
+   "chip Tagihan (nominal kosong setelah ganti kartu) [72×34]",
+   "Bayar"
+  ],
+  "ok": true,
+  "bukti": {
+   "kartu": "Travel Miles",
+   "tagihan": 461000,
+   "tx": {
+    "amt": 461000
+   }
+  },
+  "errs": []
+ },
+ {
+  "task": "catat-kartu",
+  "label": "Catat belanja pakai kartu kredit Rp45.000",
+  "size": "390",
+  "taps": 10,
+  "scroll": 103,
+  "scrolls": 1,
+  "small": 0,
+  "steps": [
+   "tombol +",
+   "Pengeluaran",
+   "kategori Belanja",
+   "sub-kategori (pertama)",
+   "ganti akun (akun terakhir terpilih otomatis)",
+   "pilih kartu (geser 103px)",
+   "angka 4",
+   "angka 5",
+   "angka 000",
+   "Simpan"
+  ],
+  "ok": true,
+  "bukti": {
+   "amt": 45000,
+   "acc": "k1",
+   "cat": "c_belanja"
+  },
+  "errs": []
+ },
+ {
+  "task": "cari-saldo",
+  "label": "Cari saldo Bank Digital dari Beranda",
+  "size": "390",
+  "taps": 0,
+  "scroll": 705,
+  "scrolls": 1,
+  "small": 0,
+  "steps": [
+   "baca baris \"Bank DigitalCashback & freelanceRp 749.500\" di y=1391 (geser 705px)"
+  ],
+  "ok": true,
+  "bukti": {
+   "y": 1391,
+   "dy": 705,
+   "txt": "Bank DigitalCashback & freelanceRp 749.500"
+  },
+  "errs": []
+ },
+ {
+  "task": "cari-saldo-mirip",
+  "label": "Cari saldo BCA dari Beranda",
+  "size": "390",
+  "taps": 0,
+  "scroll": 647,
+  "scrolls": 1,
+  "small": 0,
+  "steps": [
+   "baca baris \"BCAutamaRp 120.000\" di y=1333 (geser 647px)"
+  ],
+  "ok": true,
+  "bukti": {
+   "y": 1333,
+   "dy": 647,
+   "txt": "BCAutamaRp 120.000"
+  },
+  "errs": []
+ },
+ {
+  "task": "bayar-tagihan",
+  "label": "Bayar tagihan kartu yang jatuh tempo",
+  "size": "390",
+  "taps": 4,
+  "scroll": 0,
+  "scrolls": 0,
+  "small": 2,
+  "steps": [
+   "tombol Bayar di Beranda",
+   "pilih kartu Travel Miles [147×34]",
+   "chip Tagihan (nominal kosong setelah ganti kartu) [72×34]",
+   "Bayar"
+  ],
+  "ok": true,
+  "bukti": {
+   "kartu": "Travel Miles",
+   "tagihan": 461000,
+   "tx": {
+    "amt": 461000
+   }
+  },
+  "errs": []
+ },
+ {
+  "task": "catat-kartu",
+  "label": "Catat belanja pakai kartu kredit Rp45.000",
+  "size": "430",
+  "taps": 10,
+  "scroll": 22,
+  "scrolls": 1,
+  "small": 0,
+  "steps": [
+   "tombol +",
+   "Pengeluaran",
+   "kategori Belanja",
+   "sub-kategori (pertama)",
+   "ganti akun (akun terakhir terpilih otomatis)",
+   "pilih kartu (geser 22px)",
+   "angka 4",
+   "angka 5",
+   "angka 000",
+   "Simpan"
+  ],
+  "ok": true,
+  "bukti": {
+   "amt": 45000,
+   "acc": "k1",
+   "cat": "c_belanja"
+  },
+  "errs": []
+ },
+ {
+  "task": "cari-saldo",
+  "label": "Cari saldo Bank Digital dari Beranda",
+  "size": "430",
+  "taps": 0,
+  "scroll": 617,
+  "scrolls": 1,
+  "small": 0,
+  "steps": [
+   "baca baris \"Bank DigitalCashback & freelanceRp 749.500\" di y=1391 (geser 617px)"
+  ],
+  "ok": true,
+  "bukti": {
+   "y": 1391,
+   "dy": 617,
+   "txt": "Bank DigitalCashback & freelanceRp 749.500"
+  },
+  "errs": []
+ },
+ {
+  "task": "cari-saldo-mirip",
+  "label": "Cari saldo BCA dari Beranda",
+  "size": "430",
+  "taps": 0,
+  "scroll": 559,
+  "scrolls": 1,
+  "small": 0,
+  "steps": [
+   "baca baris \"BCAutamaRp 120.000\" di y=1333 (geser 559px)"
+  ],
+  "ok": true,
+  "bukti": {
+   "y": 1333,
+   "dy": 559,
+   "txt": "BCAutamaRp 120.000"
+  },
+  "errs": []
+ },
+ {
+  "task": "bayar-tagihan",
+  "label": "Bayar tagihan kartu yang jatuh tempo",
+  "size": "430",
+  "taps": 4,
+  "scroll": 0,
+  "scrolls": 0,
+  "small": 2,
+  "steps": [
+   "tombol Bayar di Beranda",
+   "pilih kartu Travel Miles [147×34]",
+   "chip Tagihan (nominal kosong setelah ganti kartu) [72×34]",
+   "Bayar"
+  ],
+  "ok": true,
+  "bukti": {
+   "kartu": "Travel Miles",
+   "tagihan": 461000,
+   "tx": {
+    "amt": 461000
+   }
+  },
+  "errs": []
+ },
+ {
+  "task": "catat-kartu",
+  "label": "Catat belanja pakai kartu kredit Rp45.000",
+  "size": "390-zoom200",
+  "taps": 10,
+  "scroll": 503,
+  "scrolls": 1,
+  "small": 3,
+  "steps": [
+   "tombol +",
+   "Pengeluaran",
+   "kategori Belanja",
+   "sub-kategori (pertama)",
+   "ganti akun (akun terakhir terpilih otomatis)",
+   "pilih kartu (geser 503px)",
+   "angka 4 [31×42]",
+   "angka 5 [24×42]",
+   "angka 000 [52×42]",
+   "Simpan"
+  ],
+  "ok": true,
+  "bukti": {
+   "amt": 45000,
+   "acc": "k1",
+   "cat": "c_belanja"
+  },
+  "errs": []
+ },
+ {
+  "task": "cari-saldo",
+  "label": "Cari saldo Bank Digital dari Beranda",
+  "size": "390-zoom200",
+  "taps": 0,
+  "scroll": 1300,
+  "scrolls": 1,
+  "small": 0,
+  "steps": [
+   "baca baris \"Bank DigitalCashback & freelanceRp 749.500\" di y=1564 (geser 1300px)"
+  ],
+  "ok": true,
+  "bukti": {
+   "y": 1564,
+   "dy": 1300,
+   "txt": "Bank DigitalCashback & freelanceRp 749.500"
+  },
+  "errs": []
+ },
+ {
+  "task": "cari-saldo-mirip",
+  "label": "Cari saldo BCA dari Beranda",
+  "size": "390-zoom200",
+  "taps": 0,
+  "scroll": 1250,
+  "scrolls": 1,
+  "small": 0,
+  "steps": [
+   "baca baris \"BCAutamaRp 120.000\" di y=1514 (geser 1250px)"
+  ],
+  "ok": true,
+  "bukti": {
+   "y": 1514,
+   "dy": 1250,
+   "txt": "BCAutamaRp 120.000"
+  },
+  "errs": []
+ },
+ {
+  "task": "bayar-tagihan",
+  "label": "Bayar tagihan kartu yang jatuh tempo",
+  "size": "390-zoom200",
+  "taps": 4,
+  "scroll": 357,
+  "scrolls": 1,
+  "small": 2,
+  "steps": [
+   "tombol Bayar di Beranda (geser 357px)",
+   "pilih kartu Travel Miles [147×34]",
+   "chip Tagihan (nominal kosong setelah ganti kartu) [72×34]",
+   "Bayar"
+  ],
+  "ok": true,
+  "bukti": {
+   "kartu": "Travel Miles",
+   "tagihan": 461000,
+   "tx": {
+    "amt": 461000
+   }
+  },
+  "errs": []
+ }
+]

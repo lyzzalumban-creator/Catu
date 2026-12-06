@@ -391,6 +391,61 @@ t('analitik: bulan berjalan dibandingkan dengan periode yang sama bulan lalu', (
   eq(document.querySelector('.dchip').textContent.replace(/[▲▼]/g, ''), 'Turun Rp 250.000 dari November', 'bulan lain: sebulan penuh');
   ui.view = 'home'; render();
 });
+t('kelola B: menu 6 daftar, halaman daftar dengan kembali, tab chip hilang', () => {
+  fresh({ tx: [tx({ t: 'exp', acc: 'w1', amt: 100000, cat: 'k1', d: '2026-11-05' })],
+    recur: [{ id: 'r1', t: 'exp', acc: 'w1', amt: 100000, cat: 'k1', day: 5, last: '2026-10' }] });
+  safeStorage.del('penniq.mg'); ui.view = 'home'; render(); A.nav(null, 'manage');
+  const rows = [...document.querySelectorAll('.mg-r')];
+  eq(rows.map((r) => r.dataset.arg), ['card', 'wallet', 'cat', 'rec', 'group', 'pur'], 'urutan: kartu dan dompet dulu');
+  ok(!document.querySelector('[data-action="mgtab"].chip'), 'chip tab dihapus');
+  ok(/dompet/.test(rows[1].textContent), 'ringkasan dompet');
+  A.mgtab(rows[1], 'wallet');
+  eq(document.querySelector('.mg-h h2').textContent, 'Dompet');
+  ok(document.querySelector('[data-action="mgback"]').getAttribute('aria-label'), 'tombol kembali berlabel');
+  ok(document.querySelectorAll('#view .lrow').length > 0, 'daftar dompet tampil');
+  A.mgback(); ok(document.querySelector('.mg-list'), 'kembali ke menu');
+  A.mgtab(null, 'card'); A.nav(null, 'manage'); ok(document.querySelector('.mg-list'), 'ketuk Kelola di bilah bawah: kembali ke menu');
+  A.mgtab(null, 'rec'); ok(document.querySelector('.mg-fold[aria-expanded="false"]'), 'ringkasan berulang dilipat');
+  A.rectog(); ok(document.querySelector('.mg-fold[aria-expanded="true"]') && document.querySelector('#recdash.open'), 'rincian dibuka');
+  S.settings.privacy = true; A.mgback();
+  ok(!/\d{3}\.\d{3}/.test(document.querySelector('.mg-list').textContent), 'menu ikut mode privasi');
+  S.settings.privacy = false; ui.recOpen = false;
+  A.mgtab(null, 'wallet'); A.nav(null, 'home'); A.nav(null, 'manage');
+  eq(document.querySelector('.mg-h h2') && document.querySelector('.mg-h h2').textContent, 'Dompet', 'Kelola dibuka di halaman terakhir');
+  A.nav(null, 'manage'); ok(document.querySelector('.mg-list'), 'ketuk Kelola lagi: ke menu');
+  A.nav(null, 'home'); A.nav(null, 'manage'); ok(document.querySelector('.mg-list'), 'setelah kembali ke menu, Kelola dibuka di menu');
+  A.mgtab(null, 'card'); A.mgback(); A.nav(null, 'home'); A.nav(null, 'manage'); ok(document.querySelector('.mg-list'), 'tombol kembali melupakan halaman terakhir');
+  safeStorage.set('penniq.mg', 'bukan-halaman'); A.nav(null, 'home'); A.nav(null, 'manage'); ok(document.querySelector('.mg-list'), 'nilai rusak diabaikan');
+  A.mgtab(null, 'card'); ok(!document.querySelector('.kd .kd-rows'), 'dasbor kartu: total + simulasi saja');
+  ok(document.querySelector('.kd .ws2-v') && document.querySelectorAll('#view .lrow').length > 0, 'total dan daftar kartu tampil');
+  ok(!JSON.stringify(S).includes('penniq.mg') && !('mg' in S), 'halaman terakhir tidak masuk data/cadangan');
+  safeStorage.del('penniq.mg'); ui.view = 'home'; render();
+});
+t('analitik A: kategori terlipat bawaan, buka/tutup tidak mengubah data', () => {
+  fresh({ tx: [
+    tx({ t: 'exp', acc: 'w1', amt: 100000, cat: 'k1', sub: 'Kopi', d: '2026-11-05' }),
+    tx({ t: 'inc', acc: 'w1', amt: 900000, cat: 'k1', d: '2026-11-06' })] });
+  safeStorage.set('penniq.ao', '{}'); ui.anOpen = null; ui.an = { y: 2026, m: 10, type: 'exp' }; ui.view = 'an'; render();
+  const g = document.querySelector('.grp[data-ck]');
+  ok(g && !g.classList.contains('open'), 'kategori tertutup bawaan');
+  eq(g.querySelector('.cat-h').getAttribute('aria-expanded'), 'false');
+  ok(!document.querySelector('.stats') && !document.querySelector('.lg2'), 'baris Masuk/Keluar ganda dan legenda dihapus');
+  ok(document.querySelector('.an-f') && document.querySelector('.an-f').compareDocumentPosition(document.querySelector('.an-m')) & 4, 'arus kas di atas bulan');
+  const before = JSON.stringify(S);
+  A.tgc(g.querySelector('.cat-h'), null, g.dataset.ck);
+  ok(g.classList.contains('open'), 'terbuka setelah diketuk');
+  eq(JSON.stringify(S), before, 'kantong.v1 tidak berubah');
+  eq(document.querySelector('[data-action="tgcall"]').textContent, 'Tutup semua');
+  ok(JSON.parse(safeStorage.get('penniq.ao'))[g.dataset.ck], 'diingat di perangkat (penniq.ao)');
+  ui.anOpen = null; render();
+  ok(document.querySelector('.grp[data-ck]').classList.contains('open'), 'tetap terbuka setelah halaman dibuka lagi');
+  ok(!JSON.stringify(S).includes('penniq.ao'), 'tidak masuk kantong.v1');
+  A.tgcall(); ok(!document.querySelector('.grp[data-ck]').classList.contains('open'), 'tutup semua');
+  eq(safeStorage.get('penniq.ao'), '{}', 'tutup semua: penanda dibersihkan');
+  S.settings.privacy = true; render();
+  ok(!/565|100\.000/.test(document.querySelector('.an-card').textContent), 'ringkasan ikut mode privasi');
+  S.settings.privacy = false; ui.view = 'home'; render();
+});
 t('mode privasi: peringatan saat mencatat tidak menampilkan nominal tersimpan', () => {
   fresh({ cats: [{ id: 'k1', name: 'Makan', t: 'exp', icon: '🍜', subs: [], budget: 1000000 }, { id: 'k2', name: 'Gaji', t: 'inc', icon: '💼', subs: [] }],
     tx: [tx({ t: 'exp', acc: 'w1', amt: 700000, cat: 'k1', d: '2026-11-02' })] });
@@ -760,18 +815,134 @@ t('cicilan: data rusak dibersihkan saat dimuat', () => {
 
 /* ============ catatan pemakaian Kelola (hanya lokal) ============ */
 t('pemakaian Kelola: menghitung buka tab, ubah, tambah, urutkan; tidak ikut cadangan', () => {
-  fresh(); safeStorage.del('penniq.kc'); ui.view = 'home'; ui.mg = 'wallet'; render();
+  fresh(); safeStorage.del('penniq.kc'); safeStorage.del('penniq.mg'); ui.view = 'home'; ui.mg = 'wallet'; render();
   A.nav(null, 'manage'); A.mgtab(null, 'cat'); A.mgtab(null, 'cat'); A.mgsort(); A.mgsort();
   A.fedit(null, 'cat', 'k1'); closeSheet(); A.fnew(null, 'cat'); closeSheet();
   A.mgtab(null, 'card'); A.fedit(null, 'pool', 'x'); closeSheet();
   const o = kcGet();
-  eq([o.v, o.tab.wallet, o.tab.cat, o.tab.card, o.sort, o.open.cat, o.add.cat, o.open.card], [1, 1, 1, 1, 1, 1, 1, 1]);
+  eq([o.v, o.tab.menu, o.tab.cat, o.tab.card, o.sort, o.open.cat, o.add.cat, o.open.card], [1, 1, 1, 1, 1, 1, 1, 1]);
   A.nav(null, 'manage'); eq(kcGet().v, 1, 'tetap di Kelola tidak dihitung lagi');
   ok(!JSON.stringify(S).includes('penniq.kc') && !('kc' in S), 'tidak masuk data/cadangan');
   ui.view = 'set'; ui.setSec = 'ekspor'; render();
   ok(document.querySelector('.kc-t'), 'rincian tampil di Atur → Ekspor & impor');
   const b = document.createElement('button'); A['kc-reset'](b); A['kc-reset'](b); eq(kcGet().v, 0, 'mulai ulang');
   ui.setSec = null; ui.view = 'home'; render();
+});
+
+t('pemakaian semua halaman: halaman, sheet, simpan berhasil, geser jauh', () => {
+  fresh(); safeStorage.del('penniq.kc'); ui.view = 'home'; render();
+  A.nav(null, 'mut'); A.nav(null, 'mut'); A.nav(null, 'an'); A.nav(null, 'home');
+  let o = kcGet();
+  eq([o.page.mut, o.page.an, o.page.home], [1, 1, 1], 'pindah halaman dihitung, tetap di halaman tidak');
+  openNew({ type: 'exp', acc: S.wallets[0].id }); ui.flow.cat = S.cats.find((c) => c.t === 'exp').id; ui.flow.step = 3; ui.amt.expr = '12000'; renderSheet(); renderSheet();
+  eq(kcGet().sheet.flow, 1, 'sheet dihitung sekali per buka');
+  A.fsave(); o = kcGet();
+  eq(o.done['catat-keluar'], 1, 'simpan berhasil dihitung');
+  openNew({ type: 'exp' }); closeSheet(); eq(kcGet().done['catat-keluar'], 1, 'batal tidak dihitung');
+  openPay(S.cards[0].id); ui.amt.expr = '1000'; A['p-save'](); eq(kcGet().done['bayar-kartu'], 1);
+  openForm('wallet'); closeSheet(); eq(kcGet().sheet['form-wallet'], 1);
+  ui.kcDeep = 0; window.scrollTo(0, innerHeight * 3); window.dispatchEvent(new Event('scroll'));
+  ok(!ui.sheet && (kcGet().deep.home || 0) <= 1, 'geser jauh paling banyak sekali per kunjungan');
+  ok(!JSON.stringify(S).includes('penniq.kc'), 'tidak masuk data/cadangan');
+  ui.view = 'set'; ui.setSec = 'ekspor'; render();
+  const txt = document.querySelector('.kc').textContent;
+  ok(/Beranda/.test(txt) && /Catat pengeluaran/.test(txt) && /Bayar kartu/.test(txt), 'rincian menampilkan halaman dan simpan');
+  ui.setSec = null; ui.view = 'home'; render(); window.scrollTo(0, 0);
+});
+
+/* ============ Beranda Fase 2: tab Dompet / Kartu / Anggaran / Mutasi ============ */
+t('beranda: blok selain grafik & aksi jadi tab, tab diingat di perangkat, bukan di data', () => {
+  fresh(); safeStorage.del('penniq.bt'); ui.hmTab = ''; ui.view = 'home'; render();
+  const tabs = () => [...document.querySelectorAll('.hm-tabs [role=tab]')];
+  eq(tabs().map((b) => b.dataset.arg), ['wallets', 'cards', 'budget', 'tx'], 'urutan bawaan: Dompet dulu');
+  eq(tabs().filter((b) => b.getAttribute('aria-selected') === 'true').map((b) => b.dataset.arg), ['wallets'], 'Dompet terbuka bawaan');
+  ok(document.querySelector('#hmp .wg') && !document.querySelector('#hmp .wl'), 'hanya isi tab Dompet yang tampil');
+  ok(document.querySelector('#chart') && document.querySelector('.acts'), 'grafik dan aksi tetap di atas');
+  ok(!document.querySelector('.split.sub'), 'Total aset/Tagihan pindah ke tab');
+  ok(/Rp/.test(document.querySelector('#hmt-cards small').textContent), 'tab Kartu menampilkan tagihan');
+  A['hm-tab'](tabs()[1], 'cards');
+  ok(document.querySelector('#hmp .blk-h') && /Kartu kredit/.test(document.querySelector('#hmp').textContent), 'tab Kartu tampil');
+  eq(safeStorage.get('penniq.bt'), 'cards', 'diingat');
+  ok(!JSON.stringify(S).includes('penniq.bt') && !('hmTab' in S.settings), 'tidak masuk data/cadangan');
+  ui.hmTab = ''; render(); eq(document.querySelector('[aria-selected=true]').dataset.arg, 'cards', 'dibuka lagi: tab terakhir');
+  S.settings.layout.find((b) => b.id === 'cards').on = false; render();
+  ok(!document.querySelector('#hmt-cards'), 'tab yang disembunyikan hilang');
+  eq(document.querySelector('[aria-selected=true]').dataset.arg, 'wallets', 'jatuh ke tab pertama yang tampil');
+  S.settings.privacy = true; render(); ok(!/\d/.test(document.querySelector('#hmt-wallets small').textContent), 'mode privasi menyembunyikan angka tab');
+  S.settings.privacy = false;
+  S.settings.layout.forEach((b) => { b.on = ['chart', 'wallets'].includes(b.id); }); render();
+  ok(!document.querySelector('.hm-tabs') && document.querySelector('.wsum') && document.querySelector('.split.sub'), 'satu bagian saja: tanpa tab, tampilan lama');
+  safeStorage.del('penniq.bt'); ui.hmTab = '';
+});
+
+t('beranda: panah kiri/kanan pindah tab', () => {
+  fresh(); safeStorage.del('penniq.bt'); ui.hmTab = ''; ui.view = 'home'; render();
+  const cur = () => document.querySelector('[aria-selected=true]');
+  cur().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+  eq(cur().dataset.arg, 'cards'); eq(document.activeElement && document.activeElement.dataset.arg, 'cards', 'fokus ikut');
+  cur().dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true })); eq(cur().dataset.arg, 'wallets');
+  cur().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })); eq(cur().dataset.arg, 'tx', 'berputar');
+  safeStorage.del('penniq.bt'); ui.hmTab = '';
+});
+
+t('beranda: susunan lama yang belum diubah tampil Dompet dulu tanpa menulis data; diurutkan sendiri tetap dihormati', () => {
+  fresh(); safeStorage.del('penniq.bt'); safeStorage.del('penniq.lo'); ui.hmTab = ''; ui.view = 'home';
+  const old = ['chart', 'actions', 'cards', 'wallets', 'budget', 'tx'];
+  S.settings.layout = old.map((id) => ({ id, on: true })); render();
+  const tabs = () => [...document.querySelectorAll('.hm-tabs [role=tab]')].map((b) => b.dataset.arg);
+  eq(tabs(), ['wallets', 'cards', 'budget', 'tx'], 'tampil urutan baru');
+  eq(S.settings.layout.map((b) => b.id), old, 'data tidak diubah');
+  ui.view = 'set'; ui.setSec = 'layout'; render();
+  A.ldown(null, null, 'tx');
+  eq(S.settings.layout.map((b) => b.id), ['chart', 'actions', 'wallets', 'cards', 'budget', 'tx'], 'turun di posisi terakhir: urutan baru disimpan, tidak bergeser');
+  A.lup(null, null, 'cards');
+  eq(S.settings.layout.map((b) => b.id), ['chart', 'actions', 'cards', 'wallets', 'budget', 'tx'], 'pengguna sengaja menaruh Kartu dulu');
+  ui.view = 'home'; render();
+  eq(tabs(), ['cards', 'wallets', 'budget', 'tx'], 'urutan pilihan pengguna dihormati');
+  ok(!JSON.stringify(S).includes('penniq.lo'), 'penanda hanya di perangkat');
+  ui.setSec = null; safeStorage.del('penniq.bt'); safeStorage.del('penniq.lo'); ui.hmTab = '';
+});
+
+t('transaksi: Filter membuka pilihan, filter aktif tampil sebagai label yang bisa dihapus', () => {
+  fresh({ tx: [tx({ t: 'exp', amt: 20000, acc: 'w1', cat: 'k1', d: '2026-11-17' }), tx({ t: 'exp', amt: 15000, acc: 'w1', cat: 'k1', d: '2026-11-16' }), tx({ t: 'inc', amt: 500000, acc: 'w2', cat: 'k2', d: '2026-11-15' }), tx({ t: 'exp', amt: 7000, acc: 'w2', cat: 'k1', d: '2026-11-14' })] }); ui.view = 'mut'; ui.mutF = 'all'; ui.mutFO = false; ui.mutS = false; ui.mutQ = ''; render();
+  ok(!document.querySelector('#mutfl'), 'pilihan filter tertutup bawaan');
+  eq(document.querySelector('.mfb').getAttribute('aria-expanded'), 'false');
+  A.mutfo(); ok(document.querySelector('#mutfl .chip'), 'pilihan terbuka');
+  A.mutf(document.querySelector('#mutfl [data-arg=exp]'), 'exp');
+  ok(!document.querySelector('#mutfl'), 'pilihan menutup setelah memilih');
+  ok(/Keluar/.test(document.querySelector('.mfa').textContent), 'label filter aktif');
+  ok([...document.querySelectorAll('#mutBody .tr2 .lr b')].every((b) => /−/.test(b.textContent)), 'hanya pengeluaran');
+  A.mutf(document.querySelector('.mfx'), 'all'); ok(!document.querySelector('.mfa'), 'label hilang setelah dihapus');
+});
+
+t('transaksi: semua hari terbuka, judul hari bukan tombol, kartu bulan berisi deret bulan dan Selisih', () => {
+  fresh({ tx: [tx({ t: 'exp', amt: 20000, acc: 'w1', cat: 'k1', d: '2026-11-17' }), tx({ t: 'exp', amt: 15000, acc: 'w1', cat: 'k1', d: '2026-11-16' }), tx({ t: 'inc', amt: 500000, acc: 'w2', cat: 'k2', d: '2026-11-15' }), tx({ t: 'exp', amt: 7000, acc: 'w2', cat: 'k1', d: '2026-11-14' })] }); ui.view = 'mut'; ui.mutF = 'all'; ui.mutFO = false; ui.mutQ = ''; ui.mutS = false; render();
+  const days = [...document.querySelectorAll('#mutBody .md')];
+  eq(days.length, 4, 'empat hari'); ok( days.every((d) => d.classList.contains('open') && d.querySelector('.tr2')), 'semua hari menampilkan transaksinya');
+  ok(!document.querySelector('#mutBody .md button.dh3') && document.querySelector('#mutBody h3.dhs'), 'judul hari = h3');
+  ok(document.querySelector('.mhero #mtabs .mm.on') && document.querySelector('.mhero .msum3'), 'deret bulan + Selisih di satu kartu');
+  const b = document.querySelector('.msum3'); A.msumt(b);
+  ok(document.querySelector('#msd').classList.contains('open') && b.getAttribute('aria-expanded') === 'true', 'rincian masuk/keluar terbuka');
+  A.msumt(b); ui.msumO = false;
+  S.settings.privacy = true; render(); ok(!/\d/.test(document.querySelector('.msum3 .ms-v').textContent), 'mode privasi menyembunyikan Selisih');
+  S.settings.privacy = false;
+  A.muts(); const q = document.querySelector('#mutq'); q.value = 'zzzz-tidak-ada'; q.dispatchEvent(new Event('input', { bubbles: true }));
+  ok(document.querySelector('#mtabs .mm.on'), 'deret bulan tetap ada setelah mencari');
+  ok(/Tidak ada transaksi/.test(document.querySelector('#mutBody').textContent), 'hasil cari kosong');
+  A.muts(); render();
+});
+
+t('transaksi: ketuk batang hari → daftar melompat ke hari itu; hari dengan rencana membuka panel', () => {
+  fresh({ tx: [tx({ t: 'exp', amt: 20000, acc: 'w1', cat: 'k1', d: '2026-11-17' }), tx({ t: 'exp', amt: 15000, acc: 'w1', cat: 'k1', d: '2026-11-16' }), tx({ t: 'inc', amt: 500000, acc: 'w2', cat: 'k2', d: '2026-11-15' }), tx({ t: 'exp', amt: 7000, acc: 'w2', cat: 'k1', d: '2026-11-14' })] }); ui.view = 'mut'; ui.mutF = 'all'; ui.mutQ = ''; ui.mutS = false; ui.mutSel = ''; ui.calFull = false; render();
+  const bars = [...document.querySelectorAll('.cbars .cd.has')];
+  const jump = bars.find((b) => document.getElementById('md-' + b.dataset.arg) && !planFor(b.dataset.arg).length);
+  ok(jump, 'ada hari bertransaksi tanpa rencana');
+  A.mutcal(jump, jump.dataset.arg);
+  eq(ui.mutSel, '', 'tidak membuka panel');
+  ok(document.getElementById('md-' + jump.dataset.arg).classList.contains('flash'), 'judul hari disorot');
+  ok(jump.classList.contains('sel'), 'batang terpilih ditandai');
+  const plan = bars.find((b) => planFor(b.dataset.arg).length);
+  if (plan) { A.mutcal(plan, plan.dataset.arg); eq(ui.mutSel, plan.dataset.arg, 'hari dengan rencana: panel terbuka'); A.mutcalx(); }
 });
 
 const smoke = [];
