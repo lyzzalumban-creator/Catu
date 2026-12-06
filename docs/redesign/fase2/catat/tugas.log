@@ -1,0 +1,32 @@
+320 | catat-kartu | ketuk | 9 | geser | 0px/0x | kecil | 0 | berhasil | true |  | 
+   tombol + → Pengeluaran → pilih kartu di deret akun → kategori Belanja → sub-kategori (pertama) → angka 4 → angka 5 → angka 000 → Simpan
+320 | cari-saldo | ketuk | 0 | geser | 376px/1x | kecil | 0 | berhasil | true |  | 
+   baca baris "Bank DigitalCashback & freelanceRp 749.500" di y=786 (geser 376px)
+320 | cari-saldo-mirip | ketuk | 0 | geser | 484px/1x | kecil | 0 | berhasil | true |  | 
+   baca baris "BCAutamaRp 120.000" di y=894 (geser 484px)
+320 | bayar-tagihan | ketuk | 4 | geser | 10px/1x | kecil | 2 | berhasil | true |  | 
+   tombol Bayar di Beranda (geser 10px) → pilih kartu Travel Miles [147×34] → chip Tagihan (nominal kosong setelah ganti kartu) [72×34] → Bayar
+390 | catat-kartu | ketuk | 9 | geser | 0px/0x | kecil | 0 | berhasil | true |  | 
+   tombol + → Pengeluaran → pilih kartu di deret akun → kategori Belanja → sub-kategori (pertama) → angka 4 → angka 5 → angka 000 → Simpan
+390 | cari-saldo | ketuk | 0 | geser | 9px/1x | kecil | 0 | berhasil | true |  | 
+   baca baris "Bank DigitalCashback & freelanceRp 749.500" di y=695 (geser 9px)
+390 | cari-saldo-mirip | ketuk | 0 | geser | 89px/1x | kecil | 0 | berhasil | true |  | 
+   baca baris "BCAutamaRp 120.000" di y=775 (geser 89px)
+390 | bayar-tagihan | ketuk | 4 | geser | 0px/0x | kecil | 2 | berhasil | true |  | 
+   tombol Bayar di Beranda → pilih kartu Travel Miles [147×34] → chip Tagihan (nominal kosong setelah ganti kartu) [72×34] → Bayar
+430 | catat-kartu | ketuk | 9 | geser | 0px/0x | kecil | 0 | berhasil | true |  | 
+   tombol + → Pengeluaran → pilih kartu di deret akun → kategori Belanja → sub-kategori (pertama) → angka 4 → angka 5 → angka 000 → Simpan
+430 | cari-saldo | ketuk | 0 | geser | 0px/0x | kecil | 0 | berhasil | true |  | 
+   baca baris "Bank DigitalCashback & freelanceRp 749.500" di y=697
+430 | cari-saldo-mirip | ketuk | 0 | geser | 0px/0x | kecil | 0 | berhasil | true |  | 
+   baca baris "BCAutamaRp 120.000" di y=777
+430 | bayar-tagihan | ketuk | 4 | geser | 0px/0x | kecil | 2 | berhasil | true |  | 
+   tombol Bayar di Beranda → pilih kartu Travel Miles [147×34] → chip Tagihan (nominal kosong setelah ganti kartu) [72×34] → Bayar
+390-zoom200 | catat-kartu | ketuk | 9 | geser | 0px/0x | kecil | 0 | berhasil | true |  | 
+   tombol + → Pengeluaran → pilih kartu di deret akun → kategori Belanja → sub-kategori (pertama) → angka 4 → angka 5 → angka 000 → Simpan
+390-zoom200 | cari-saldo | ketuk | 0 | geser | 870px/1x | kecil | 0 | berhasil | true |  | 
+   baca baris "Bank DigitalCashback & freelanceRp 749.500" di y=1142 (geser 870px)
+390-zoom200 | cari-saldo-mirip | ketuk | 0 | geser | 1129px/1x | kecil | 0 | berhasil | true |  | 
+   baca baris "BCAutamaRp 120.000" di y=1401 (geser 1129px)
+390-zoom200 | bayar-tagihan | ketuk | 4 | geser | 209px/1x | kecil | 2 | berhasil | true |  | 
+   tombol Bayar di Beranda (geser 209px) → pilih kartu Travel Miles [147×34] → chip Tagihan (nominal kosong setelah ganti kartu) [72×34] → Bayar

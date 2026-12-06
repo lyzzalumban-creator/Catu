@@ -1,0 +1,101 @@
+galat JS 0 []
+320 | contoh | beranda | baris 0/21 y1 560 geser 1750 r8 662 | kecil | 1/62 | axe | - | min | 7.08 | luap | false
+320 | contoh | transaksi | baris 4/24 y1 264 geser 1086 r8 183 | kecil | 0/46 | axe | - | min | 5.61 | luap | false
+320 | contoh | analitik | baris 0/10 y1 723 geser 729 r8 792 | kecil | 0/22 | axe | - | min | 6.42 | luap | false
+320 | contoh | kelola | baris 5/6 y1 127 geser 157 r8 null | kecil | 0/13 | axe | - | min | 7.04 | luap | false
+320 | contoh | atur | baris 4/7 y1 127 geser 333 r8 null | kecil | 0/14 | axe | - | min | 7.04 | luap | false
+320 | contoh | catat-1 | panel 528 isi 760 geser 232 simpan null (null) | kecil | 0/24 | axe | - | min | 7.32 | luap | false
+320 | contoh | catat-3 | panel 468 isi 468 geser 0 simpan true (0) | kecil | 0/23 | axe | - | min | 10.92 | luap | false
+320 | contoh | bayar-kartu | panel 528 isi 684 geser 156 simpan true (0) | kecil | 9/28 | axe | - | min | 6.68 | luap | false
+320 | contoh | transfer | panel 528 isi 656 geser 128 simpan true (0) | kecil | 8/29 | axe | - | min | 10.92 | luap | false
+320 | contoh | gestun | panel 528 isi 1125 geser 597 simpan true (0) | kecil | 14/35 | axe | - | min | 7.32 | luap | false
+320 | contoh | detail-dompet | panel 528 isi 3998 geser 3470 simpan null (null) | kecil | 3/44 | axe | - | min | 14.22 | luap | false
+320 | contoh | detail-kartu | panel 528 isi 3957 geser 3429 simpan null (null) | kecil | 4/41 | axe | - | min | 6.77 | luap | false
+320 | contoh | form-dompet | panel 528 isi 1118 geser 590 simpan false (570) | kecil | 58/62 | axe | - | min | 8.58 | luap | false
+320 | contoh | form-kartu | panel 528 isi 1278 geser 750 simpan false (730) | kecil | 19/22 | axe | - | min | 16.88 | luap | false
+320 | contoh | cadangan | panel 401 isi 401 geser 0 simpan true (0) | kecil | 0/3 | axe | - | min | 14.22 | luap | false
+320 | kosong | beranda | baris 0/1 y1 560 geser 321 r8 null | kecil | 1/26 | axe | - | min | 3.54 | luap | false
+320 | kosong | transaksi | baris 0/0 y1 null geser 0 r8 null | kecil | 0/18 | axe | - | min | 7.04 | luap | false
+320 | kosong | analitik | baris 0/0 y1 null geser 374 r8 null | kecil | 0/17 | axe | - | min | 6.42 | luap | false
+320 | kosong | kelola | baris 5/6 y1 127 geser 157 r8 null | kecil | 0/13 | axe | - | min | 7.04 | luap | false
+320 | kosong | atur | baris 4/7 y1 127 geser 333 r8 null | kecil | 0/14 | axe | - | min | 7.04 | luap | false
+320 | kosong | catat-1 | panel 196 isi 196 geser 0 simpan null (null) | kecil | 0/3 | axe | - | min | 14.22 | luap | false
+320 | kosong | catat-3 | panel 438 isi 438 geser 0 simpan true (0) | kecil | 0/23 | axe | - | min | 10.92 | luap | false
+320 | kosong | form-dompet | panel 528 isi 1118 geser 590 simpan false (570) | kecil | 58/62 | axe | - | min | 8.58 | luap | false
+320 | kosong | form-kartu | panel 528 isi 1278 geser 750 simpan false (730) | kecil | 19/22 | axe | - | min | 16.88 | luap | false
+320 | kosong | cadangan | panel 401 isi 401 geser 0 simpan true (0) | kecil | 0/3 | axe | - | min | 14.22 | luap | false
+390 | contoh | beranda | baris 3/21 y1 500 geser 1283 r8 264 | kecil | 1/62 | axe | - | min | 7.08 | luap | false
+390 | contoh | transaksi | baris 9/24 y1 264 geser 810 r8 0 | kecil | 0/48 | axe | - | min | 5.61 | luap | false
+390 | contoh | analitik | baris 1/10 y1 665 geser 395 r8 459 | kecil | 0/22 | axe | - | min | 6.42 | luap | false
+390 | contoh | kelola | baris 6/6 y1 127 geser 0 r8 null | kecil | 0/13 | axe | - | min | 7.04 | luap | false
+390 | contoh | atur | baris 7/7 y1 127 geser 16 r8 null | kecil | 0/14 | axe | - | min | 7.04 | luap | false
+390 | contoh | catat-1 | panel 778 isi 778 geser 0 simpan null (null) | kecil | 0/24 | axe | - | min | 7.32 | luap | false
+390 | contoh | catat-3 | panel 588 isi 588 geser 0 simpan true (0) | kecil | 0/23 | axe | - | min | 10.92 | luap | false
+390 | contoh | bayar-kartu | panel 734 isi 734 geser 0 simpan true (0) | kecil | 8/28 | axe | - | min | 6.68 | luap | false
+390 | contoh | transfer | panel 706 isi 706 geser 0 simpan true (0) | kecil | 6/29 | axe | - | min | 10.92 | luap | false
+390 | contoh | gestun | panel 785 isi 1156 geser 371 simpan true (0) | kecil | 13/35 | axe | - | min | 7.32 | luap | false
+390 | contoh | detail-dompet | panel 785 isi 4002 geser 3217 simpan null (null) | kecil | 3/44 | axe | - | min | 14.22 | luap | false
+390 | contoh | detail-kartu | panel 785 isi 3977 geser 3192 simpan null (null) | kecil | 4/41 | axe | - | min | 6.77 | luap | false
+390 | contoh | form-dompet | panel 785 isi 1136 geser 351 simpan false (331) | kecil | 58/62 | axe | - | min | 8.58 | luap | false
+390 | contoh | form-kartu | panel 785 isi 1253 geser 468 simpan false (448) | kecil | 19/22 | axe | - | min | 16.88 | luap | false
+390 | contoh | cadangan | panel 401 isi 401 geser 0 simpan true (0) | kecil | 0/3 | axe | - | min | 14.22 | luap | false
+390 | kosong | beranda | baris 1/1 y1 500 geser 0 r8 null | kecil | 1/26 | axe | - | min | 3.61 | luap | false
+390 | kosong | transaksi | baris 0/0 y1 null geser 0 r8 null | kecil | 0/18 | axe | - | min | 7.04 | luap | false
+390 | kosong | analitik | baris 0/0 y1 null geser 40 r8 null | kecil | 0/17 | axe | - | min | 6.42 | luap | false
+390 | kosong | kelola | baris 6/6 y1 127 geser 0 r8 null | kecil | 0/13 | axe | - | min | 7.04 | luap | false
+390 | kosong | atur | baris 7/7 y1 127 geser 16 r8 null | kecil | 0/14 | axe | - | min | 7.04 | luap | false
+390 | kosong | catat-1 | panel 185 isi 185 geser 0 simpan null (null) | kecil | 0/3 | axe | - | min | 14.22 | luap | false
+390 | kosong | catat-3 | panel 551 isi 551 geser 0 simpan true (0) | kecil | 0/23 | axe | - | min | 10.92 | luap | false
+390 | kosong | form-dompet | panel 785 isi 1136 geser 351 simpan false (331) | kecil | 58/62 | axe | - | min | 8.58 | luap | false
+390 | kosong | form-kartu | panel 785 isi 1253 geser 468 simpan false (448) | kecil | 19/22 | axe | - | min | 16.88 | luap | false
+390 | kosong | cadangan | panel 401 isi 401 geser 0 simpan true (0) | kecil | 0/3 | axe | - | min | 14.22 | luap | false
+430 | contoh | beranda | baris 5/21 y1 502 geser 1197 r8 179 | kecil | 1/62 | axe | - | min | 7.08 | luap | false
+430 | contoh | transaksi | baris 11/24 y1 264 geser 722 r8 0 | kecil | 0/48 | axe | - | min | 5.61 | luap | false
+430 | contoh | analitik | baris 3/10 y1 665 geser 307 r8 371 | kecil | 0/22 | axe | - | min | 6.42 | luap | false
+430 | contoh | kelola | baris 6/6 y1 127 geser 0 r8 null | kecil | 0/13 | axe | - | min | 7.04 | luap | false
+430 | contoh | atur | baris 7/7 y1 127 geser 0 r8 null | kecil | 0/14 | axe | - | min | 7.04 | luap | false
+430 | contoh | catat-1 | panel 778 isi 778 geser 0 simpan null (null) | kecil | 0/24 | axe | - | min | 7.32 | luap | false
+430 | contoh | catat-3 | panel 588 isi 588 geser 0 simpan true (0) | kecil | 0/23 | axe | - | min | 10.92 | luap | false
+430 | contoh | bayar-kartu | panel 734 isi 734 geser 0 simpan true (0) | kecil | 8/28 | axe | - | min | 6.68 | luap | false
+430 | contoh | transfer | panel 706 isi 706 geser 0 simpan true (0) | kecil | 6/29 | axe | - | min | 10.92 | luap | false
+430 | contoh | gestun | panel 867 isi 1156 geser 289 simpan true (0) | kecil | 13/35 | axe | - | min | 7.32 | luap | false
+430 | contoh | detail-dompet | panel 867 isi 4005 geser 3138 simpan null (null) | kecil | 3/44 | axe | - | min | 14.22 | luap | false
+430 | contoh | detail-kartu | panel 867 isi 3964 geser 3097 simpan null (null) | kecil | 4/41 | axe | - | min | 6.77 | luap | false
+430 | contoh | form-dompet | panel 867 isi 1138 geser 271 simpan false (252) | kecil | 58/62 | axe | - | min | 8.58 | luap | false
+430 | contoh | form-kartu | panel 867 isi 1236 geser 369 simpan false (349) | kecil | 19/22 | axe | - | min | 16.88 | luap | false
+430 | contoh | cadangan | panel 401 isi 401 geser 0 simpan true (0) | kecil | 0/3 | axe | - | min | 14.22 | luap | false
+430 | kosong | beranda | baris 1/1 y1 502 geser 0 r8 null | kecil | 1/26 | axe | - | min | 3.54 | luap | false
+430 | kosong | transaksi | baris 0/0 y1 null geser 0 r8 null | kecil | 0/18 | axe | - | min | 7.04 | luap | false
+430 | kosong | analitik | baris 0/0 y1 null geser 0 r8 null | kecil | 0/17 | axe | - | min | 6.42 | luap | false
+430 | kosong | kelola | baris 6/6 y1 127 geser 0 r8 null | kecil | 0/13 | axe | - | min | 7.04 | luap | false
+430 | kosong | atur | baris 7/7 y1 127 geser 0 r8 null | kecil | 0/14 | axe | - | min | 7.04 | luap | false
+430 | kosong | catat-1 | panel 185 isi 185 geser 0 simpan null (null) | kecil | 0/3 | axe | - | min |  | luap | false
+430 | kosong | catat-3 | panel 551 isi 551 geser 0 simpan true (0) | kecil | 0/23 | axe | - | min | 10.92 | luap | false
+430 | kosong | form-dompet | panel 867 isi 1138 geser 271 simpan false (252) | kecil | 58/62 | axe | - | min | 8.58 | luap | false
+430 | kosong | form-kartu | panel 867 isi 1236 geser 369 simpan false (349) | kecil | 19/22 | axe | - | min | 16.88 | luap | false
+430 | kosong | cadangan | panel 401 isi 401 geser 0 simpan true (0) | kecil | 0/3 | axe | - | min | 16.88 | luap | false
+390-zoom200 | contoh | beranda | baris 0/21 y1 673 geser 3259 r8 1400 | kecil | 6/61 | axe | - | min | 7.08 | luap | false
+390-zoom200 | contoh | transaksi | baris 0/24 y1 351 geser 1391 r8 426 | kecil | 8/43 | axe | - | min | 5.61 | luap | false
+390-zoom200 | contoh | analitik | baris 0/10 y1 948 geser 1128 r8 1283 | kecil | 5/21 | axe | - | min | 6.42 | luap | false
+390-zoom200 | contoh | kelola | baris 3/6 y1 127 geser 315 r8 null | kecil | 5/12 | axe | - | min | 7.04 | luap | false
+390-zoom200 | contoh | atur | baris 1/7 y1 127 geser 858 r8 null | kecil | 5/13 | axe | - | min | 7.04 | luap | false
+390-zoom200 | contoh | catat-1 | panel 392 isi 990 geser 598 simpan null (null) | kecil | 0/24 | axe | - | min | 8.51 | luap | false
+390-zoom200 | contoh | catat-3 | panel 389 isi 389 geser 0 simpan true (0) | kecil | 0/23 | axe | - | min | 14.22 | luap | false
+390-zoom200 | contoh | bayar-kartu | panel 392 isi 680 geser 288 simpan true (0) | kecil | 25/28 | axe | - | min | 6.68 | luap | false
+390-zoom200 | contoh | transfer | panel 392 isi 633 geser 241 simpan true (0) | kecil | 24/29 | axe | - | min | 10.92 | luap | false
+390-zoom200 | contoh | gestun | panel 392 isi 1235 geser 843 simpan true (0) | kecil | 30/35 | axe | - | min | 7.32 | luap | true
+390-zoom200 | contoh | detail-dompet | panel 392 isi 4034 geser 3642 simpan null (null) | kecil | 0/44 | axe | - | min | 14.22 | luap | false
+390-zoom200 | contoh | detail-kartu | panel 392 isi 3926 geser 3534 simpan null (null) | kecil | 0/41 | axe | - | min | 14.22 | luap | true
+390-zoom200 | contoh | form-dompet | panel 392 isi 1471 geser 1079 simpan false (1058) | kecil | 59/62 | axe | - | min | 8.58 | luap | false
+390-zoom200 | contoh | form-kartu | panel 392 isi 1366 geser 974 simpan false (954) | kecil | 19/22 | axe | - | min | 16.88 | luap | false
+390-zoom200 | contoh | cadangan | panel 392 isi 434 geser 42 simpan false (21) | kecil | 0/3 | axe | - | min | 14.22 | luap | false
+390-zoom200 | kosong | beranda | baris 0/1 y1 656 geser 716 r8 null | kecil | 6/25 | axe | - | min | 3.54 | luap | false
+390-zoom200 | kosong | transaksi | baris 0/0 y1 null geser 190 r8 null | kecil | 5/17 | axe | - | min | 7.04 | luap | false
+390-zoom200 | kosong | analitik | baris 0/0 y1 null geser 764 r8 null | kecil | 5/16 | axe | - | min | 6.42 | luap | false
+390-zoom200 | kosong | kelola | baris 2/6 y1 127 geser 368 r8 null | kecil | 5/12 | axe | - | min | 7.04 | luap | false
+390-zoom200 | kosong | atur | baris 1/7 y1 127 geser 858 r8 null | kecil | 5/13 | axe | - | min | 7.04 | luap | false
+390-zoom200 | kosong | catat-1 | panel 187 isi 187 geser 0 simpan null (null) | kecil | 0/3 | axe | - | min | 14.22 | luap | false
+390-zoom200 | kosong | catat-3 | panel 389 isi 389 geser 0 simpan true (0) | kecil | 0/23 | axe | - | min | 14.22 | luap | false
+390-zoom200 | kosong | form-dompet | panel 392 isi 1471 geser 1079 simpan false (1058) | kecil | 59/62 | axe | - | min | 8.58 | luap | false
+390-zoom200 | kosong | form-kartu | panel 392 isi 1366 geser 974 simpan false (954) | kecil | 19/22 | axe | - | min | 16.88 | luap | false
+390-zoom200 | kosong | cadangan | panel 392 isi 434 geser 42 simpan false (21) | kecil | 0/3 | axe | - | min | 14.22 | luap | false

@@ -1794,7 +1794,7 @@ button.c-row:active{background:var(--wash-1)}
 #sheet .warn:empty{display:none}
 @media (max-height:640px){.pad{--kh:44px}}
 @media (max-width:299px){
-  .panel{padding-left:var(--sp-2);padding-right:var(--sp-2)}
+  .panel.flow{padding-left:var(--sp-2);padding-right:var(--sp-2)}
   .ach-r{margin-left:calc(-1 * var(--sp-2));margin-right:calc(-1 * var(--sp-2));padding-left:var(--sp-2);padding-right:var(--sp-2)}
   .pad{padding:0;gap:2px;background:transparent}
   .pad-n,.pad-o{gap:2px}
@@ -1817,7 +1817,7 @@ button.c-row:active{background:var(--wash-1)}
   .f3-top>h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .f3-top>.sel2{grid-column:2;grid-row:1}
   .disp .bsb{width:var(--hit);height:var(--hit)}
-  #sheet .handle{padding:var(--sp-2) 0 var(--sp-1)}
+  #sheet .flow>.handle{padding:var(--sp-2) 0 var(--sp-1)}
   #sheet .warn{margin:0 0 var(--sp-1)}
   .fmore{margin-bottom:var(--sp-1)}
   .pad{margin-bottom:var(--sp-2)}
@@ -1833,15 +1833,15 @@ button.c-row:active{background:var(--wash-1)}
 #sheet .disp .res:empty{display:none}
 #fmoreX input,#sheet .ins-in input{min-height:var(--hit)}
 @media (max-width:299px){
-  #sheet .handle{display:none}
-  #sheet .panel{padding-bottom:var(--sp-2)}
+  #sheet .flow>.handle{display:none}
+  #sheet .panel.flow{padding-bottom:var(--sp-2)}
   #sheet .f3-top{margin-top:var(--sp-2)}
   #sheet .warn.info{display:none}
   #sheet .pad{margin-bottom:var(--sp-1)}
   #sheet .svb{margin-top:var(--sp-1)}
 }
 @media (max-width:299px){
-  #sheet .panel{padding-left:6px;padding-right:6px}
+  #sheet .panel.flow{padding-left:6px;padding-right:6px}
   #sheet .f3-top{gap:2px;margin-top:var(--sp-1)}
   .f3-top .sel2{gap:2px}
   #sheet .ins-in{grid-template-columns:1fr;display:grid}
