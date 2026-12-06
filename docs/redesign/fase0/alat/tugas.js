@@ -35,6 +35,8 @@ const TASKS=[
     await tap(p,'#fabBtn',st,'tombol +')&&await tap(p,'[data-action=fab-go][data-arg=exp]',st,'Pengeluaran');
     /* aplikasi mengingat akun terakhir dan langsung ke langkah kategori; kartu dipilih lewat tombol akun di langkah akhir */
     if(!st.fail&&await p.evaluate(()=>ui.flow.step===1))await tap(p,`#panel [data-action=facc][data-id=${card}]`,st,'pilih kartu');
+    /* sejak Fase 2 Catat: deret akun di layar kategori; pakai kalau kartunya ada di sana */
+    if(!st.fail&&await p.evaluate(c=>ui.flow.acc!==c,card)&&await p.locator(`#panel [data-action=facc2][data-id=${card}]`).count())await tap(p,`#panel [data-action=facc2][data-id=${card}]`,st,'pilih kartu di deret akun');
     if(!st.fail)await tap(p,'#panel [data-action=fcat][data-id=c_belanja]',st,'kategori Belanja');
     if(!st.fail&&await p.locator('[data-action=fsub]').count())await tap(p,'[data-action=fsub]',st,'sub-kategori (pertama)');
     if(!st.fail&&await p.evaluate(c=>ui.flow.acc!==c,card)){await tap(p,'#panel [data-action=fjump][data-arg="1"]',st,'ganti akun (akun terakhir terpilih otomatis)');if(!st.fail)await tap(p,`#panel [data-action=facc][data-id=${card}]`,st,'pilih kartu')}

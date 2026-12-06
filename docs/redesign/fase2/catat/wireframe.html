@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fase 2 · Catat transaksi · 3 arah wireframe</title>
+<style>
+:root{--ink:#1d1d1f;--mid:#6b6b73;--line:#c9c9cf;--fill:#ececf0;--fill2:#dcdce2;--acc:#4f7d12;--fold:#d33}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f7f7f9}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:20px;margin:36px 0 6px}
+p{margin:6px 0}
+.lead{color:var(--mid)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;min-width:90px;text-align:left;vertical-align:top}
+th{background:var(--fill)}
+.ok{color:#1f6f2b;font-weight:600}.no{color:#a32020;font-weight:600}
+.tw{overflow-x:auto;margin:12px 0}.tw table{margin:0}
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:22px;margin-top:18px}
+.dir{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.dir h3{margin:0 0 4px;font-size:18px}
+.dir .tag{display:inline-block;font-size:12px;font-weight:700;background:var(--ink);color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px}
+ul{margin:6px 0 10px;padding-left:20px}
+li{margin:2px 0}
+/* ponsel 390 lebar, digambar 300px (skala ≈0,77) */
+.ph{position:relative;width:300px;height:760px!important;margin:12px auto 8px;border:2px solid var(--ink);border-radius:22px;padding:8px;background:#fff;overflow:hidden}
+.fold{position:absolute;left:0;right:0;border-top:2px dashed var(--fold);z-index:3}
+.fold span{position:absolute;right:6px;top:-18px;font-size:11px;color:var(--fold);background:#fff;padding:0 3px}
+.dock{position:absolute;left:14px;right:14px;height:40px;border-radius:20px!important;border-radius:17px;background:var(--fill2);border:1px solid var(--line);z-index:2;display:flex;justify-content:space-around;align-items:center;font-size:9px;color:var(--mid)}
+.b{background:var(--fill);border-radius:8px;margin:0 0 3px;padding:4px 8px;font-size:11px;color:var(--ink);position:relative;min-height:40px;display:flex;flex-direction:column;justify-content:center}
+.b.row{flex-direction:row}
+.b.o{min-height:46px}.g3 .b{min-height:46px;align-items:center}
+.b.d{background:var(--fill2)}
+.b.o{background:#fff;border:1px dashed var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.big{font-size:20px;font-weight:700}
+.sm{font-size:10px;color:var(--mid)}
+.lbl{font-size:11px;font-weight:700;height:31px;align-items:flex-end;padding:0 2px 5px;margin:0;display:flex;justify-content:space-between}
+.lbl i{font-style:normal;font-weight:500;color:var(--mid)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}.chips span{background:var(--fill2);border-radius:9px;padding:1px 6px;font-size:9px}
+.chips span.on{background:var(--ink);color:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.spark{height:22px;background:linear-gradient(135deg,transparent 45%,var(--line) 46%,var(--line) 50%,transparent 51%);border-radius:4px}
+.chart{height:var(--h,90px);border-radius:6px;background:repeating-linear-gradient(0deg,var(--fill) 0 18px,#fff 18px 19px)}
+.bar{height:5px;border-radius:3px;background:var(--fill2);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.note{position:absolute;right:10px;background:#ffe9a8;color:#5a4300;font-size:9px;font-weight:700;border-radius:5px;padding:0 4px;z-index:4}
+.seg{height:37px;align-items:stretch;display:flex;background:var(--fill2);border-radius:10px;padding:3px;gap:3px}.seg span{flex:1;display:flex;align-items:center;justify-content:center;font-size:10px;border-radius:8px}.seg span.on{background:#fff;font-weight:700}
+.cards{height:58px;border-radius:8px;background:repeating-linear-gradient(180deg,var(--fill2) 0 14px,var(--fill) 14px 15px)}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:26px}
+.q ol{padding-left:20px}
+small.k{color:var(--mid)}
+.tx{min-height:43px}.dh{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--mid);padding:6px 4px 3px}
+.bars{display:flex;gap:6px;align-items:flex-end;height:34px;padding:0 4px}.bars i{flex:1;background:var(--fill2);border-radius:3px}
+.donut{width:var(--d,150px);height:var(--d,150px);border-radius:50%;margin:6px auto;background:conic-gradient(var(--ink) 0 53%,#888 53% 74%,#aaa 74% 86%,#c4c4ca 86% 96%,#ddd 96%);-webkit-mask:radial-gradient(circle,transparent 58%,#000 59%);mask:radial-gradient(circle,transparent 58%,#000 59%)}
+.stack{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px}.stack i{display:block;background:var(--ink)}.stack i:nth-child(2){background:#888}.stack i:nth-child(3){background:#aaa}.stack i:nth-child(4){background:#c4c4ca}.stack i:nth-child(5){background:#ddd}
+.line{height:var(--h,40px);border-radius:6px;background:linear-gradient(160deg,transparent 40%,var(--line) 41%,var(--line) 44%,transparent 45%),repeating-linear-gradient(0deg,var(--fill) 0 14px,#fff 14px 15px)}
+.tabs{display:flex;gap:4px;overflow:hidden;margin:0 0 4px}.tabs span{flex:none;background:var(--fill2);border-radius:10px;padding:0 9px;height:34px;display:flex;align-items:center;font-size:10px}.tabs span.on{background:var(--ink);color:#fff;font-weight:700}.tabs.fit span{flex:1;justify-content:center;padding:0 2px}
+.wr{min-height:46px}.gh{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--mid);padding:6px 4px 3px}
+.mi{min-height:50px}
+</style><style>
+.ph{height:650px!important}
+.sh{position:absolute;left:8px;right:8px;bottom:8px;top:auto;max-height:calc(100% - 40px);border:1.5px solid var(--ink);border-radius:16px 16px 10px 10px;background:#fff;padding:6px 7px;display:flex;flex-direction:column;gap:4px;z-index:4}
+.hd{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:13px;min-height:30px}
+.hd i{font-style:normal;display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--fill);align-items:center;justify-content:center;font-size:12px}
+.pill{display:flex;gap:4px}.pill span{flex:1;background:var(--fill);border-radius:9px;min-height:32px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600}
+.pill span.on{background:var(--ink);color:#fff}
+.strip{display:flex;gap:4px;overflow:hidden}.strip span{flex:none;background:var(--fill);border-radius:9px;min-height:32px;padding:0 8px;display:flex;align-items:center;font-size:10.5px}
+.strip span.on{background:var(--ink);color:#fff}.strip span.more{background:#fff;border:1px dashed var(--line)}
+.amt{font-size:26px;font-weight:800;padding:2px 4px;display:flex;justify-content:space-between;align-items:baseline}.amt small{font-size:11px;color:var(--mid);font-weight:500}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.pad span{background:var(--fill);border-radius:8px;min-height:34px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.pad span.op{background:var(--fill2)}
+.sv{background:var(--ink);color:#fff;border-radius:11px;min-height:36px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.ex{display:flex;gap:4px}.ex span{flex:1;border:1px dashed var(--line);border-radius:8px;min-height:30px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--mid)}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.cg span{background:var(--fill);border-radius:9px;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9.5px}
+.cg span b{display:block;width:20px;height:20px;border-radius:7px;background:var(--fill2);margin-bottom:2px}
+.cg span.on{outline:2px solid var(--ink)}
+.cap{font-size:10px;color:var(--mid);font-weight:600;padding:2px 2px 0}
+.bg{position:absolute;inset:8px;background:repeating-linear-gradient(0deg,#f2f2f5 0 26px,#fff 26px 28px);border-radius:14px;z-index:1}
+.flow{font-size:12.5px;background:#f2f2f5;border-radius:8px;padding:6px 8px;margin:6px 0}
+</style></head>
+<body><main>
+<h1>Fase 2 · putaran 5 · Catat transaksi</h1>
+<p class="lead">Tiga arah wireframe untuk dipilih (atau dicampur). Abu-abu, tanpa warna, supaya yang dinilai susunan dan urutannya. Ikon kategori, warna dompet, tema gelap, dan semua hitungan (anggaran, sisa limit, cicilan, kalkulator) tetap. Data: data contoh, layar 390.</p>
+<h2>Masalah yang mau diselesaikan</h2>
+<div class="tw"><table>
+<tr><th>Ukuran</th><th>Sekarang</th><th>Target Fase 0</th></tr>
+<tr><td>Catat belanja pakai kartu Rp45.000</td><td>10 ketukan (+ geser 360px untuk mencari kartu)</td><td>≤7 ketukan, 3 di antaranya angka</td></tr>
+<tr><td>Urutan</td><td>kategori → sub-kategori (wajib kalau ada) → nominal. Ganti akun: kembali ke daftar akun 1.234px</td><td>–</td></tr>
+<tr><td>Papan angka di layar 320</td><td>mulai di bawah layar, tertutup tombol Simpan: harus geser untuk mengetik</td><td>terlihat tanpa geser</td></tr>
+<tr><td>Papan angka di zoom 200%</td><td>tertutup Simpan; tombol angka 15–36px lebar</td><td>terlihat, ≥44px</td></tr>
+<tr><td>Isi layar nominal (390)</td><td>tinggi 791px: peringatan anggaran, nominal cepat, tanggal + catatan, Cicilan, Ulangi tiap bulan selalu tampil di atas papan angka</td><td>papan angka + Simpan selalu terlihat</td></tr>
+<tr><td>Target ketuk &lt;44px</td><td>tutup/kembali 36px, nominal cepat 34px, sakelar 32px, tenor 36px</td><td>0</td></tr>
+</table></div>
+<h2>Perbandingan cepat</h2>
+<p class="lead">Tiap gambar ponsel = layar 390×844 penuh (skala ≈0,77). Ketukan dihitung dari tombol ＋ sampai Simpan. "Biasa" = dompet terakhir, kategori yang sering dipakai, tanpa sub-kategori. Angka sebenarnya diukur setelah arah yang dipilih dibangun.</p>
+<div class="tw"><table>
+<tr><th></th><th>A · Angka dulu</th><th>B · Kategori dulu, ringkas</th><th>C · Satu layar</th></tr>
+<tr><td>Catat biasa Rp45.000</td><td class="ok">5–6 (kategori ditebak)</td><td>6</td><td>6</td></tr>
+<tr><td>Catat pakai kartu Rp45.000</td><td>8</td><td class="ok">7</td><td class="ok">7</td></tr>
+<tr><td>Layar yang dilewati</td><td>1 (kategori &amp; akun dibuka sebagai lembar kecil kalau diganti)</td><td>2: kategori+akun → nominal</td><td>1</td></tr>
+<tr><td>Sub-kategori</td><td>chip opsional di bawah kategori</td><td>chip opsional di layar nominal</td><td>chip opsional muncul setelah kategori dipilih</td></tr>
+<tr><td>Layar 320 / zoom 200%</td><td class="ok">aman: papan angka + 2 tombol di atas</td><td class="ok">aman: tiap layar satu tugas</td><td class="no">sesak: akun, kategori, dan papan angka berebut tempat; di zoom kategori jadi satu deret geser</td></tr>
+<tr><td>Perubahan buat kebiasaanmu</td><td>besar (urutan terbalik)</td><td class="ok">kecil (urutan tetap)</td><td>sedang</td></tr>
+<tr><td>Risiko utama</td><td>tebakan kategori salah dan tersimpan tanpa dicek</td><td>tetap 2 layar</td><td>kategori ke-9 dst. tersembunyi di "Semua"</td></tr>
+</table></div>
+<p class="lead">Sama di ketiga arah: papan angka dan Simpan selalu terlihat (320 dan zoom juga); tanggal, catatan, Cicilan, dan Ulangi dilipat ke satu baris "Hari ini · Catatan · Lainnya"; peringatan anggaran/limit jadi satu baris di bawah nominal; semua tombol ≥44px.</p>
+<div class="dirs">
+
+<section class="dir">
+<h3><span class="tag">A</span>Angka dulu</h3>
+<p>Tombol ＋ langsung membuka papan angka. Akun dan kategori sudah terisi tebakan (akun terakhir, kategori yang paling sering di jam ini), tinggal diperiksa. Deret kategori sering dipakai untuk mengganti dengan satu ketukan.</p>
+<div class="ph"><div class="bg"></div>
+<div class="sh" style="--t:60px">
+ <div class="hd"><span>Pengeluaran ▾</span><i>✕</i></div>
+ <div class="pill"><span>▣ Tunai ▾</span><span>◉ Makan ▾</span></div>
+ <div class="strip"><span class="on">Makan</span><span>Belanja</span><span>Transport</span><span>Tagihan</span><span class="more">Semua ›</span></div>
+ <div class="strip"><span>Sarapan</span><span>Makan siang</span><span>Kopi &amp; jajan</span><span class="more">tanpa sub</span></div>
+ <div class="amt"><span>Rp 45.000</span><small>⌫</small></div>
+ <div class="sm" style="padding:0 4px">Sisa anggaran Makan 1.465.000</div>
+ <div class="ex"><span>Hari ini ▾</span><span>Catatan</span><span>Lainnya ▾</span></div>
+ <div class="pad"><span>1</span><span>2</span><span>3</span><span class="op">÷</span><span>4</span><span>5</span><span>6</span><span class="op">×</span><span>7</span><span>8</span><span>9</span><span class="op">−</span><span>000</span><span>0</span><span>=</span><span class="op">+</span></div>
+ <div class="sv">Simpan · Rp 45.000</div>
+</div>
+
+</div>
+<div class="flow">Pakai kartu: ＋ → ◉ Belanja → ▣ akun → kartu → 4 5 000 → Simpan = <b>8</b></div>
+<b>Untung</b>
+<ul><li>Paling cepat kalau tebakannya benar: ＋ → angka → Simpan.</li><li>Satu layar; papan angka selalu di tempat yang sama.</li><li>Paling aman di 320 dan zoom.</li></ul>
+<b>Rugi</b>
+<ul><li>Urutan terbalik dari sekarang.</li><li>Kategori atau akun yang salah tebak bisa tersimpan tanpa sadar.</li><li>Ganti akun tetap 2 ketukan (lembar kecil).</li></ul>
+</section>
+
+<section class="dir">
+<h3><span class="tag">B</span>Kategori dulu, ringkas</h3>
+<p>Urutan tetap seperti sekarang, tapi lebih pendek. Layar pertama: deret akun di atas (terakhir dipakai dulu, lalu kartu) + kisi kategori. Ketuk kategori → langsung layar nominal; sub-kategori jadi chip opsional di sana.</p>
+<div class="ph"><div class="bg"></div>
+<div class="sh" style="--t:200px">
+ <div class="hd"><span>Catat · Pengeluaran ▾</span><i>✕</i></div>
+ <div class="cap">Dari</div>
+ <div class="strip"><span class="on">Tunai</span><span>Bank Utama</span><span>Kartu Gold ••1190</span><span class="more">Semua ›</span></div>
+ <div class="cap">Kategori</div>
+ <div class="cg"><span><b></b>Makan</span><span><b></b>Belanja</span><span><b></b>Transport</span><span><b></b>Tagihan</span><span><b></b>Rumah</span><span><b></b>Hiburan</span><span><b></b>Kesehatan</span><span><b></b>Pendidikan</span><span><b></b>Sosial</span><span><b></b>Admin</span><span><b></b>Lainnya</span></div>
+</div>
+
+</div>
+<div class="sm" style="text-align:center">↓ ketuk Makan</div>
+<div class="ph" style="height:650px"><div class="bg"></div>
+<div class="sh" style="--t:110px">
+ <div class="hd"><span>‹ Tunai · Makan</span><i>✕</i></div>
+ <div class="strip"><span>Sarapan</span><span>Makan siang</span><span>Kopi &amp; jajan</span><span class="more">tanpa sub</span></div>
+ <div class="amt"><span>Rp 45.000</span><small>⌫</small></div>
+ <div class="sm" style="padding:0 4px">Sisa anggaran Makan 1.465.000</div>
+ <div class="ex"><span>Hari ini ▾</span><span>Catatan</span><span>Lainnya ▾</span></div>
+ <div class="pad"><span>1</span><span>2</span><span>3</span><span class="op">÷</span><span>4</span><span>5</span><span>6</span><span class="op">×</span><span>7</span><span>8</span><span>9</span><span class="op">−</span><span>000</span><span>0</span><span>=</span><span class="op">+</span></div>
+ <div class="sv">Simpan · Rp 45.000</div>
+</div>
+
+</div>
+<div class="flow">Pakai kartu: ＋ → kartu → Belanja → 4 5 000 → Simpan = <b>7</b></div>
+<b>Untung</b>
+<ul><li>Urutan sama seperti sekarang, jadi tidak perlu belajar ulang.</li><li>Akun dipilih sebelum kategori dalam 1 ketukan.</li><li>Sub-kategori tidak lagi wajib.</li></ul>
+<b>Rugi</b>
+<ul><li>Tetap 2 layar.</li><li>Akun di luar 3 teratas butuh "Semua ›".</li></ul>
+</section>
+
+<section class="dir">
+<h3><span class="tag">C</span>Satu layar</h3>
+<p>Akun, kategori, nominal, dan Simpan di satu layar tanpa pindah halaman. Kategori jadi 8 tombol yang paling sering dipakai + "Semua". Sub-kategori muncul di bawahnya setelah kategori dipilih.</p>
+<div class="ph"><div class="bg"></div>
+<div class="sh" style="--t:40px">
+ <div class="hd"><span>Catat · Pengeluaran ▾</span><i>✕</i></div>
+ <div class="strip"><span class="on">Tunai</span><span>Bank Utama</span><span>Kartu Gold ••1190</span><span class="more">Semua ›</span></div>
+ <div class="cg"><span class="on"><b></b>Makan</span><span><b></b>Belanja</span><span><b></b>Transport</span><span><b></b>Tagihan</span><span><b></b>Rumah</span><span><b></b>Hiburan</span><span><b></b>Kesehatan</span><span style="background:#fff;border:1px dashed var(--line)">Semua ›</span></div>
+ <div class="strip"><span>Sarapan</span><span>Makan siang</span><span>Kopi &amp; jajan</span><span class="more">tanpa sub</span></div>
+ <div class="amt"><span>Rp 45.000</span><small>⌫</small></div>
+ <div class="ex"><span>Hari ini ▾</span><span>Catatan</span><span>Lainnya ▾</span></div>
+ <div class="pad"><span>1</span><span>2</span><span>3</span><span class="op">÷</span><span>4</span><span>5</span><span>6</span><span class="op">×</span><span>7</span><span>8</span><span>9</span><span class="op">−</span><span>000</span><span>0</span><span>=</span><span class="op">+</span></div>
+ <div class="sv">Simpan · Rp 45.000</div>
+</div>
+
+</div>
+<div class="flow">Pakai kartu: ＋ → kartu → Belanja → 4 5 000 → Simpan = <b>7</b></div>
+<b>Untung</b>
+<ul><li>Semua pilihan terlihat sekaligus; tidak ada tombol kembali.</li><li>Bisa mengubah apa saja dengan urutan bebas.</li></ul>
+<b>Rugi</b>
+<ul><li>Paling padat; di layar 320 dan zoom 200% kategori jadi satu deret geser dan papan angka lebih pendek.</li><li>3 kategori lainnya hanya lewat "Semua".</li></ul>
+</section>
+</div>
+<h2>Pertanyaan</h2>
+<ol>
+<li>Arah mana: A, B, atau C (atau campuran)?</li>
+<li>Saat mencatat, seberapa sering kamu ganti dompet/kartu dari yang terakhir dipakai?</li>
+<li>Sub-kategori: selalu kamu isi, kadang, atau jarang?</li>
+<li>Selain nominal, apa yang sering kamu pakai saat mencatat: tanggal lain, catatan, kalkulator (+−×÷), nominal cepat (50 rb, 100 rb…), Cicilan, Ulangi tiap bulan?</li>
+</ol>
+</main></body></html>

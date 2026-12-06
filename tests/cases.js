@@ -218,7 +218,32 @@ t('bawaan: Catat dari tombol + langsung ke pilih kategori dengan akun terakhir',
   ui.sheet = null;
   fresh();
   openNew({ type: 'exp' });
-  eq([ui.flow.step, ui.flow.acc], [1, ''], 'tanpa riwayat: mulai dari pilih akun');
+  eq([ui.flow.step, ui.flow.acc], [2, 'w1'], 'tanpa riwayat: layar kategori, akun pertama terpilih (deret akun ada di sana)');
+  ui.sheet = null;
+});
+t('catat B: deret akun di layar kategori, Lainnya terlipat, sub-kategori tetap dipilih', () => {
+  fresh({ tx: [tx({ t: 'exp', acc: 'w2', amt: 1, cat: 'k1' }), tx({ t: 'exp', acc: 'w2', amt: 1, cat: 'k1' }), tx({ t: 'exp', acc: 'w1', amt: 1, cat: 'k1' })] });
+  const n0 = S.tx.length;
+  openNew({ type: 'exp' }); render();
+  const chips = [...document.querySelectorAll('#sheet .ach[data-action="facc2"]')];
+  ok(chips.length >= 2, 'deret akun tampil di layar kategori');
+  eq(chips[0].dataset.id, 'w2', 'akun paling sering dipakai di depan');
+  ok(document.querySelector('#sheet .ach.on').dataset.id === 'w1' && document.querySelector('#sheet .ach.on').getAttribute('aria-pressed') === 'true', 'akun terakhir terpilih');
+  if (S.cards.length) ok(chips.some((b) => isCard(b.dataset.id)), 'ada kartu di deret untuk pengeluaran');
+  A.fall(); eq(ui.flow.step, 1, 'Semua: daftar akun lengkap'); A.facc(null, null, 'w1'); eq([ui.flow.step, ui.flow.acc], [2, 'w1'], 'kembali ke layar kategori');
+  A.facc2(null, null, 'w2'); eq([ui.flow.step, ui.flow.acc], [2, 'w2'], 'ganti akun tetap di layar kategori');
+  const c = S.cats.find((x) => x.t === 'exp' && x.subs.length);
+  if (c) { A.fcat(null, null, c.id); ok(document.querySelector('#panel2'), 'kategori bersub: pilih sub-kategori'); A.fsub(null, c.subs[0]); eq([ui.flow.cat, ui.flow.sub], [c.id, c.subs[0]]); }
+  else { A.fcat(null, null, S.cats.find((x) => x.t === 'exp').id); }
+  eq(ui.flow.step, 3);
+  ok(document.querySelector('#sheet .fmore[aria-expanded="false"]') && !document.querySelector('#fmoreX.open'), 'Lainnya terlipat');
+  ok(document.querySelector('#sheet .pad .k[data-arg="+"]') && document.querySelector('#sheet .pad .k[data-arg="×"]'), 'kalkulator tetap terlihat');
+  A.fmore(); ok(document.querySelector('#fmoreX.open #f_date') && document.querySelector('#fmoreX.open #f_note'), 'Lainnya: tanggal dan catatan');
+  const nt = document.querySelector('#f_note'); nt.value = 'tes'; nt.dispatchEvent(new Event('input', { bubbles: true }));
+  ok(/tes/.test(document.querySelector('#fmoreT').textContent), 'ringkasan Lainnya ikut catatan');
+  ['4', '5', '000'].forEach((k) => A.key(null, k)); A.fsave();
+  eq(S.tx.length, n0 + 1, 'tersimpan'); const t1 = S.tx[S.tx.length - 1];
+  eq([t1.acc, t1.amt, t1.note], ['w2', 45000, 'tes']);
   ui.sheet = null;
 });
 t('bawaan: Transfer memakai tujuan yang paling sering', () => {
@@ -451,7 +476,7 @@ t('mode privasi: peringatan saat mencatat tidak menampilkan nominal tersimpan', 
     tx: [tx({ t: 'exp', acc: 'w1', amt: 700000, cat: 'k1', d: '2026-11-02' })] });
   S.settings.privacy = true;
   ui.flow = { mode: 'new', step: 3, type: 'exp', acc: 'w1', cat: 'k1', sub: '', openCat: '', date: '2026-11-17', note: '', id: null, ret: 0 };
-  eq(budWarn(200000).t, 'Sisa anggaran Makan setelah ini Rp •••••• dari Rp ••••••.');
+  eq(budWarn(200000).t, 'Sisa anggaran Makan: Rp •••••• dari Rp ••••••');
   ok(!limitWarn(9e6) || !/\d/.test(limitWarn(9e6)), 'sisa limit tidak bocor');
   S.settings.privacy = false;
 });
@@ -459,7 +484,7 @@ t('anggaran saat mencatat: sisa (info) dan melebihi (peringatan)', () => {
   fresh({ cats: [{ id: 'k1', name: 'Makan', t: 'exp', icon: '🍜', subs: [], budget: 1000000 }, { id: 'k2', name: 'Gaji', t: 'inc', icon: '💼', subs: [] }],
     tx: [tx({ t: 'exp', acc: 'w1', amt: 700000, cat: 'k1', d: '2026-11-02' })] });
   ui.flow = { mode: 'new', step: 3, type: 'exp', acc: 'w1', cat: 'k1', sub: '', openCat: '', date: '2026-11-17', note: '', id: null, ret: 0 };
-  eq(budWarn(200000), { over: false, t: 'Sisa anggaran Makan setelah ini Rp 100.000 dari Rp 1.000.000.' });
+  eq(budWarn(200000), { over: false, t: 'Sisa anggaran Makan: Rp 100.000 dari Rp 1.000.000' });
   eq(budWarn(450000), { over: true, t: 'Melebihi anggaran Makan sebesar Rp 150.000 (anggaran Rp 1.000.000).' });
   ui.flow.date = '2026-10-17'; eq(budWarn(450000), null, 'bulan lain tidak dibandingkan');
   ui.flow.date = '2026-11-17'; ui.flow.type = 'inc'; eq(budWarn(450000), null, 'pemasukan tidak dibandingkan');
