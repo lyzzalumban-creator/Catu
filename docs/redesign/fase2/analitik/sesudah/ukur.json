@@ -1,0 +1,4656 @@
+{
+ "errs": [],
+ "res": [
+  {
+   "size": "320",
+   "data": "contoh",
+   "screen": "beranda",
+   "label": "Beranda",
+   "vw": 320,
+   "vh": 568,
+   "targets": 62,
+   "smallN": 1,
+   "small": {
+    "tbtn[set-go]": {
+     "n": 1,
+     "min": 44
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 478,
+   "contentArea": 402,
+   "pageH": 2318,
+   "scrollTotal": 1750,
+   "rows": 21,
+   "firstRowY": 560,
+   "rowsVisible": 0,
+   "scrollToRow8": 662,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 70
+     }
+    ],
+    "contrastPassNodes": 25,
+    "contrastMin": 7.08
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "screen": "transaksi",
+   "label": "Transaksi",
+   "vw": 320,
+   "vh": 568,
+   "targets": 46,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 478,
+   "contentArea": 402,
+   "pageH": 1654,
+   "scrollTotal": 1086,
+   "rows": 24,
+   "firstRowY": 264,
+   "rowsVisible": 4,
+   "scrollToRow8": 183,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "aria-prohibited-attr",
+      "n": 11
+     },
+     {
+      "id": "color-contrast",
+      "n": 15
+     }
+    ],
+    "contrastPassNodes": 94,
+    "contrastMin": 5.61
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "screen": "analitik",
+   "label": "Analitik",
+   "vw": 320,
+   "vh": 568,
+   "targets": 22,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 478,
+   "contentArea": 402,
+   "pageH": 1297,
+   "scrollTotal": 729,
+   "rows": 10,
+   "firstRowY": 723,
+   "rowsVisible": 0,
+   "scrollToRow8": 792,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 8
+     }
+    ],
+    "contrastPassNodes": 40,
+    "contrastMin": 6.42
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "screen": "kelola",
+   "label": "Kelola",
+   "vw": 320,
+   "vh": 568,
+   "targets": 31,
+   "smallN": 8,
+   "small": {
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 44
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 44
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 478,
+   "contentArea": 402,
+   "pageH": 2104,
+   "scrollTotal": 1536,
+   "rows": 16,
+   "firstRowY": 561,
+   "rowsVisible": 0,
+   "scrollToRow8": 680,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 7
+     }
+    ],
+    "contrastPassNodes": 74,
+    "contrastMin": 6.44
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "screen": "atur",
+   "label": "Atur",
+   "vw": 320,
+   "vh": 568,
+   "targets": 14,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 478,
+   "contentArea": 402,
+   "pageH": 901,
+   "scrollTotal": 333,
+   "rows": 7,
+   "firstRowY": 127,
+   "rowsVisible": 4,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 7
+     }
+    ],
+    "contrastPassNodes": 16,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "screen": "catat-1",
+   "label": "Catat (langkah 1)",
+   "vw": 320,
+   "vh": 568,
+   "targets": 13,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 40,
+   "panelVisH": 528,
+   "contentH": 597,
+   "scrollNeeded": 69,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 1
+     }
+    ],
+    "contrastPassNodes": 9,
+    "contrastMin": 16.88
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "screen": "catat-3",
+   "label": "Catat (langkah akhir)",
+   "vw": 320,
+   "vh": 568,
+   "targets": 30,
+   "smallN": 25,
+   "small": {
+    "bsb[key]": {
+     "n": 1,
+     "min": 40
+    },
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    },
+    "input": {
+     "n": 2,
+     "min": 44
+    },
+    "sw-t[fins]": {
+     "n": 1,
+     "min": 32
+    },
+    "sw-t[frep]": {
+     "n": 1,
+     "min": 32
+    },
+    "k[key]": {
+     "n": 16,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 40,
+   "panelVisH": 528,
+   "contentH": 753,
+   "scrollNeeded": 225,
+   "saveVisible": true,
+   "saveY": 486,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [
+     "button[data-action=\"frep\"]"
+    ],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 11
+     }
+    ],
+    "contrastPassNodes": 10,
+    "contrastMin": 10.92
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "screen": "bayar-kartu",
+   "label": "Bayar kartu",
+   "vw": 320,
+   "vh": 568,
+   "targets": 28,
+   "smallN": 26,
+   "small": {
+    "chip[p-card]": {
+     "n": 6,
+     "min": 34
+    },
+    "chip[p-full]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[p-min]": {
+     "n": 1,
+     "min": 34
+    },
+    "bsb[key]": {
+     "n": 1,
+     "min": 40
+    },
+    "input": {
+     "n": 1,
+     "min": 44
+    },
+    "k[key]": {
+     "n": 16,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 40,
+   "panelVisH": 528,
+   "contentH": 694,
+   "scrollNeeded": 166,
+   "saveVisible": true,
+   "saveY": 486,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [
+     "button[data-arg=\"1\"]",
+     "button[data-arg=\"2\"]",
+     "button[data-arg=\"3\"]",
+     "button[data-arg=\"4\"]",
+     "button[data-arg=\"5\"]",
+     "button[data-arg=\"6\"]",
+     "button[data-arg=\"÷\"]",
+     "button[data-arg=\"×\"]"
+    ],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 17
+     }
+    ],
+    "contrastPassNodes": 12,
+    "contrastMin": 6.68
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "screen": "transfer",
+   "label": "Transfer",
+   "vw": 320,
+   "vh": 568,
+   "targets": 29,
+   "smallN": 25,
+   "small": {
+    "xs-flip[x-flip]": {
+     "n": 1,
+     "min": 36
+    },
+    "bsb[key]": {
+     "n": 1,
+     "min": 40
+    },
+    "chip[q-all]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    },
+    "input": {
+     "n": 2,
+     "min": 44
+    },
+    "k[key]": {
+     "n": 16,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 40,
+   "panelVisH": 528,
+   "contentH": 666,
+   "scrollNeeded": 138,
+   "saveVisible": true,
+   "saveY": 486,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 12
+     }
+    ],
+    "contrastPassNodes": 18,
+    "contrastMin": 10.92
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "screen": "gestun",
+   "label": "Gestun",
+   "vw": 320,
+   "vh": 568,
+   "targets": 35,
+   "smallN": 31,
+   "small": {
+    "chip[g-card]": {
+     "n": 6,
+     "min": 34
+    },
+    "input": {
+     "n": 2,
+     "min": 43
+    },
+    "on[g-mode]": {
+     "n": 1,
+     "min": 42
+    },
+    "button[g-mode]": {
+     "n": 1,
+     "min": 42
+    },
+    "bsb[key]": {
+     "n": 1,
+     "min": 40
+    },
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    },
+    "k[key]": {
+     "n": 16,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 40,
+   "panelVisH": 528,
+   "contentH": 1135,
+   "scrollNeeded": 607,
+   "saveVisible": true,
+   "saveY": 486,
+   "saveScroll": 0,
+   "rows": 2,
+   "rowsVisible": 2,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 11
+     }
+    ],
+    "contrastPassNodes": 12,
+    "contrastMin": 7.32
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "screen": "detail-dompet",
+   "label": "Detail dompet",
+   "vw": 320,
+   "vh": 568,
+   "targets": 44,
+   "smallN": 3,
+   "small": {
+    "fill[open-acc]": {
+     "n": 1,
+     "min": 42
+    },
+    "tonal[open-xfer]": {
+     "n": 1,
+     "min": 42
+    },
+    "tonal[fedit]": {
+     "n": 1,
+     "min": 42
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 40,
+   "panelVisH": 528,
+   "contentH": 3990,
+   "scrollNeeded": 3462,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 41,
+   "rowsVisible": 3,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 14
+     }
+    ],
+    "contrastPassNodes": 1,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "screen": "detail-kartu",
+   "label": "Detail kartu",
+   "vw": 320,
+   "vh": 568,
+   "targets": 41,
+   "smallN": 4,
+   "small": {
+    "fill[swipe]": {
+     "n": 1,
+     "min": 42
+    },
+    "tonal[open-pay]": {
+     "n": 1,
+     "min": 42
+    },
+    "tonal[open-gest]": {
+     "n": 1,
+     "min": 42
+    },
+    "tonal[fedit]": {
+     "n": 1,
+     "min": 42
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 40,
+   "panelVisH": 528,
+   "contentH": 3949,
+   "scrollNeeded": 3421,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 37,
+   "rowsVisible": 1,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 14
+     }
+    ],
+    "contrastPassNodes": 10,
+    "contrastMin": 6.77
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "screen": "form-dompet",
+   "label": "Form kelola (dompet)",
+   "vw": 320,
+   "vh": 568,
+   "targets": 62,
+   "smallN": 58,
+   "small": {
+    "input": {
+     "n": 4,
+     "min": 43
+    },
+    "hp-s[pcol]": {
+     "n": 50,
+     "min": 25
+    },
+    "hp-tg[hptog]": {
+     "n": 1,
+     "min": 26
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 40,
+   "panelVisH": 528,
+   "contentH": 1110,
+   "scrollNeeded": 582,
+   "saveVisible": false,
+   "saveY": 1079,
+   "saveScroll": 562,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 7
+     }
+    ],
+    "contrastPassNodes": 7,
+    "contrastMin": 8.58
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "screen": "form-kartu",
+   "label": "Form kelola (kartu)",
+   "vw": 320,
+   "vh": 568,
+   "targets": 22,
+   "smallN": 19,
+   "small": {
+    "input": {
+     "n": 8,
+     "min": 30
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    },
+    "sw[ctheme]": {
+     "n": 7,
+     "min": 38
+    },
+    "pbtn[rmbg]": {
+     "n": 1,
+     "min": 44
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 40,
+   "panelVisH": 528,
+   "contentH": 1270,
+   "scrollNeeded": 742,
+   "saveVisible": false,
+   "saveY": 1239,
+   "saveScroll": 722,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 12
+     }
+    ],
+    "contrastPassNodes": 9,
+    "contrastMin": 16.88
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "contoh",
+   "screen": "cadangan",
+   "label": "Cadangan (ekspor)",
+   "vw": 320,
+   "vh": 568,
+   "targets": 3,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 175,
+   "panelVisH": 393,
+   "contentH": 393,
+   "scrollNeeded": 0,
+   "saveVisible": true,
+   "saveY": 497,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 2
+     }
+    ],
+    "contrastPassNodes": 2,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "kosong",
+   "screen": "beranda",
+   "label": "Beranda",
+   "vw": 320,
+   "vh": 568,
+   "targets": 26,
+   "smallN": 1,
+   "small": {
+    "tbtn[set-go]": {
+     "n": 1,
+     "min": 44
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 478,
+   "contentArea": 402,
+   "pageH": 889,
+   "scrollTotal": 321,
+   "rows": 1,
+   "firstRowY": 560,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 11
+     }
+    ],
+    "contrastPassNodes": 33,
+    "contrastMin": 3.61
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "kosong",
+   "screen": "transaksi",
+   "label": "Transaksi",
+   "vw": 320,
+   "vh": 568,
+   "targets": 18,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 478,
+   "contentArea": 402,
+   "pageH": 568,
+   "scrollTotal": 0,
+   "rows": 0,
+   "firstRowY": null,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "aria-prohibited-attr",
+      "n": 1
+     },
+     {
+      "id": "color-contrast",
+      "n": 7
+     }
+    ],
+    "contrastPassNodes": 20,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "kosong",
+   "screen": "analitik",
+   "label": "Analitik",
+   "vw": 320,
+   "vh": 568,
+   "targets": 17,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 478,
+   "contentArea": 402,
+   "pageH": 942,
+   "scrollTotal": 374,
+   "rows": 0,
+   "firstRowY": null,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 7
+     }
+    ],
+    "contrastPassNodes": 26,
+    "contrastMin": 6.42
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "kosong",
+   "screen": "kelola",
+   "label": "Kelola",
+   "vw": 320,
+   "vh": 568,
+   "targets": 15,
+   "smallN": 8,
+   "small": {
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 44
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 44
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 478,
+   "contentArea": 402,
+   "pageH": 568,
+   "scrollTotal": 0,
+   "rows": 0,
+   "firstRowY": null,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 7
+     }
+    ],
+    "contrastPassNodes": 11,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "kosong",
+   "screen": "atur",
+   "label": "Atur",
+   "vw": 320,
+   "vh": 568,
+   "targets": 14,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 478,
+   "contentArea": 402,
+   "pageH": 901,
+   "scrollTotal": 333,
+   "rows": 7,
+   "firstRowY": 127,
+   "rowsVisible": 4,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 7
+     }
+    ],
+    "contrastPassNodes": 16,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "kosong",
+   "screen": "catat-1",
+   "label": "Catat (langkah 1)",
+   "vw": 320,
+   "vh": 568,
+   "targets": 3,
+   "smallN": 2,
+   "small": {
+    "on[ftype]": {
+     "n": 1,
+     "min": 42
+    },
+    "button[ftype]": {
+     "n": 1,
+     "min": 42
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 375,
+   "panelVisH": 193,
+   "contentH": 193,
+   "scrollNeeded": 0,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 3
+     }
+    ],
+    "contrastPassNodes": 1,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "kosong",
+   "screen": "catat-3",
+   "label": "Catat (langkah akhir)",
+   "vw": 320,
+   "vh": 568,
+   "targets": 29,
+   "smallN": 24,
+   "small": {
+    "bsb[key]": {
+     "n": 1,
+     "min": 40
+    },
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    },
+    "input": {
+     "n": 2,
+     "min": 44
+    },
+    "sw-t[frep]": {
+     "n": 1,
+     "min": 32
+    },
+    "k[key]": {
+     "n": 16,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 40,
+   "panelVisH": 528,
+   "contentH": 633,
+   "scrollNeeded": 105,
+   "saveVisible": true,
+   "saveY": 486,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 13
+     }
+    ],
+    "contrastPassNodes": 15,
+    "contrastMin": 11.83
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "kosong",
+   "screen": "bayar-kartu",
+   "skip": "tidak tersedia tanpa card"
+  },
+  {
+   "size": "320",
+   "data": "kosong",
+   "screen": "transfer",
+   "skip": "tidak tersedia tanpa wallets2"
+  },
+  {
+   "size": "320",
+   "data": "kosong",
+   "screen": "gestun",
+   "skip": "tidak tersedia tanpa card"
+  },
+  {
+   "size": "320",
+   "data": "kosong",
+   "screen": "detail-dompet",
+   "skip": "tidak tersedia tanpa wallet"
+  },
+  {
+   "size": "320",
+   "data": "kosong",
+   "screen": "detail-kartu",
+   "skip": "tidak tersedia tanpa card"
+  },
+  {
+   "size": "320",
+   "data": "kosong",
+   "screen": "form-dompet",
+   "label": "Form kelola (dompet)",
+   "vw": 320,
+   "vh": 568,
+   "targets": 62,
+   "smallN": 58,
+   "small": {
+    "input": {
+     "n": 4,
+     "min": 43
+    },
+    "hp-s[pcol]": {
+     "n": 50,
+     "min": 25
+    },
+    "hp-tg[hptog]": {
+     "n": 1,
+     "min": 26
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 40,
+   "panelVisH": 528,
+   "contentH": 1110,
+   "scrollNeeded": 582,
+   "saveVisible": false,
+   "saveY": 1079,
+   "saveScroll": 562,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 7
+     }
+    ],
+    "contrastPassNodes": 7,
+    "contrastMin": 8.58
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "kosong",
+   "screen": "form-kartu",
+   "label": "Form kelola (kartu)",
+   "vw": 320,
+   "vh": 568,
+   "targets": 22,
+   "smallN": 19,
+   "small": {
+    "input": {
+     "n": 8,
+     "min": 30
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    },
+    "sw[ctheme]": {
+     "n": 7,
+     "min": 38
+    },
+    "pbtn[rmbg]": {
+     "n": 1,
+     "min": 44
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 40,
+   "panelVisH": 528,
+   "contentH": 1270,
+   "scrollNeeded": 742,
+   "saveVisible": false,
+   "saveY": 1239,
+   "saveScroll": 722,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 12
+     }
+    ],
+    "contrastPassNodes": 9,
+    "contrastMin": 16.88
+   },
+   "errs": []
+  },
+  {
+   "size": "320",
+   "data": "kosong",
+   "screen": "cadangan",
+   "label": "Cadangan (ekspor)",
+   "vw": 320,
+   "vh": 568,
+   "targets": 3,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 175,
+   "panelVisH": 393,
+   "contentH": 393,
+   "scrollNeeded": 0,
+   "saveVisible": true,
+   "saveY": 497,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 2
+     }
+    ],
+    "contrastPassNodes": 2,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "screen": "beranda",
+   "label": "Beranda",
+   "vw": 390,
+   "vh": 844,
+   "targets": 62,
+   "smallN": 1,
+   "small": {
+    "tbtn[set-go]": {
+     "n": 1,
+     "min": 44
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 754,
+   "contentArea": 678,
+   "pageH": 2127,
+   "scrollTotal": 1283,
+   "rows": 21,
+   "firstRowY": 500,
+   "rowsVisible": 3,
+   "scrollToRow8": 264,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 70
+     }
+    ],
+    "contrastPassNodes": 25,
+    "contrastMin": 7.08
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "screen": "transaksi",
+   "label": "Transaksi",
+   "vw": 390,
+   "vh": 844,
+   "targets": 48,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 754,
+   "contentArea": 678,
+   "pageH": 1654,
+   "scrollTotal": 810,
+   "rows": 24,
+   "firstRowY": 264,
+   "rowsVisible": 9,
+   "scrollToRow8": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "aria-prohibited-attr",
+      "n": 11
+     },
+     {
+      "id": "color-contrast",
+      "n": 15
+     }
+    ],
+    "contrastPassNodes": 97,
+    "contrastMin": 5.61
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "screen": "analitik",
+   "label": "Analitik",
+   "vw": 390,
+   "vh": 844,
+   "targets": 22,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 754,
+   "contentArea": 678,
+   "pageH": 1239,
+   "scrollTotal": 395,
+   "rows": 10,
+   "firstRowY": 665,
+   "rowsVisible": 1,
+   "scrollToRow8": 459,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 9
+     }
+    ],
+    "contrastPassNodes": 39,
+    "contrastMin": 6.42
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "screen": "kelola",
+   "label": "Kelola",
+   "vw": 390,
+   "vh": 844,
+   "targets": 31,
+   "smallN": 8,
+   "small": {
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 44
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 44
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 754,
+   "contentArea": 678,
+   "pageH": 1949,
+   "scrollTotal": 1105,
+   "rows": 16,
+   "firstRowY": 524,
+   "rowsVisible": 3,
+   "scrollToRow8": 350,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 8
+     }
+    ],
+    "contrastPassNodes": 73,
+    "contrastMin": 6.44
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "screen": "atur",
+   "label": "Atur",
+   "vw": 390,
+   "vh": 844,
+   "targets": 14,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 754,
+   "contentArea": 678,
+   "pageH": 860,
+   "scrollTotal": 16,
+   "rows": 7,
+   "firstRowY": 127,
+   "rowsVisible": 7,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 8
+     }
+    ],
+    "contrastPassNodes": 15,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "screen": "catat-1",
+   "label": "Catat (langkah 1)",
+   "vw": 390,
+   "vh": 844,
+   "targets": 13,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 237,
+   "panelVisH": 607,
+   "contentH": 607,
+   "scrollNeeded": 0,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 1
+     }
+    ],
+    "contrastPassNodes": 11,
+    "contrastMin": 16.88
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "screen": "catat-3",
+   "label": "Catat (langkah akhir)",
+   "vw": 390,
+   "vh": 844,
+   "targets": 30,
+   "smallN": 6,
+   "small": {
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    },
+    "sw-t[fins]": {
+     "n": 1,
+     "min": 32
+    },
+    "sw-t[frep]": {
+     "n": 1,
+     "min": 32
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 59,
+   "panelVisH": 785,
+   "contentH": 791,
+   "scrollNeeded": 6,
+   "saveVisible": true,
+   "saveY": 762,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 12
+     }
+    ],
+    "contrastPassNodes": 19,
+    "contrastMin": 10.92
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "screen": "bayar-kartu",
+   "label": "Bayar kartu",
+   "vw": 390,
+   "vh": 844,
+   "targets": 28,
+   "smallN": 8,
+   "small": {
+    "chip[p-card]": {
+     "n": 6,
+     "min": 34
+    },
+    "chip[p-full]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[p-min]": {
+     "n": 1,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 95,
+   "panelVisH": 749,
+   "contentH": 749,
+   "scrollNeeded": 0,
+   "saveVisible": true,
+   "saveY": 762,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 9
+     }
+    ],
+    "contrastPassNodes": 22,
+    "contrastMin": 6.68
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "screen": "transfer",
+   "label": "Transfer",
+   "vw": 390,
+   "vh": 844,
+   "targets": 29,
+   "smallN": 6,
+   "small": {
+    "xs-flip[x-flip]": {
+     "n": 1,
+     "min": 36
+    },
+    "chip[q-all]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 123,
+   "panelVisH": 721,
+   "contentH": 721,
+   "scrollNeeded": 0,
+   "saveVisible": true,
+   "saveY": 762,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 9
+     }
+    ],
+    "contrastPassNodes": 24,
+    "contrastMin": 10.92
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "screen": "gestun",
+   "label": "Gestun",
+   "vw": 390,
+   "vh": 844,
+   "targets": 35,
+   "smallN": 13,
+   "small": {
+    "chip[g-card]": {
+     "n": 6,
+     "min": 34
+    },
+    "input": {
+     "n": 1,
+     "min": 43
+    },
+    "on[g-mode]": {
+     "n": 1,
+     "min": 42
+    },
+    "button[g-mode]": {
+     "n": 1,
+     "min": 42
+    },
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 59,
+   "panelVisH": 785,
+   "contentH": 1171,
+   "scrollNeeded": 386,
+   "saveVisible": true,
+   "saveY": 762,
+   "saveScroll": 0,
+   "rows": 2,
+   "rowsVisible": 2,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 18
+     }
+    ],
+    "contrastPassNodes": 19,
+    "contrastMin": 7.32
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "screen": "detail-dompet",
+   "label": "Detail dompet",
+   "vw": 390,
+   "vh": 844,
+   "targets": 44,
+   "smallN": 3,
+   "small": {
+    "fill[open-acc]": {
+     "n": 1,
+     "min": 42
+    },
+    "tonal[open-xfer]": {
+     "n": 1,
+     "min": 42
+    },
+    "tonal[fedit]": {
+     "n": 1,
+     "min": 42
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 59,
+   "panelVisH": 785,
+   "contentH": 3994,
+   "scrollNeeded": 3209,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 41,
+   "rowsVisible": 5,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 24
+     }
+    ],
+    "contrastPassNodes": 1,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "screen": "detail-kartu",
+   "label": "Detail kartu",
+   "vw": 390,
+   "vh": 844,
+   "targets": 41,
+   "smallN": 4,
+   "small": {
+    "fill[swipe]": {
+     "n": 1,
+     "min": 42
+    },
+    "tonal[open-pay]": {
+     "n": 1,
+     "min": 42
+    },
+    "tonal[open-gest]": {
+     "n": 1,
+     "min": 42
+    },
+    "tonal[fedit]": {
+     "n": 1,
+     "min": 42
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 59,
+   "panelVisH": 785,
+   "contentH": 3969,
+   "scrollNeeded": 3184,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 37,
+   "rowsVisible": 2,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 22
+     }
+    ],
+    "contrastPassNodes": 10,
+    "contrastMin": 6.77
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "screen": "form-dompet",
+   "label": "Form kelola (dompet)",
+   "vw": 390,
+   "vh": 844,
+   "targets": 62,
+   "smallN": 58,
+   "small": {
+    "input": {
+     "n": 4,
+     "min": 43
+    },
+    "hp-s[pcol]": {
+     "n": 50,
+     "min": 32
+    },
+    "hp-tg[hptog]": {
+     "n": 1,
+     "min": 26
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 59,
+   "panelVisH": 785,
+   "contentH": 1128,
+   "scrollNeeded": 343,
+   "saveVisible": false,
+   "saveY": 1116,
+   "saveScroll": 323,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 10
+     }
+    ],
+    "contrastPassNodes": 9,
+    "contrastMin": 8.58
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "screen": "form-kartu",
+   "label": "Form kelola (kartu)",
+   "vw": 390,
+   "vh": 844,
+   "targets": 22,
+   "smallN": 19,
+   "small": {
+    "input": {
+     "n": 8,
+     "min": 30
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    },
+    "sw[ctheme]": {
+     "n": 7,
+     "min": 38
+    },
+    "pbtn[rmbg]": {
+     "n": 1,
+     "min": 44
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 59,
+   "panelVisH": 785,
+   "contentH": 1245,
+   "scrollNeeded": 460,
+   "saveVisible": false,
+   "saveY": 1234,
+   "saveScroll": 440,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 16
+     }
+    ],
+    "contrastPassNodes": 11,
+    "contrastMin": 16.88
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "contoh",
+   "screen": "cadangan",
+   "label": "Cadangan (ekspor)",
+   "vw": 390,
+   "vh": 844,
+   "targets": 3,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 451,
+   "panelVisH": 393,
+   "contentH": 393,
+   "scrollNeeded": 0,
+   "saveVisible": true,
+   "saveY": 773,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 2
+     }
+    ],
+    "contrastPassNodes": 2,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "kosong",
+   "screen": "beranda",
+   "label": "Beranda",
+   "vw": 390,
+   "vh": 844,
+   "targets": 26,
+   "smallN": 1,
+   "small": {
+    "tbtn[set-go]": {
+     "n": 1,
+     "min": 44
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 754,
+   "contentArea": 678,
+   "pageH": 844,
+   "scrollTotal": 0,
+   "rows": 1,
+   "firstRowY": 500,
+   "rowsVisible": 1,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 11
+     }
+    ],
+    "contrastPassNodes": 33,
+    "contrastMin": 3.54
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "kosong",
+   "screen": "transaksi",
+   "label": "Transaksi",
+   "vw": 390,
+   "vh": 844,
+   "targets": 18,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 754,
+   "contentArea": 678,
+   "pageH": 844,
+   "scrollTotal": 0,
+   "rows": 0,
+   "firstRowY": null,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "aria-prohibited-attr",
+      "n": 1
+     },
+     {
+      "id": "color-contrast",
+      "n": 7
+     }
+    ],
+    "contrastPassNodes": 22,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "kosong",
+   "screen": "analitik",
+   "label": "Analitik",
+   "vw": 390,
+   "vh": 844,
+   "targets": 17,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 754,
+   "contentArea": 678,
+   "pageH": 884,
+   "scrollTotal": 40,
+   "rows": 0,
+   "firstRowY": null,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 8
+     }
+    ],
+    "contrastPassNodes": 25,
+    "contrastMin": 6.42
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "kosong",
+   "screen": "kelola",
+   "label": "Kelola",
+   "vw": 390,
+   "vh": 844,
+   "targets": 15,
+   "smallN": 8,
+   "small": {
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 44
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 44
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 754,
+   "contentArea": 678,
+   "pageH": 844,
+   "scrollTotal": 0,
+   "rows": 0,
+   "firstRowY": null,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 8
+     }
+    ],
+    "contrastPassNodes": 10,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "kosong",
+   "screen": "atur",
+   "label": "Atur",
+   "vw": 390,
+   "vh": 844,
+   "targets": 14,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 754,
+   "contentArea": 678,
+   "pageH": 860,
+   "scrollTotal": 16,
+   "rows": 7,
+   "firstRowY": 127,
+   "rowsVisible": 7,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 8
+     }
+    ],
+    "contrastPassNodes": 15,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "kosong",
+   "screen": "catat-1",
+   "label": "Catat (langkah 1)",
+   "vw": 390,
+   "vh": 844,
+   "targets": 3,
+   "smallN": 2,
+   "small": {
+    "on[ftype]": {
+     "n": 1,
+     "min": 42
+    },
+    "button[ftype]": {
+     "n": 1,
+     "min": 42
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 670,
+   "panelVisH": 174,
+   "contentH": 174,
+   "scrollNeeded": 0,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 3
+     }
+    ],
+    "contrastPassNodes": 1,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "kosong",
+   "screen": "catat-3",
+   "label": "Catat (langkah akhir)",
+   "vw": 390,
+   "vh": 844,
+   "targets": 29,
+   "smallN": 5,
+   "small": {
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    },
+    "sw-t[frep]": {
+     "n": 1,
+     "min": 32
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 173,
+   "panelVisH": 671,
+   "contentH": 671,
+   "scrollNeeded": 0,
+   "saveVisible": true,
+   "saveY": 762,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 9
+     }
+    ],
+    "contrastPassNodes": 19,
+    "contrastMin": 9.39
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "kosong",
+   "screen": "bayar-kartu",
+   "skip": "tidak tersedia tanpa card"
+  },
+  {
+   "size": "390",
+   "data": "kosong",
+   "screen": "transfer",
+   "skip": "tidak tersedia tanpa wallets2"
+  },
+  {
+   "size": "390",
+   "data": "kosong",
+   "screen": "gestun",
+   "skip": "tidak tersedia tanpa card"
+  },
+  {
+   "size": "390",
+   "data": "kosong",
+   "screen": "detail-dompet",
+   "skip": "tidak tersedia tanpa wallet"
+  },
+  {
+   "size": "390",
+   "data": "kosong",
+   "screen": "detail-kartu",
+   "skip": "tidak tersedia tanpa card"
+  },
+  {
+   "size": "390",
+   "data": "kosong",
+   "screen": "form-dompet",
+   "label": "Form kelola (dompet)",
+   "vw": 390,
+   "vh": 844,
+   "targets": 62,
+   "smallN": 58,
+   "small": {
+    "input": {
+     "n": 4,
+     "min": 43
+    },
+    "hp-s[pcol]": {
+     "n": 50,
+     "min": 32
+    },
+    "hp-tg[hptog]": {
+     "n": 1,
+     "min": 26
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 59,
+   "panelVisH": 785,
+   "contentH": 1128,
+   "scrollNeeded": 343,
+   "saveVisible": false,
+   "saveY": 1116,
+   "saveScroll": 323,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 10
+     }
+    ],
+    "contrastPassNodes": 9,
+    "contrastMin": 8.58
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "kosong",
+   "screen": "form-kartu",
+   "label": "Form kelola (kartu)",
+   "vw": 390,
+   "vh": 844,
+   "targets": 22,
+   "smallN": 19,
+   "small": {
+    "input": {
+     "n": 8,
+     "min": 30
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    },
+    "sw[ctheme]": {
+     "n": 7,
+     "min": 38
+    },
+    "pbtn[rmbg]": {
+     "n": 1,
+     "min": 44
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 59,
+   "panelVisH": 785,
+   "contentH": 1245,
+   "scrollNeeded": 460,
+   "saveVisible": false,
+   "saveY": 1234,
+   "saveScroll": 440,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 15
+     }
+    ],
+    "contrastPassNodes": 11,
+    "contrastMin": 16.88
+   },
+   "errs": []
+  },
+  {
+   "size": "390",
+   "data": "kosong",
+   "screen": "cadangan",
+   "label": "Cadangan (ekspor)",
+   "vw": 390,
+   "vh": 844,
+   "targets": 3,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 451,
+   "panelVisH": 393,
+   "contentH": 393,
+   "scrollNeeded": 0,
+   "saveVisible": true,
+   "saveY": 773,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 2
+     }
+    ],
+    "contrastPassNodes": 2,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "screen": "beranda",
+   "label": "Beranda",
+   "vw": 430,
+   "vh": 932,
+   "targets": 62,
+   "smallN": 1,
+   "small": {
+    "tbtn[set-go]": {
+     "n": 1,
+     "min": 44
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 842,
+   "contentArea": 766,
+   "pageH": 2129,
+   "scrollTotal": 1197,
+   "rows": 21,
+   "firstRowY": 502,
+   "rowsVisible": 5,
+   "scrollToRow8": 179,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 70
+     }
+    ],
+    "contrastPassNodes": 25,
+    "contrastMin": 7.08
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "screen": "transaksi",
+   "label": "Transaksi",
+   "vw": 430,
+   "vh": 932,
+   "targets": 48,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 842,
+   "contentArea": 766,
+   "pageH": 1654,
+   "scrollTotal": 722,
+   "rows": 24,
+   "firstRowY": 264,
+   "rowsVisible": 11,
+   "scrollToRow8": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "aria-prohibited-attr",
+      "n": 11
+     },
+     {
+      "id": "color-contrast",
+      "n": 15
+     }
+    ],
+    "contrastPassNodes": 98,
+    "contrastMin": 5.61
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "screen": "analitik",
+   "label": "Analitik",
+   "vw": 430,
+   "vh": 932,
+   "targets": 22,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 842,
+   "contentArea": 766,
+   "pageH": 1239,
+   "scrollTotal": 307,
+   "rows": 10,
+   "firstRowY": 665,
+   "rowsVisible": 3,
+   "scrollToRow8": 371,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 9
+     }
+    ],
+    "contrastPassNodes": 39,
+    "contrastMin": 6.42
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "screen": "kelola",
+   "label": "Kelola",
+   "vw": 430,
+   "vh": 932,
+   "targets": 31,
+   "smallN": 8,
+   "small": {
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 44
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 44
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 842,
+   "contentArea": 766,
+   "pageH": 1879,
+   "scrollTotal": 947,
+   "rows": 16,
+   "firstRowY": 504,
+   "rowsVisible": 5,
+   "scrollToRow8": 225,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 8
+     }
+    ],
+    "contrastPassNodes": 73,
+    "contrastMin": 6.44
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "screen": "atur",
+   "label": "Atur",
+   "vw": 430,
+   "vh": 932,
+   "targets": 14,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 842,
+   "contentArea": 766,
+   "pageH": 932,
+   "scrollTotal": 0,
+   "rows": 7,
+   "firstRowY": 127,
+   "rowsVisible": 7,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 8
+     }
+    ],
+    "contrastPassNodes": 15,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "screen": "catat-1",
+   "label": "Catat (langkah 1)",
+   "vw": 430,
+   "vh": 932,
+   "targets": 13,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 325,
+   "panelVisH": 607,
+   "contentH": 607,
+   "scrollNeeded": 0,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 1
+     }
+    ],
+    "contrastPassNodes": 11,
+    "contrastMin": 16.88
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "screen": "catat-3",
+   "label": "Catat (langkah akhir)",
+   "vw": 430,
+   "vh": 932,
+   "targets": 30,
+   "smallN": 6,
+   "small": {
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    },
+    "sw-t[fins]": {
+     "n": 1,
+     "min": 32
+    },
+    "sw-t[frep]": {
+     "n": 1,
+     "min": 32
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 141,
+   "panelVisH": 791,
+   "contentH": 791,
+   "scrollNeeded": 0,
+   "saveVisible": true,
+   "saveY": 850,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 12
+     }
+    ],
+    "contrastPassNodes": 19,
+    "contrastMin": 10.92
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "screen": "bayar-kartu",
+   "label": "Bayar kartu",
+   "vw": 430,
+   "vh": 932,
+   "targets": 28,
+   "smallN": 8,
+   "small": {
+    "chip[p-card]": {
+     "n": 6,
+     "min": 34
+    },
+    "chip[p-full]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[p-min]": {
+     "n": 1,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 183,
+   "panelVisH": 749,
+   "contentH": 749,
+   "scrollNeeded": 0,
+   "saveVisible": true,
+   "saveY": 850,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 9
+     }
+    ],
+    "contrastPassNodes": 22,
+    "contrastMin": 6.68
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "screen": "transfer",
+   "label": "Transfer",
+   "vw": 430,
+   "vh": 932,
+   "targets": 29,
+   "smallN": 6,
+   "small": {
+    "xs-flip[x-flip]": {
+     "n": 1,
+     "min": 36
+    },
+    "chip[q-all]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 211,
+   "panelVisH": 721,
+   "contentH": 721,
+   "scrollNeeded": 0,
+   "saveVisible": true,
+   "saveY": 850,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 9
+     }
+    ],
+    "contrastPassNodes": 24,
+    "contrastMin": 10.92
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "screen": "gestun",
+   "label": "Gestun",
+   "vw": 430,
+   "vh": 932,
+   "targets": 35,
+   "smallN": 13,
+   "small": {
+    "chip[g-card]": {
+     "n": 6,
+     "min": 34
+    },
+    "input": {
+     "n": 1,
+     "min": 43
+    },
+    "on[g-mode]": {
+     "n": 1,
+     "min": 42
+    },
+    "button[g-mode]": {
+     "n": 1,
+     "min": 42
+    },
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 65,
+   "panelVisH": 867,
+   "contentH": 1171,
+   "scrollNeeded": 304,
+   "saveVisible": true,
+   "saveY": 850,
+   "saveScroll": 0,
+   "rows": 2,
+   "rowsVisible": 2,
+   "axe": {
+    "geser": [
+     "#g_date"
+    ],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 15
+     }
+    ],
+    "contrastPassNodes": 22,
+    "contrastMin": 7.32
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "screen": "detail-dompet",
+   "label": "Detail dompet",
+   "vw": 430,
+   "vh": 932,
+   "targets": 44,
+   "smallN": 3,
+   "small": {
+    "fill[open-acc]": {
+     "n": 1,
+     "min": 42
+    },
+    "tonal[open-xfer]": {
+     "n": 1,
+     "min": 42
+    },
+    "tonal[fedit]": {
+     "n": 1,
+     "min": 42
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 65,
+   "panelVisH": 867,
+   "contentH": 3997,
+   "scrollNeeded": 3130,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 41,
+   "rowsVisible": 6,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 27
+     }
+    ],
+    "contrastPassNodes": 1,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "screen": "detail-kartu",
+   "label": "Detail kartu",
+   "vw": 430,
+   "vh": 932,
+   "targets": 41,
+   "smallN": 4,
+   "small": {
+    "fill[swipe]": {
+     "n": 1,
+     "min": 42
+    },
+    "tonal[open-pay]": {
+     "n": 1,
+     "min": 42
+    },
+    "tonal[open-gest]": {
+     "n": 1,
+     "min": 42
+    },
+    "tonal[fedit]": {
+     "n": 1,
+     "min": 42
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 65,
+   "panelVisH": 867,
+   "contentH": 3956,
+   "scrollNeeded": 3089,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 37,
+   "rowsVisible": 3,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 26
+     }
+    ],
+    "contrastPassNodes": 10,
+    "contrastMin": 6.77
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "screen": "form-dompet",
+   "label": "Form kelola (dompet)",
+   "vw": 430,
+   "vh": 932,
+   "targets": 62,
+   "smallN": 58,
+   "small": {
+    "input": {
+     "n": 4,
+     "min": 43
+    },
+    "hp-s[pcol]": {
+     "n": 50,
+     "min": 36
+    },
+    "hp-tg[hptog]": {
+     "n": 1,
+     "min": 26
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 65,
+   "panelVisH": 867,
+   "contentH": 1130,
+   "scrollNeeded": 263,
+   "saveVisible": false,
+   "saveY": 1125,
+   "saveScroll": 244,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 12
+     }
+    ],
+    "contrastPassNodes": 10,
+    "contrastMin": 8.58
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "screen": "form-kartu",
+   "label": "Form kelola (kartu)",
+   "vw": 430,
+   "vh": 932,
+   "targets": 22,
+   "smallN": 19,
+   "small": {
+    "input": {
+     "n": 8,
+     "min": 30
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    },
+    "sw[ctheme]": {
+     "n": 7,
+     "min": 38
+    },
+    "pbtn[rmbg]": {
+     "n": 1,
+     "min": 44
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 65,
+   "panelVisH": 867,
+   "contentH": 1228,
+   "scrollNeeded": 361,
+   "saveVisible": false,
+   "saveY": 1222,
+   "saveScroll": 341,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 20
+     }
+    ],
+    "contrastPassNodes": 11,
+    "contrastMin": 16.88
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "contoh",
+   "screen": "cadangan",
+   "label": "Cadangan (ekspor)",
+   "vw": 430,
+   "vh": 932,
+   "targets": 3,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 539,
+   "panelVisH": 393,
+   "contentH": 393,
+   "scrollNeeded": 0,
+   "saveVisible": true,
+   "saveY": 861,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 2
+     }
+    ],
+    "contrastPassNodes": 2,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "kosong",
+   "screen": "beranda",
+   "label": "Beranda",
+   "vw": 430,
+   "vh": 932,
+   "targets": 26,
+   "smallN": 1,
+   "small": {
+    "tbtn[set-go]": {
+     "n": 1,
+     "min": 44
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 842,
+   "contentArea": 766,
+   "pageH": 932,
+   "scrollTotal": 0,
+   "rows": 1,
+   "firstRowY": 502,
+   "rowsVisible": 1,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 11
+     }
+    ],
+    "contrastPassNodes": 33,
+    "contrastMin": 3.54
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "kosong",
+   "screen": "transaksi",
+   "label": "Transaksi",
+   "vw": 430,
+   "vh": 932,
+   "targets": 18,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 842,
+   "contentArea": 766,
+   "pageH": 932,
+   "scrollTotal": 0,
+   "rows": 0,
+   "firstRowY": null,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "aria-prohibited-attr",
+      "n": 1
+     },
+     {
+      "id": "color-contrast",
+      "n": 7
+     }
+    ],
+    "contrastPassNodes": 22,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "kosong",
+   "screen": "analitik",
+   "label": "Analitik",
+   "vw": 430,
+   "vh": 932,
+   "targets": 17,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 842,
+   "contentArea": 766,
+   "pageH": 932,
+   "scrollTotal": 0,
+   "rows": 0,
+   "firstRowY": null,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 8
+     }
+    ],
+    "contrastPassNodes": 25,
+    "contrastMin": 6.42
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "kosong",
+   "screen": "kelola",
+   "label": "Kelola",
+   "vw": 430,
+   "vh": 932,
+   "targets": 15,
+   "smallN": 8,
+   "small": {
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 44
+    },
+    "tbtn[fnew]": {
+     "n": 1,
+     "min": 44
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 34
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 842,
+   "contentArea": 766,
+   "pageH": 932,
+   "scrollTotal": 0,
+   "rows": 0,
+   "firstRowY": null,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 8
+     }
+    ],
+    "contrastPassNodes": 10,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "kosong",
+   "screen": "atur",
+   "label": "Atur",
+   "vw": 430,
+   "vh": 932,
+   "targets": 14,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 842,
+   "contentArea": 766,
+   "pageH": 932,
+   "scrollTotal": 0,
+   "rows": 7,
+   "firstRowY": 127,
+   "rowsVisible": 7,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 8
+     }
+    ],
+    "contrastPassNodes": 15,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "kosong",
+   "screen": "catat-1",
+   "label": "Catat (langkah 1)",
+   "vw": 430,
+   "vh": 932,
+   "targets": 3,
+   "smallN": 2,
+   "small": {
+    "on[ftype]": {
+     "n": 1,
+     "min": 42
+    },
+    "button[ftype]": {
+     "n": 1,
+     "min": 42
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 758,
+   "panelVisH": 174,
+   "contentH": 174,
+   "scrollNeeded": 0,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 1
+     }
+    ],
+    "contrastPassNodes": 0,
+    "contrastMin": null
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "kosong",
+   "screen": "catat-3",
+   "label": "Catat (langkah akhir)",
+   "vw": 430,
+   "vh": 932,
+   "targets": 29,
+   "smallN": 5,
+   "small": {
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    },
+    "sw-t[frep]": {
+     "n": 1,
+     "min": 32
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 261,
+   "panelVisH": 671,
+   "contentH": 671,
+   "scrollNeeded": 0,
+   "saveVisible": true,
+   "saveY": 850,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 10
+     }
+    ],
+    "contrastPassNodes": 17,
+    "contrastMin": 11.83
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "kosong",
+   "screen": "bayar-kartu",
+   "skip": "tidak tersedia tanpa card"
+  },
+  {
+   "size": "430",
+   "data": "kosong",
+   "screen": "transfer",
+   "skip": "tidak tersedia tanpa wallets2"
+  },
+  {
+   "size": "430",
+   "data": "kosong",
+   "screen": "gestun",
+   "skip": "tidak tersedia tanpa card"
+  },
+  {
+   "size": "430",
+   "data": "kosong",
+   "screen": "detail-dompet",
+   "skip": "tidak tersedia tanpa wallet"
+  },
+  {
+   "size": "430",
+   "data": "kosong",
+   "screen": "detail-kartu",
+   "skip": "tidak tersedia tanpa card"
+  },
+  {
+   "size": "430",
+   "data": "kosong",
+   "screen": "form-dompet",
+   "label": "Form kelola (dompet)",
+   "vw": 430,
+   "vh": 932,
+   "targets": 62,
+   "smallN": 58,
+   "small": {
+    "input": {
+     "n": 4,
+     "min": 43
+    },
+    "hp-s[pcol]": {
+     "n": 50,
+     "min": 36
+    },
+    "hp-tg[hptog]": {
+     "n": 1,
+     "min": 26
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 65,
+   "panelVisH": 867,
+   "contentH": 1130,
+   "scrollNeeded": 263,
+   "saveVisible": false,
+   "saveY": 1125,
+   "saveScroll": 244,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 9
+     }
+    ],
+    "contrastPassNodes": 9,
+    "contrastMin": 8.58
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "kosong",
+   "screen": "form-kartu",
+   "label": "Form kelola (kartu)",
+   "vw": 430,
+   "vh": 932,
+   "targets": 22,
+   "smallN": 19,
+   "small": {
+    "input": {
+     "n": 8,
+     "min": 30
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    },
+    "sw[ctheme]": {
+     "n": 7,
+     "min": 38
+    },
+    "pbtn[rmbg]": {
+     "n": 1,
+     "min": 44
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 65,
+   "panelVisH": 867,
+   "contentH": 1228,
+   "scrollNeeded": 361,
+   "saveVisible": false,
+   "saveY": 1222,
+   "saveScroll": 341,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 16
+     }
+    ],
+    "contrastPassNodes": 11,
+    "contrastMin": 16.88
+   },
+   "errs": []
+  },
+  {
+   "size": "430",
+   "data": "kosong",
+   "screen": "cadangan",
+   "label": "Cadangan (ekspor)",
+   "vw": 430,
+   "vh": 932,
+   "targets": 3,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 539,
+   "panelVisH": 393,
+   "contentH": 393,
+   "scrollNeeded": 0,
+   "saveVisible": true,
+   "saveY": 861,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 2
+     }
+    ],
+    "contrastPassNodes": 1,
+    "contrastMin": 16.88
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "screen": "beranda",
+   "label": "Beranda",
+   "vw": 195,
+   "vh": 422,
+   "targets": 61,
+   "smallN": 6,
+   "small": {
+    "tbtn[set-go]": {
+     "n": 1,
+     "min": 44
+    },
+    "nv[nav]": {
+     "n": 5,
+     "min": 33
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 340,
+   "contentArea": 264,
+   "pageH": 3681,
+   "scrollTotal": 3259,
+   "rows": 21,
+   "firstRowY": 673,
+   "rowsVisible": 0,
+   "scrollToRow8": 1400,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 32
+     }
+    ],
+    "contrastPassNodes": 24,
+    "contrastMin": 7.08
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "screen": "transaksi",
+   "label": "Transaksi",
+   "vw": 195,
+   "vh": 422,
+   "targets": 43,
+   "smallN": 8,
+   "small": {
+    "cd[mutcal]": {
+     "n": 3,
+     "min": 40
+    },
+    "nv[nav]": {
+     "n": 5,
+     "min": 33
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 340,
+   "contentArea": 264,
+   "pageH": 1813,
+   "scrollTotal": 1391,
+   "rows": 24,
+   "firstRowY": 351,
+   "rowsVisible": 0,
+   "scrollToRow8": 426,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "aria-prohibited-attr",
+      "n": 11
+     },
+     {
+      "id": "color-contrast",
+      "n": 8
+     }
+    ],
+    "contrastPassNodes": 45,
+    "contrastMin": 5.61
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "screen": "analitik",
+   "label": "Analitik",
+   "vw": 195,
+   "vh": 422,
+   "targets": 21,
+   "smallN": 5,
+   "small": {
+    "nv[nav]": {
+     "n": 5,
+     "min": 33
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 340,
+   "contentArea": 264,
+   "pageH": 1550,
+   "scrollTotal": 1128,
+   "rows": 10,
+   "firstRowY": 948,
+   "rowsVisible": 0,
+   "scrollToRow8": 1283,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 2
+     }
+    ],
+    "contrastPassNodes": 37,
+    "contrastMin": 6.42
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "screen": "kelola",
+   "label": "Kelola",
+   "vw": 195,
+   "vh": 422,
+   "targets": 30,
+   "smallN": 12,
+   "small": {
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 44
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 34
+    },
+    "nv[nav]": {
+     "n": 5,
+     "min": 33
+    }
+   },
+   "hOverflow": true,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 340,
+   "contentArea": 264,
+   "pageH": 3236,
+   "scrollTotal": 2814,
+   "rows": 16,
+   "firstRowY": 636,
+   "rowsVisible": 0,
+   "scrollToRow8": 1246,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 2
+     }
+    ],
+    "contrastPassNodes": 46,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "screen": "atur",
+   "label": "Atur",
+   "vw": 195,
+   "vh": 422,
+   "targets": 13,
+   "smallN": 5,
+   "small": {
+    "nv[nav]": {
+     "n": 5,
+     "min": 33
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 340,
+   "contentArea": 264,
+   "pageH": 1280,
+   "scrollTotal": 858,
+   "rows": 7,
+   "firstRowY": 127,
+   "rowsVisible": 1,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 1
+     }
+    ],
+    "contrastPassNodes": 15,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "screen": "catat-1",
+   "label": "Catat (langkah 1)",
+   "vw": 195,
+   "vh": 422,
+   "targets": 13,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 30,
+   "panelVisH": 392,
+   "contentH": 862,
+   "scrollNeeded": 470,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 1
+     }
+    ],
+    "contrastPassNodes": 4,
+    "contrastMin": 16.88
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "screen": "catat-3",
+   "label": "Catat (langkah akhir)",
+   "vw": 195,
+   "vh": 422,
+   "targets": 30,
+   "smallN": 25,
+   "small": {
+    "bsb[key]": {
+     "n": 1,
+     "min": 40
+    },
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    },
+    "input": {
+     "n": 2,
+     "min": 44
+    },
+    "sw-t[fins]": {
+     "n": 1,
+     "min": 32
+    },
+    "sw-t[frep]": {
+     "n": 1,
+     "min": 32
+    },
+    "k[key]": {
+     "n": 16,
+     "min": 15
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 30,
+   "panelVisH": 392,
+   "contentH": 910,
+   "scrollNeeded": 518,
+   "saveVisible": true,
+   "saveY": 340,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 7
+     }
+    ],
+    "contrastPassNodes": 5,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "screen": "bayar-kartu",
+   "label": "Bayar kartu",
+   "vw": 195,
+   "vh": 422,
+   "targets": 28,
+   "smallN": 26,
+   "small": {
+    "chip[p-card]": {
+     "n": 6,
+     "min": 34
+    },
+    "chip[p-full]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[p-min]": {
+     "n": 1,
+     "min": 34
+    },
+    "bsb[key]": {
+     "n": 1,
+     "min": 40
+    },
+    "input": {
+     "n": 1,
+     "min": 44
+    },
+    "k[key]": {
+     "n": 16,
+     "min": 15
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 30,
+   "panelVisH": 392,
+   "contentH": 713,
+   "scrollNeeded": 321,
+   "saveVisible": true,
+   "saveY": 340,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 7
+     }
+    ],
+    "contrastPassNodes": 9,
+    "contrastMin": 6.68
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "screen": "transfer",
+   "label": "Transfer",
+   "vw": 195,
+   "vh": 422,
+   "targets": 29,
+   "smallN": 25,
+   "small": {
+    "xs-flip[x-flip]": {
+     "n": 1,
+     "min": 36
+    },
+    "bsb[key]": {
+     "n": 1,
+     "min": 40
+    },
+    "chip[q-all]": {
+     "n": 1,
+     "min": 34
+    },
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    },
+    "input": {
+     "n": 2,
+     "min": 44
+    },
+    "k[key]": {
+     "n": 16,
+     "min": 15
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 30,
+   "panelVisH": 392,
+   "contentH": 666,
+   "scrollNeeded": 274,
+   "saveVisible": true,
+   "saveY": 340,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [
+     "#x_date",
+     "#x_note"
+    ],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 5
+     }
+    ],
+    "contrastPassNodes": 11,
+    "contrastMin": 10.92
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "screen": "gestun",
+   "label": "Gestun",
+   "vw": 195,
+   "vh": 422,
+   "targets": 35,
+   "smallN": 31,
+   "small": {
+    "chip[g-card]": {
+     "n": 6,
+     "min": 34
+    },
+    "input": {
+     "n": 2,
+     "min": 32
+    },
+    "on[g-mode]": {
+     "n": 1,
+     "min": 42
+    },
+    "button[g-mode]": {
+     "n": 1,
+     "min": 42
+    },
+    "bsb[key]": {
+     "n": 1,
+     "min": 40
+    },
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    },
+    "k[key]": {
+     "n": 16,
+     "min": 15
+    }
+   },
+   "hOverflow": true,
+   "kind": "sheet",
+   "panelTop": 30,
+   "panelVisH": 392,
+   "contentH": 1268,
+   "scrollNeeded": 876,
+   "saveVisible": true,
+   "saveY": 340,
+   "saveScroll": 0,
+   "rows": 2,
+   "rowsVisible": 1,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 6
+     }
+    ],
+    "contrastPassNodes": 9,
+    "contrastMin": 7.32
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "screen": "detail-dompet",
+   "label": "Detail dompet",
+   "vw": 195,
+   "vh": 422,
+   "targets": 44,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 30,
+   "panelVisH": 392,
+   "contentH": 4026,
+   "scrollNeeded": 3634,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 41,
+   "rowsVisible": 1,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 9
+     }
+    ],
+    "contrastPassNodes": 1,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "screen": "detail-kartu",
+   "label": "Detail kartu",
+   "vw": 195,
+   "vh": 422,
+   "targets": 41,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": true,
+   "kind": "sheet",
+   "panelTop": 30,
+   "panelVisH": 392,
+   "contentH": 3918,
+   "scrollNeeded": 3526,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 37,
+   "rowsVisible": 1,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 13
+     }
+    ],
+    "contrastPassNodes": 3,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "screen": "form-dompet",
+   "label": "Form kelola (dompet)",
+   "vw": 195,
+   "vh": 422,
+   "targets": 62,
+   "smallN": 59,
+   "small": {
+    "input": {
+     "n": 4,
+     "min": 43
+    },
+    "hp-hx": {
+     "n": 1,
+     "min": 35
+    },
+    "hp-s[pcol]": {
+     "n": 50,
+     "min": 29
+    },
+    "hp-tg[hptog]": {
+     "n": 1,
+     "min": 26
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 30,
+   "panelVisH": 392,
+   "contentH": 1470,
+   "scrollNeeded": 1078,
+   "saveVisible": false,
+   "saveY": 1429,
+   "saveScroll": 1058,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 5
+     }
+    ],
+    "contrastPassNodes": 7,
+    "contrastMin": 8.58
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "screen": "form-kartu",
+   "label": "Form kelola (kartu)",
+   "vw": 195,
+   "vh": 422,
+   "targets": 22,
+   "smallN": 19,
+   "small": {
+    "input": {
+     "n": 8,
+     "min": 30
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    },
+    "sw[ctheme]": {
+     "n": 7,
+     "min": 38
+    },
+    "pbtn[rmbg]": {
+     "n": 1,
+     "min": 44
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 30,
+   "panelVisH": 392,
+   "contentH": 1365,
+   "scrollNeeded": 973,
+   "saveVisible": false,
+   "saveY": 1324,
+   "saveScroll": 953,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 11
+     }
+    ],
+    "contrastPassNodes": 9,
+    "contrastMin": 16.88
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "contoh",
+   "screen": "cadangan",
+   "label": "Cadangan (ekspor)",
+   "vw": 195,
+   "vh": 422,
+   "targets": 3,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 30,
+   "panelVisH": 392,
+   "contentH": 426,
+   "scrollNeeded": 34,
+   "saveVisible": false,
+   "saveY": 384,
+   "saveScroll": 13,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 2
+     }
+    ],
+    "contrastPassNodes": 2,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "kosong",
+   "screen": "beranda",
+   "label": "Beranda",
+   "vw": 195,
+   "vh": 422,
+   "targets": 25,
+   "smallN": 6,
+   "small": {
+    "tbtn[set-go]": {
+     "n": 1,
+     "min": 44
+    },
+    "nv[nav]": {
+     "n": 5,
+     "min": 33
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 340,
+   "contentArea": 264,
+   "pageH": 1138,
+   "scrollTotal": 716,
+   "rows": 1,
+   "firstRowY": 656,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 5
+     }
+    ],
+    "contrastPassNodes": 32,
+    "contrastMin": 3.54
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "kosong",
+   "screen": "transaksi",
+   "label": "Transaksi",
+   "vw": 195,
+   "vh": 422,
+   "targets": 17,
+   "smallN": 5,
+   "small": {
+    "nv[nav]": {
+     "n": 5,
+     "min": 33
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 340,
+   "contentArea": 264,
+   "pageH": 612,
+   "scrollTotal": 190,
+   "rows": 0,
+   "firstRowY": null,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "aria-prohibited-attr",
+      "n": 1
+     },
+     {
+      "id": "color-contrast",
+      "n": 1
+     }
+    ],
+    "contrastPassNodes": 15,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "kosong",
+   "screen": "analitik",
+   "label": "Analitik",
+   "vw": 195,
+   "vh": 422,
+   "targets": 16,
+   "smallN": 5,
+   "small": {
+    "nv[nav]": {
+     "n": 5,
+     "min": 33
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 340,
+   "contentArea": 264,
+   "pageH": 1186,
+   "scrollTotal": 764,
+   "rows": 0,
+   "firstRowY": null,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 1
+     }
+    ],
+    "contrastPassNodes": 23,
+    "contrastMin": 6.42
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "kosong",
+   "screen": "kelola",
+   "label": "Kelola",
+   "vw": 195,
+   "vh": 422,
+   "targets": 14,
+   "smallN": 12,
+   "small": {
+    "tbtn[mgsort]": {
+     "n": 1,
+     "min": 44
+    },
+    "chip[mgtab]": {
+     "n": 6,
+     "min": 34
+    },
+    "nv[nav]": {
+     "n": 5,
+     "min": 33
+    }
+   },
+   "hOverflow": true,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 340,
+   "contentArea": 264,
+   "pageH": 537,
+   "scrollTotal": 115,
+   "rows": 0,
+   "firstRowY": null,
+   "rowsVisible": 0,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 1
+     }
+    ],
+    "contrastPassNodes": 10,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "kosong",
+   "screen": "atur",
+   "label": "Atur",
+   "vw": 195,
+   "vh": 422,
+   "targets": 13,
+   "smallN": 5,
+   "small": {
+    "nv[nav]": {
+     "n": 5,
+     "min": 33
+    }
+   },
+   "hOverflow": false,
+   "kind": "view",
+   "headerBottom": 76,
+   "dockTop": 340,
+   "contentArea": 264,
+   "pageH": 1280,
+   "scrollTotal": 858,
+   "rows": 7,
+   "firstRowY": 127,
+   "rowsVisible": 1,
+   "scrollToRow8": null,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 1
+     }
+    ],
+    "contrastPassNodes": 15,
+    "contrastMin": 7.04
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "kosong",
+   "screen": "catat-1",
+   "label": "Catat (langkah 1)",
+   "vw": 195,
+   "vh": 422,
+   "targets": 3,
+   "smallN": 2,
+   "small": {
+    "on[ftype]": {
+     "n": 1,
+     "min": 42
+    },
+    "button[ftype]": {
+     "n": 1,
+     "min": 42
+    }
+   },
+   "hOverflow": true,
+   "kind": "sheet",
+   "panelTop": 210,
+   "panelVisH": 212,
+   "contentH": 212,
+   "scrollNeeded": 0,
+   "saveVisible": null,
+   "saveY": null,
+   "saveScroll": null,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 4
+     }
+    ],
+    "contrastPassNodes": 0,
+    "contrastMin": null
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "kosong",
+   "screen": "catat-3",
+   "label": "Catat (langkah akhir)",
+   "vw": 195,
+   "vh": 422,
+   "targets": 29,
+   "smallN": 24,
+   "small": {
+    "bsb[key]": {
+     "n": 1,
+     "min": 40
+    },
+    "chip[q-amt]": {
+     "n": 4,
+     "min": 34
+    },
+    "input": {
+     "n": 2,
+     "min": 44
+    },
+    "sw-t[frep]": {
+     "n": 1,
+     "min": 32
+    },
+    "k[key]": {
+     "n": 16,
+     "min": 15
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 30,
+   "panelVisH": 392,
+   "contentH": 723,
+   "scrollNeeded": 331,
+   "saveVisible": true,
+   "saveY": 340,
+   "saveScroll": 0,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [
+     "#f_date",
+     "#f_note"
+    ],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 10
+     }
+    ],
+    "contrastPassNodes": 3,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "kosong",
+   "screen": "bayar-kartu",
+   "skip": "tidak tersedia tanpa card"
+  },
+  {
+   "size": "390-zoom200",
+   "data": "kosong",
+   "screen": "transfer",
+   "skip": "tidak tersedia tanpa wallets2"
+  },
+  {
+   "size": "390-zoom200",
+   "data": "kosong",
+   "screen": "gestun",
+   "skip": "tidak tersedia tanpa card"
+  },
+  {
+   "size": "390-zoom200",
+   "data": "kosong",
+   "screen": "detail-dompet",
+   "skip": "tidak tersedia tanpa wallet"
+  },
+  {
+   "size": "390-zoom200",
+   "data": "kosong",
+   "screen": "detail-kartu",
+   "skip": "tidak tersedia tanpa card"
+  },
+  {
+   "size": "390-zoom200",
+   "data": "kosong",
+   "screen": "form-dompet",
+   "label": "Form kelola (dompet)",
+   "vw": 195,
+   "vh": 422,
+   "targets": 62,
+   "smallN": 59,
+   "small": {
+    "input": {
+     "n": 4,
+     "min": 43
+    },
+    "hp-hx": {
+     "n": 1,
+     "min": 35
+    },
+    "hp-s[pcol]": {
+     "n": 50,
+     "min": 29
+    },
+    "hp-tg[hptog]": {
+     "n": 1,
+     "min": 26
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 30,
+   "panelVisH": 392,
+   "contentH": 1470,
+   "scrollNeeded": 1078,
+   "saveVisible": false,
+   "saveY": 1429,
+   "saveScroll": 1058,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 5
+     }
+    ],
+    "contrastPassNodes": 7,
+    "contrastMin": 8.58
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "kosong",
+   "screen": "form-kartu",
+   "label": "Form kelola (kartu)",
+   "vw": 195,
+   "vh": 422,
+   "targets": 22,
+   "smallN": 19,
+   "small": {
+    "input": {
+     "n": 8,
+     "min": 30
+    },
+    "ps-b[psopen]": {
+     "n": 3,
+     "min": 43
+    },
+    "sw[ctheme]": {
+     "n": 7,
+     "min": 38
+    },
+    "pbtn[rmbg]": {
+     "n": 1,
+     "min": 44
+    }
+   },
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 30,
+   "panelVisH": 392,
+   "contentH": 1365,
+   "scrollNeeded": 973,
+   "saveVisible": false,
+   "saveY": 1324,
+   "saveScroll": 953,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 11
+     }
+    ],
+    "contrastPassNodes": 9,
+    "contrastMin": 16.88
+   },
+   "errs": []
+  },
+  {
+   "size": "390-zoom200",
+   "data": "kosong",
+   "screen": "cadangan",
+   "label": "Cadangan (ekspor)",
+   "vw": 195,
+   "vh": 422,
+   "targets": 3,
+   "smallN": 0,
+   "small": {},
+   "hOverflow": false,
+   "kind": "sheet",
+   "panelTop": 30,
+   "panelVisH": 392,
+   "contentH": 426,
+   "scrollNeeded": 34,
+   "saveVisible": false,
+   "saveY": 384,
+   "saveScroll": 13,
+   "rows": 0,
+   "rowsVisible": 0,
+   "axe": {
+    "geser": [],
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 2
+     }
+    ],
+    "contrastPassNodes": 2,
+    "contrastMin": 14.22
+   },
+   "errs": []
+  }
+ ]
+}

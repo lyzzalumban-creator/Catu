@@ -391,6 +391,36 @@ t('analitik: bulan berjalan dibandingkan dengan periode yang sama bulan lalu', (
   eq(document.querySelector('.dchip').textContent.replace(/[▲▼]/g, ''), 'Turun Rp 250.000 dari November', 'bulan lain: sebulan penuh');
   ui.view = 'home'; render();
 });
+t('kelola B: menu 6 daftar, halaman daftar dengan kembali, tab chip hilang', () => {
+  fresh({ tx: [tx({ t: 'exp', acc: 'w1', amt: 100000, cat: 'k1', d: '2026-11-05' })],
+    recur: [{ id: 'r1', t: 'exp', acc: 'w1', amt: 100000, cat: 'k1', day: 5, last: '2026-10' }] });
+  safeStorage.del('penniq.mg'); ui.view = 'home'; render(); A.nav(null, 'manage');
+  const rows = [...document.querySelectorAll('.mg-r')];
+  eq(rows.map((r) => r.dataset.arg), ['card', 'wallet', 'cat', 'rec', 'group', 'pur'], 'urutan: kartu dan dompet dulu');
+  ok(!document.querySelector('[data-action="mgtab"].chip'), 'chip tab dihapus');
+  ok(/dompet/.test(rows[1].textContent), 'ringkasan dompet');
+  A.mgtab(rows[1], 'wallet');
+  eq(document.querySelector('.mg-h h2').textContent, 'Dompet');
+  ok(document.querySelector('[data-action="mgback"]').getAttribute('aria-label'), 'tombol kembali berlabel');
+  ok(document.querySelectorAll('#view .lrow').length > 0, 'daftar dompet tampil');
+  A.mgback(); ok(document.querySelector('.mg-list'), 'kembali ke menu');
+  A.mgtab(null, 'card'); A.nav(null, 'manage'); ok(document.querySelector('.mg-list'), 'ketuk Kelola di bilah bawah: kembali ke menu');
+  A.mgtab(null, 'rec'); ok(document.querySelector('.mg-fold[aria-expanded="false"]'), 'ringkasan berulang dilipat');
+  A.rectog(); ok(document.querySelector('.mg-fold[aria-expanded="true"]') && document.querySelector('#recdash.open'), 'rincian dibuka');
+  S.settings.privacy = true; A.mgback();
+  ok(!/\d{3}\.\d{3}/.test(document.querySelector('.mg-list').textContent), 'menu ikut mode privasi');
+  S.settings.privacy = false; ui.recOpen = false;
+  A.mgtab(null, 'wallet'); A.nav(null, 'home'); A.nav(null, 'manage');
+  eq(document.querySelector('.mg-h h2') && document.querySelector('.mg-h h2').textContent, 'Dompet', 'Kelola dibuka di halaman terakhir');
+  A.nav(null, 'manage'); ok(document.querySelector('.mg-list'), 'ketuk Kelola lagi: ke menu');
+  A.nav(null, 'home'); A.nav(null, 'manage'); ok(document.querySelector('.mg-list'), 'setelah kembali ke menu, Kelola dibuka di menu');
+  A.mgtab(null, 'card'); A.mgback(); A.nav(null, 'home'); A.nav(null, 'manage'); ok(document.querySelector('.mg-list'), 'tombol kembali melupakan halaman terakhir');
+  safeStorage.set('penniq.mg', 'bukan-halaman'); A.nav(null, 'home'); A.nav(null, 'manage'); ok(document.querySelector('.mg-list'), 'nilai rusak diabaikan');
+  A.mgtab(null, 'card'); ok(!document.querySelector('.kd .kd-rows'), 'dasbor kartu: total + simulasi saja');
+  ok(document.querySelector('.kd .ws2-v') && document.querySelectorAll('#view .lrow').length > 0, 'total dan daftar kartu tampil');
+  ok(!JSON.stringify(S).includes('penniq.mg') && !('mg' in S), 'halaman terakhir tidak masuk data/cadangan');
+  safeStorage.del('penniq.mg'); ui.view = 'home'; render();
+});
 t('analitik A: kategori terlipat bawaan, buka/tutup tidak mengubah data', () => {
   fresh({ tx: [
     tx({ t: 'exp', acc: 'w1', amt: 100000, cat: 'k1', sub: 'Kopi', d: '2026-11-05' }),
@@ -785,12 +815,12 @@ t('cicilan: data rusak dibersihkan saat dimuat', () => {
 
 /* ============ catatan pemakaian Kelola (hanya lokal) ============ */
 t('pemakaian Kelola: menghitung buka tab, ubah, tambah, urutkan; tidak ikut cadangan', () => {
-  fresh(); safeStorage.del('penniq.kc'); ui.view = 'home'; ui.mg = 'wallet'; render();
+  fresh(); safeStorage.del('penniq.kc'); safeStorage.del('penniq.mg'); ui.view = 'home'; ui.mg = 'wallet'; render();
   A.nav(null, 'manage'); A.mgtab(null, 'cat'); A.mgtab(null, 'cat'); A.mgsort(); A.mgsort();
   A.fedit(null, 'cat', 'k1'); closeSheet(); A.fnew(null, 'cat'); closeSheet();
   A.mgtab(null, 'card'); A.fedit(null, 'pool', 'x'); closeSheet();
   const o = kcGet();
-  eq([o.v, o.tab.wallet, o.tab.cat, o.tab.card, o.sort, o.open.cat, o.add.cat, o.open.card], [1, 1, 1, 1, 1, 1, 1, 1]);
+  eq([o.v, o.tab.menu, o.tab.cat, o.tab.card, o.sort, o.open.cat, o.add.cat, o.open.card], [1, 1, 1, 1, 1, 1, 1, 1]);
   A.nav(null, 'manage'); eq(kcGet().v, 1, 'tetap di Kelola tidak dihitung lagi');
   ok(!JSON.stringify(S).includes('penniq.kc') && !('kc' in S), 'tidak masuk data/cadangan');
   ui.view = 'set'; ui.setSec = 'ekspor'; render();

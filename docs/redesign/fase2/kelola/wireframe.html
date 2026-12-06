@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fase 2 · Kelola · 3 arah wireframe</title>
+<style>
+:root{--ink:#1d1d1f;--mid:#6b6b73;--line:#c9c9cf;--fill:#ececf0;--fill2:#dcdce2;--acc:#4f7d12;--fold:#d33}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f7f7f9}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:20px;margin:36px 0 6px}
+p{margin:6px 0}
+.lead{color:var(--mid)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;min-width:90px;text-align:left;vertical-align:top}
+th{background:var(--fill)}
+.ok{color:#1f6f2b;font-weight:600}.no{color:#a32020;font-weight:600}
+.tw{overflow-x:auto;margin:12px 0}.tw table{margin:0}
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:22px;margin-top:18px}
+.dir{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.dir h3{margin:0 0 4px;font-size:18px}
+.dir .tag{display:inline-block;font-size:12px;font-weight:700;background:var(--ink);color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px}
+ul{margin:6px 0 10px;padding-left:20px}
+li{margin:2px 0}
+/* ponsel 390 lebar, digambar 300px (skala ≈0,77) */
+.ph{position:relative;width:300px;height:760px!important;margin:12px auto 8px;border:2px solid var(--ink);border-radius:22px;padding:8px;background:#fff;overflow:hidden}
+.fold{position:absolute;left:0;right:0;border-top:2px dashed var(--fold);z-index:3}
+.fold span{position:absolute;right:6px;top:-18px;font-size:11px;color:var(--fold);background:#fff;padding:0 3px}
+.dock{position:absolute;left:14px;right:14px;height:40px;border-radius:20px!important;border-radius:17px;background:var(--fill2);border:1px solid var(--line);z-index:2;display:flex;justify-content:space-around;align-items:center;font-size:9px;color:var(--mid)}
+.b{background:var(--fill);border-radius:8px;margin:0 0 3px;padding:4px 8px;font-size:11px;color:var(--ink);position:relative;min-height:40px;display:flex;flex-direction:column;justify-content:center}
+.b.row{flex-direction:row}
+.b.o{min-height:46px}.g3 .b{min-height:46px;align-items:center}
+.b.d{background:var(--fill2)}
+.b.o{background:#fff;border:1px dashed var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.big{font-size:20px;font-weight:700}
+.sm{font-size:10px;color:var(--mid)}
+.lbl{font-size:11px;font-weight:700;height:31px;align-items:flex-end;padding:0 2px 5px;margin:0;display:flex;justify-content:space-between}
+.lbl i{font-style:normal;font-weight:500;color:var(--mid)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}.chips span{background:var(--fill2);border-radius:9px;padding:1px 6px;font-size:9px}
+.chips span.on{background:var(--ink);color:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.spark{height:22px;background:linear-gradient(135deg,transparent 45%,var(--line) 46%,var(--line) 50%,transparent 51%);border-radius:4px}
+.chart{height:var(--h,90px);border-radius:6px;background:repeating-linear-gradient(0deg,var(--fill) 0 18px,#fff 18px 19px)}
+.bar{height:5px;border-radius:3px;background:var(--fill2);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.note{position:absolute;right:10px;background:#ffe9a8;color:#5a4300;font-size:9px;font-weight:700;border-radius:5px;padding:0 4px;z-index:4}
+.seg{height:37px;align-items:stretch;display:flex;background:var(--fill2);border-radius:10px;padding:3px;gap:3px}.seg span{flex:1;display:flex;align-items:center;justify-content:center;font-size:10px;border-radius:8px}.seg span.on{background:#fff;font-weight:700}
+.cards{height:58px;border-radius:8px;background:repeating-linear-gradient(180deg,var(--fill2) 0 14px,var(--fill) 14px 15px)}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:26px}
+.q ol{padding-left:20px}
+small.k{color:var(--mid)}
+.tx{min-height:43px}.dh{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--mid);padding:6px 4px 3px}
+.bars{display:flex;gap:6px;align-items:flex-end;height:34px;padding:0 4px}.bars i{flex:1;background:var(--fill2);border-radius:3px}
+.donut{width:var(--d,150px);height:var(--d,150px);border-radius:50%;margin:6px auto;background:conic-gradient(var(--ink) 0 53%,#888 53% 74%,#aaa 74% 86%,#c4c4ca 86% 96%,#ddd 96%);-webkit-mask:radial-gradient(circle,transparent 58%,#000 59%);mask:radial-gradient(circle,transparent 58%,#000 59%)}
+.stack{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px}.stack i{display:block;background:var(--ink)}.stack i:nth-child(2){background:#888}.stack i:nth-child(3){background:#aaa}.stack i:nth-child(4){background:#c4c4ca}.stack i:nth-child(5){background:#ddd}
+.line{height:var(--h,40px);border-radius:6px;background:linear-gradient(160deg,transparent 40%,var(--line) 41%,var(--line) 44%,transparent 45%),repeating-linear-gradient(0deg,var(--fill) 0 14px,#fff 14px 15px)}
+.tabs{display:flex;gap:4px;overflow:hidden;margin:0 0 4px}.tabs span{flex:none;background:var(--fill2);border-radius:10px;padding:0 9px;height:34px;display:flex;align-items:center;font-size:10px}.tabs span.on{background:var(--ink);color:#fff;font-weight:700}.tabs.fit span{flex:1;justify-content:center;padding:0 2px}
+.wr{min-height:46px}.gh{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--mid);padding:6px 4px 3px}
+.mi{min-height:50px}
+</style></head>
+<body>
+<main>
+<h1>Fase 2 · putaran 4 · Kelola</h1>
+<p class="lead">Tiga arah wireframe untuk dipilih (atau dicampur). Abu-abu, tanpa warna, supaya yang dinilai susunan dan urutannya, belum gayanya. Warna dompet, ikon kategori, dan tema gelap tetap dipakai di semua arah. Data: data contoh, tab Dompet.</p>
+<h2>Masalah yang mau diselesaikan</h2>
+<div class="tw"><table>
+<tr><th>Ukuran (layar 390, data contoh)</th><th>Sekarang</th><th>Target Fase 0</th></tr>
+<tr><td>Baris pertama tab Dompet</td><td>y=524</td><td>≤y=230</td></tr>
+<tr><td>Baris terlihat tanpa geser, tab Dompet (390 / 320)</td><td>3 / 0</td><td>≥8 / ≥4</td></tr>
+<tr><td>Geser ke baris ke-8 (390)</td><td>350px</td><td>0px</td></tr>
+<tr><td>Baris pertama tab Berulang / Kartu</td><td>y=831 / y=800 (0 baris terlihat)</td><td>≥4 baris terlihat di tiap tab</td></tr>
+<tr><td>Tab</td><td>6 chip dalam grid 3×2 (78px), chip 34px, status aktif tidak diumumkan</td><td>satu deret, ≥44px, terbaca pembaca layar</td></tr>
+<tr><td>Dasbor sebelum daftar</td><td>Dompet: Pareto 217px · Kategori: bulan ini 250px · Berulang: 530px · Kartu: simulasi 430px</td><td>daftar dulu</td></tr>
+<tr><td>Zoom 200%</td><td>meluap ke samping, 0 baris terlihat, halaman 3.236px</td><td>tidak meluap, ≥1 baris</td></tr>
+<tr><td>Target ketuk &lt;44px</td><td>8 (chip tab ×6, Urutkan, ＋ Tambah)</td><td>0</td></tr>
+</table></div>
+<p class="lead">Fungsi halaman (dari audit Kelola): <b>tempat membuat, mencari, dan merapikan daftar dasar</b> (dompet, kategori, berulang, kelompok, peruntukan, kartu). Analisis sudah ada di Beranda dan Analitik, jadi dasbor di sini harus membantu merapikan daftar, bukan sekadar menampilkan angka.</p>
+<h2>Perbandingan cepat</h2>
+<p class="lead">Angka di bawah <b>perkiraan</b> dari gambar (baris dompet ±60px). Angka sebenarnya diukur setelah arah yang dipilih dibangun.</p>
+<div class="tw"><table>
+<tr><th></th><th>A · Daftar dulu</th><th>B · Menu</th><th>C · Empat tab</th></tr>
+<tr><td>Baris dompet pertama (390)</td><td class="no">y≈260</td><td>menu y≈120; daftar dompet y≈190 (setelah 1 ketukan)</td><td class="no">y≈250</td></tr>
+<tr><td>Baris dompet terlihat tanpa geser (390)</td><td>≈7 + 1 judul kelompok</td><td class="ok">≈9 (di halaman Dompet)</td><td>≈7 + 1 judul kelompok</td></tr>
+<tr><td>Ketukan ke form dompet ke-8 dari Beranda</td><td class="ok">2</td><td>3</td><td class="ok">2</td></tr>
+<tr><td>Tab / pintu masuk</td><td>6 tab dalam satu baris yang bisa digeser</td><td>6 baris menu, masing-masing dengan ringkasan</td><td>4 tab muat satu baris; Kelompok &amp; Peruntukan jadi cara mengelompokkan daftar dompet</td></tr>
+<tr><td>Dasbor (Pareto, bulan ini, ringkasan berulang, simulasi limit)</td><td>dilipat jadi satu baris ringkasan; ketuk "Grafik ▸" untuk membuka</td><td>di halaman masing-masing, satu baris ringkasan + "Grafik ▸"</td><td>dilipat; total per kelompok pindah ke judul kelompok</td></tr>
+<tr><td>Zoom 200%</td><td>tab digeser ke samping (bukan halaman)</td><td class="ok">paling aman: daftar satu kolom</td><td>4 tab jadi 2×2</td></tr>
+<tr><td>Perubahan buat kebiasaanmu</td><td class="ok">kecil</td><td>sedang (+1 ketukan)</td><td>besar (2 tab hilang)</td></tr>
+<tr><td>Risiko utama</td><td>tab ke-5 dan ke-6 tersembunyi di kanan</td><td>semua tugas +1 ketukan</td><td>ubah kelompok/peruntukan lewat judul kelompok, kurang terlihat</td></tr>
+</table></div>
+<div class="dirs">
+<section class="dir">
+<h3><span class="tag">A</span>Daftar dulu</h3>
+<p>Tetap 6 tab, tapi satu deret yang bisa digeser ke samping (seperti tab bulan di Transaksi). Dasbor di tiap tab dilipat jadi satu baris ringkasan; grafiknya dibuka dengan "Grafik ▸".</p>
+<div class="ph">
+  <div class="b o row"><span>☻ penniq · Sabtu, 5 Des</span><span>Lokal · 👁</span></div>
+  <div class="lbl" style="height:34px">Kelola <i>Urutkan · ＋ Dompet</i></div>
+  <div class="tabs"><span class="on">Dompet</span><span>Kategori</span><span>Berulang</span><span>Kelompok</span><span>Peruntukan</span><span>Kartu…</span></div>
+  <div class="b row" style="min-height:42px"><span class="sm">16 dompet · total</span><b>88.328.000</b><span class="sm">Grafik ▸</span></div>
+  <div class="gh"><span>Kas &amp; Bank</span><span>3.283.000</span></div>
+<div class="b wr"><div class="row"><span><b>Tunai</b><br><span class="sm">Dompet harian</span></span><b>405.500</b></div></div><div class="b wr"><div class="row"><span><b>Bank Utama</b><br><span class="sm">Gaji & tagihan rutin</span></span><b>1.328.000</b></div></div><div class="b wr"><div class="row"><span><b>Bank Digital</b><br><span class="sm">Cashback & freelance</span></span><b>749.500</b></div></div><div class="b wr"><div class="row"><span><b>Bank Syariah</b><br><span class="sm">Zakat & sedekah</span></span><b>800.000</b></div></div><div class="gh"><span>E-Wallet</span><span>3.519.500</span></div><div class="b wr"><div class="row"><span><b>E-Wallet A</b><br><span class="sm">Transport & jajan</span></span><b>3.326.000</b></div></div><div class="b wr"><div class="row"><span><b>E-Wallet B</b><br><span class="sm">QRIS & pulsa</span></span><b>52.000</b></div></div><div class="b wr"><div class="row"><span><b>E-Wallet C</b><br><span class="sm">Belanja online</span></span><b>141.500</b></div></div><div class="b wr"><div class="row"><span><b>Dana Darurat</b><br><span class="sm">Darurat · target 46%</span></span><b>14.000.000</b></div></div><div class="b wr"><div class="row"><span><b>Tabungan Liburan</b><br><span class="sm">Liburan · target 54%</span></span><b>6.500.000</b></div></div>
+  <div class="fold" style="top:658px"><span>batas layar 390×844</span></div>
+  <div class="dock" style="top:604px">Beranda · Transaksi · Analitik · <b>Kelola</b> · Atur</div>
+</div>
+<p class="sm">Kategori: anggaran tampil di baris kategori. Berulang: ringkasan "2.593.000/bln · 743rb masih terpotong". Kartu: ringkasan "tagihan 7.486.500", simulasi limit di dalam "Grafik ▸".</p>
+<b>Untung</b>
+<ul><li>Perubahan paling kecil: tab dan isi tetap sama.</li><li>Daftar langsung terlihat di keenam tab.</li><li>Total per kelompok tampil di judul kelompok.</li></ul>
+<b>Rugi</b>
+<ul><li>Tab Peruntukan dan Kartu tersembunyi di kanan sampai digeser.</li><li>Grafik Pareto dan simulasi limit butuh 1 ketukan.</li></ul>
+</section>
+<section class="dir">
+<h3><span class="tag">B</span>Menu</h3>
+<p>Kelola jadi daftar 6 pintu, masing-masing dengan ringkasan satu baris. Ketuk → halaman daftarnya, dengan tombol kembali, Urutkan, dan ＋. Tab hilang.</p>
+<div class="ph">
+  <div class="b o row"><span>☻ penniq · Sabtu, 5 Des</span><span>Lokal · 👁</span></div>
+  <div class="lbl" style="height:34px">Kelola <i>＋ Tambah</i></div>
+<div class="b mi"><div class="row"><span><b>Dompet</b><br><span class="sm">16 dompet · 5 kelompok</span></span><span>88.328.000 ›</span></div></div><div class="b mi"><div class="row"><span><b>Kategori</b><br><span class="sm">11 keluar · 6 masuk · 4 beranggaran</span></span><span>2.825.000 ›</span></div></div><div class="b mi"><div class="row"><span><b>Berulang</b><br><span class="sm">6 jadwal · 743rb masih terpotong</span></span><span>2.593.000/bln ›</span></div></div><div class="b mi"><div class="row"><span><b>Kartu &amp; limit</b><br><span class="sm">7 kartu · 2 grup limit</span></span><span>tagihan 7.486.500 ›</span></div></div><div class="b mi"><div class="row"><span><b>Kelompok</b><br><span class="sm">5 kelompok</span></span><span>88.328.000 ›</span></div></div><div class="b mi"><div class="row"><span><b>Peruntukan</b><br><span class="sm">5 peruntukan · 3 bertarget</span></span><span>66.135.000 ›</span></div></div>
+  <div class="sm" style="padding:8px 4px">Ketuk satu baris → halaman daftarnya:</div>
+  <div class="b" style="background:#fff;border:1px solid var(--line)"><div class="lbl" style="height:24px;padding:0">‹ Dompet <i>Urutkan · ＋</i></div><div class="sm">16 dompet · total 88.328.000 · Grafik ▸</div><div class="sm">Kas &amp; Bank → Tunai, Bank Utama, … (daftar penuh)</div></div>
+
+  <div class="fold" style="top:658px"><span>batas layar 390×844</span></div>
+  <div class="dock" style="top:604px">Beranda · Transaksi · Analitik · <b>Kelola</b> · Atur</div>
+</div>
+<p class="sm">Ringkasan di menu menggantikan dasbor: angka terpenting tiap daftar terlihat sekaligus tanpa membuka apa pun.</p>
+<b>Untung</b>
+<ul><li>Satu layar menunjukkan ringkasan keenam daftar.</li><li>Halaman daftar bersih, tanpa tab, paling aman di zoom 200%.</li><li>Mudah menambah daftar baru nanti.</li></ul>
+<b>Rugi</b>
+<ul><li>Semua tugas +1 ketukan (Kelola → Dompet → baris).</li><li>Pindah dari Dompet ke Kategori butuh kembali dulu.</li></ul>
+</section>
+<section class="dir">
+<h3><span class="tag">C</span>Empat tab</h3>
+<p>Kelompok dan Peruntukan bukan tab lagi, tapi cara mengelompokkan daftar dompet (per Kelompok / per Peruntukan). Tab tinggal 4 dan muat satu baris. Judul kelompok menampilkan total dan bisa diketuk untuk mengubah kelompok/peruntukan.</p>
+<div class="ph">
+  <div class="b o row"><span>☻ penniq · Sabtu, 5 Des</span><span>Lokal · 👁</span></div>
+  <div class="lbl" style="height:34px">Kelola <i>Urutkan · ＋ Dompet</i></div>
+  <div class="tabs fit"><span class="on">Dompet</span><span>Kategori</span><span>Berulang</span><span>Kartu</span></div>
+  <div class="seg" style="height:34px;margin-bottom:4px"><span class="on">per Kelompok</span><span>per Peruntukan</span></div>
+  <div class="gh"><span>Kas &amp; Bank · 4 dompet ✎</span><span>3.283.000</span></div>
+<div class="b wr"><div class="row"><span><b>Tunai</b><br><span class="sm">Dompet harian</span></span><b>405.500</b></div></div><div class="b wr"><div class="row"><span><b>Bank Utama</b><br><span class="sm">Gaji & tagihan rutin</span></span><b>1.328.000</b></div></div><div class="b wr"><div class="row"><span><b>Bank Digital</b><br><span class="sm">Cashback & freelance</span></span><b>749.500</b></div></div><div class="b wr"><div class="row"><span><b>Bank Syariah</b><br><span class="sm">Zakat & sedekah</span></span><b>800.000</b></div></div><div class="gh"><span>E-Wallet · 3 dompet</span><span>3.519.500</span></div><div class="b wr"><div class="row"><span><b>E-Wallet A</b><br><span class="sm">Transport & jajan</span></span><b>3.326.000</b></div></div><div class="b wr"><div class="row"><span><b>E-Wallet B</b><br><span class="sm">QRIS & pulsa</span></span><b>52.000</b></div></div><div class="b wr"><div class="row"><span><b>E-Wallet C</b><br><span class="sm">Belanja online</span></span><b>141.500</b></div></div><div class="b wr"><div class="row"><span><b>Dana Darurat</b><br><span class="sm">Darurat · target 46%</span></span><b>14.000.000</b></div></div>
+  <div class="fold" style="top:658px"><span>batas layar 390×844</span></div>
+  <div class="dock" style="top:604px">Beranda · Transaksi · Analitik · <b>Kelola</b> · Atur</div>
+</div>
+<p class="sm">Peruntukan bertarget menampilkan "47% dari target" di judulnya. "＋ Kelompok" dan "＋ Peruntukan" ada di menu ＋ tab Dompet.</p>
+<b>Untung</b>
+<ul><li>Tab muat satu baris tanpa digeser.</li><li>Kelompok dan peruntukan terlihat bersama dompetnya, tidak di tab terpisah.</li><li>Paling sedikit pindah tab.</li></ul>
+<b>Rugi</b>
+<ul><li>Perubahan terbesar: dua tab hilang.</li><li>Mengubah kelompok/peruntukan lewat judul kelompok kurang terlihat.</li></ul>
+</section>
+</div>
+
+<div class="q">
+<b>Yang perlu jawabanmu</b>
+<ol>
+<li>Arah mana: A, B, C, atau campuran?</li>
+<li>Tab mana yang paling sering kamu buka di Kelola? (Kalau aplikasi sudah terpasang di HP-mu: Atur → Ekspor &amp; impor → Catatan pemakaian, salin isinya ke sini. Tidak wajib.)</li>
+<li>Dasbor mana yang benar-benar kamu pakai: grafik Pareto (Dompet), ringkasan bulan ini (Kategori), ringkasan berulang, simulasi limit (Kartu)? Untuk tiap dasbor: tetap, lipat, atau hapus.</li>
+</ol>
+</div>
+</main>
+</body>
+</html>

@@ -1739,3 +1739,36 @@ button.c-row:active{background:var(--wash-1)}
 #view>.blk.an-m{margin-bottom:var(--sp-3)}
 .an-m+.blk>.blk-h{margin-bottom:var(--sp-1)}
 .an-m+.blk>.surface{padding-top:0}
+
+/* ===== Fase 2 · Kelola (arah B): menu 6 daftar, halaman daftar dengan tombol kembali ===== */
+.mg-list .sm-r{min-height:64px}
+.mg-r .lm{min-width:0}
+.mg-r .lm small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg-r .lr{flex:none;text-align:right;max-width:46%}
+.mg-r .lr b{font-size:var(--fs-4);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg-r .lr small{display:block;font-size:var(--fs-2);color:var(--mute);white-space:nowrap}
+.mg-h{margin-bottom:var(--sp-2)}
+.mg-h .ibtn{width:var(--hit);height:var(--hit)}
+.mg-h h2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;outline:none}
+.mg-h .tbtn{min-height:var(--hit)}
+.mg-fold{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);width:100%;min-height:var(--hit);padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-2);text-align:left}
+.mg-fold small{display:block;font-size:var(--fs-2);color:var(--mute)}
+.mg-fold b{font-size:var(--fs-5)}
+.mg-fold-t{display:inline-flex;align-items:center;gap:var(--sp-1);color:var(--tx2);font-size:var(--fs-3);font-weight:600}
+#recdash .surface{margin-bottom:var(--sp-3)}
+#view .seg2[aria-label="Jenis"] button[data-action="cttype"]{min-height:var(--hit)}
+.kd .xp-tg{min-height:var(--hit)}
+.blk-h .tbtn[data-action="fnew"]{min-height:var(--hit)}
+@media (max-width:359px){.mg-r .lr{display:none}}
+@media (max-width:300px){
+  .mg-h{flex-wrap:wrap}
+  .mg-h h2{white-space:normal;overflow-wrap:anywhere}
+  .mg-h .bh-r{flex:1 1 100%;justify-content:flex-end}
+  .mg-list .sm-ic{display:none}
+  .mg-r .lm small{white-space:normal}
+  .kd-rh{flex-wrap:wrap;column-gap:var(--sp-2);row-gap:0}
+  .kd-rh span{white-space:normal}
+  .mg-fold{flex-wrap:wrap;gap:var(--sp-1) var(--sp-3)}
+  .mg-fold>span:first-child{min-width:0}
+  .kd .ws2-v{font-size:var(--fs-5)!important;white-space:normal;overflow-wrap:anywhere}
+}
